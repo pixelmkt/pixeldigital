@@ -6,22 +6,22 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cotiza tu app de Suscripciones, tu asesor o tu tienda Shopify • PIXEL</title>
+  <title>Tecnología e IA para empresas en Perú • PIXEL</title>
   <meta name="description"
-    content="Agencia Shopify en Perú. Cotiza en un minuto suscripciones con cobro automático por Mercado Pago, el Asesor Digital que vende en el chat o tu tienda Shopify. Precios publicados.">
+    content="Página web, tienda Shopify, app de Suscripciones, automatizaciones con IA y anuncios, hechos en Lima. Empieza gratis: un diagnóstico de IA o el boceto de tu web.">
   <link rel="canonical" href="https://pixeldigital.vercel.app/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <meta property="og:site_name" content="Pixel Digital">
   <meta property="og:url" content="https://pixeldigital.vercel.app/">
-  <meta property="og:title" content="Cotiza tu app de Suscripciones, tu asesor o tu tienda Shopify • PIXEL">
+  <meta property="og:title" content="Pixel · Tecnología e IA para empresas">
   <meta property="og:description"
-    content="Tres preguntas, el precio publicado y tu cotización lista para WhatsApp.">
+    content="Tu negocio vende en línea y trabaja con IA. Lo construimos contigo.">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#F5F1E8">
+  <meta name="theme-color" content="#FFFFFF">
 
   <!-- Fuentes servidas desde la propia web. Las dos que pintan la portada se piden primero. -->
   <link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -379,6 +379,42 @@
       line-height: 1.6;
       color: var(--muted);
       max-width: 72ch;
+    }
+
+    /* Puertas de las tres líneas (desde el 5 dic 2026): son enlaces y lo gratis va donde iba el precio. */
+    a.puerta {
+      text-decoration: none;
+    }
+
+    .puertas--lineas .puerta__precio b {
+      font-size: 1.3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .puertas--lineas .puerta__precio b {
+        font-size: 1.75rem;
+      }
+    }
+
+    .puertas__nota--cot {
+      font-size: .92rem;
+      color: var(--gris-oscuro);
+    }
+
+    .puertas__cot {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-weight: 650;
+      color: var(--rojo-acento);
+      cursor: pointer;
+    }
+
+    .puertas__cot:hover,
+    .puertas__cot:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* Celulares angostos (360-375 px): el título entra en una línea al lado del botón. */
@@ -945,15 +981,15 @@
     "name": "Pixel Digital",
     "alternateName": "PIXEL",
     "url": "https://pixeldigital.vercel.app/",
-    "description": "Agencia peruana de ecommerce que desarrolla apps propias para Shopify: suscripciones con cobro automatico por Mercado Pago, Asesor Digital, apps a medida, tiendas nuevas y migraciones.",
-    "slogan": "Apps propias para Shopify, hechas en Peru",
+    "description": "Tecnología e IA para empresas en Perú, en tres líneas: vender en línea (página web, tienda Shopify, app de Suscripciones con cobro automático por Mercado Pago y Asesor Digital), automatizar con IA (diagnóstico gratis, taller para equipos, automatizaciones y política de uso) y crecer con anuncios en Meta, Google y TikTok.",
+    "slogan": "Tecnología e IA para empresas",
     "founder": { "@type": "Person", "name": "Israel Sarmiento", "jobTitle": "Fundador" },
     "areaServed": { "@type": "Country", "name": "Peru" },
     "knowsLanguage": ["es", "en"],
     "knowsAbout": [
-      "Shopify", "suscripciones en Shopify", "cobro recurrente", "Mercado Pago",
-      "desarrollo de apps Shopify", "migracion a Shopify", "comercio agentico",
-      "ecommerce en Peru", "paid media", "SEO tecnico"
+      "inteligencia artificial para empresas", "automatización de procesos", "política de uso de IA",
+      "diseño web", "Shopify", "suscripciones en Shopify", "cobro recurrente", "Mercado Pago",
+      "Meta Ads", "Google Ads", "TikTok Ads", "ecommerce en Perú"
     ],
     "telephone": "+51975200420",
     "sameAs": [
@@ -962,20 +998,37 @@
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Servicios de Pixel Digital",
+      "name": "Servicios de Pixel",
+      "url": "https://pixeldigital.vercel.app/servicios.html",
       "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Suscripciones con cobro automatico en Shopify",
-          "description": "App a medida que cobra suscripciones de forma recurrente con Mercado Pago, sin migrar de plataforma y sin necesitar Shopify Plus." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Apps Shopify a medida",
-          "description": "Desarrollo de aplicaciones Shopify propias e integraciones con pasarelas, ERP y facturacion peruana." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Creacion de tiendas Shopify",
-          "description": "Diseno y lanzamiento de tiendas Shopify optimizadas para conversion." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Migracion a Shopify",
-          "description": "Migracion desde WooCommerce y otras plataformas conservando historial de clientes y pedidos." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Paid Media",
-          "description": "Gestion de campanas en Meta, Google y TikTok para ecommerce." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Posicionamiento en buscadores y en modelos de IA",
-          "description": "SEO tecnico y preparacion de la tienda para que los agentes de IA la lean y la citen." } }
+        { "@type": "OfferCatalog", "name": "Vender en línea", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Página web para tu negocio",
+            "description": "Página web para negocios de servicios, con WhatsApp y reservas. Boceto de la portada gratis." } },
+          { "@type": "Offer", "priceCurrency": "PEN",
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1900, "priceCurrency": "PEN" },
+            "itemOffered": { "@type": "Service", "name": "Tienda online en Shopify",
+            "description": "Tienda nueva o migración a Shopify, con pagos y envíos integrados y dos meses de soporte." } },
+          { "@type": "Offer", "priceCurrency": "PEN", "price": 3900,
+            "description": "S/ 3,900 una vez, más desde S/ 390 al mes según suscriptores activos.",
+            "itemOffered": { "@type": "Service", "name": "App de Suscripciones",
+            "description": "App a medida que cobra suscripciones de forma recurrente con Mercado Pago, sin migrar de plataforma y sin Shopify Plus." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asesor Digital",
+            "description": "Asistente con IA que recomienda con el catálogo, el precio y el stock reales de la tienda y arma el pedido en el chat." } }
+        ] },
+        { "@type": "OfferCatalog", "name": "Automatizar con IA", "itemListElement": [
+          { "@type": "Offer", "price": 0, "priceCurrency": "PEN", "itemOffered": { "@type": "Service", "name": "Diagnóstico de IA",
+            "description": "Llamada de 20 minutos y un «Mapa de 3 tareas» por escrito: las tareas que el equipo puede dejar de hacer a mano." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Taller de IA para tu equipo",
+            "description": "3 horas, en línea o presencial en Lima, hasta 15 personas." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatización con IA",
+            "description": "Un flujo funcionando con las herramientas del negocio, con manual y 30 días de ajustes." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Política de uso de IA",
+            "description": "Documento de 1 página: qué herramientas se usan, qué datos no se suben y quién revisa." } }
+        ] },
+        { "@type": "OfferCatalog", "name": "Crecer con anuncios", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Anuncios en Meta, Google y TikTok",
+            "description": "Campañas medidas hasta la venta, con una revisión gratis de la cuenta al empezar." } }
+        ] }
       ]
     }
   }
@@ -1021,9 +1074,9 @@
         <span class="logo-text">Pixel.</span>
       </a>
       <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-[var(--gris-oscuro)]">
-        <a href="suscripciones.html" class="nav-link transition-colors">Suscripciones</a>
-        <a href="asesor-digital.html" class="nav-link transition-colors">Asesor IA</a>
         <a href="servicios.html" class="nav-link transition-colors">Servicios</a>
+        <a href="servicios.html#ia" class="nav-link transition-colors">IA para empresas</a>
+        <a href="suscripciones.html" class="nav-link transition-colors">Suscripciones</a>
         <a href="proyectos.html" class="nav-link transition-colors">Proyectos</a>
         <a href="contacto.html" class="nav-link transition-colors">Contacto</a>
         <!-- El botón del menú abre el cotizador -->
@@ -1039,7 +1092,7 @@
       <a href="index.html"
         class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link active">Inicio</a>
       <a href="suscripciones.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Suscripciones</a>
-      <a href="asesor-digital.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Asesor IA</a>
+      <a href="servicios.html#ia" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">IA para empresas</a>
       <a href="servicios.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Servicios</a>
       <a href="proyectos.html"
         class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Proyectos</a>
@@ -1053,40 +1106,42 @@
 
   <main class="max-w-7xl mx-auto px-4">
 
-    <!-- ===== PORTADA: repite el cierre de los 18 reels ===== -->
-    <section class="hero-cot pt-8 pb-14 md:pt-20 md:pb-20 relative" id="cotiza">
-      <p class="sus-eyebrow">Apps propias para Shopify · Hecho en Perú</p>
+    <!-- ===== PORTADA: la marca y las tres líneas del catálogo (aprobado el 5 dic 2026).
+         El cotizador sigue en «Cotiza», en la barra del celular y en los enlaces #cotiza-… de la bio y los anuncios. ===== -->
+    <section class="hero-cot pt-8 pb-14 md:pt-20 md:pb-20 relative">
+      <p class="sus-eyebrow">Tecnología e IA para empresas · Hecho en Perú</p>
       <h1 class="headline hero-headline mt-4">
-        Cotiza tu app de <span style="white-space:nowrap"><span class="text-highlight">Suscripciones</span>,</span><br>tu <span class="text-highlight">asesor</span> o tu <span style="white-space:nowrap"><span class="text-highlight">tienda</span>.</span>
+        Tu negocio vende en línea<br>y trabaja con <span class="text-highlight">IA</span>.
       </h1>
-      <p class="mt-5 max-w-xl md:text-lg">El precio está a la vista. Tres preguntas y tu cotización sale lista para mandar por WhatsApp.</p>
+      <p class="mt-5 max-w-xl md:text-lg">Lo construimos contigo: tu página web o tu tienda, las tareas que la IA puede
+        hacer por tu equipo y los anuncios que te traen clientes.</p>
 
-      <!-- Las tres puertas llevan su precio publicado: es el mismo de suscripciones.html, asesor-digital.html y del cotizador. -->
-      <ol class="idx puertas">
-        <li><button type="button" class="puerta" data-cotiza="plan">
+      <!-- Tres puertas, una por línea. Cada una lleva a su parte de servicios.html y nombra lo gratis de esa línea. -->
+      <ol class="idx puertas puertas--lineas">
+        <li><a class="puerta" href="servicios.html#vender">
           <span class="idx__n">01</span>
-          <span class="idx__t">App de Suscripciones</span>
-          <span class="puerta__cta">Cotiza<span class="puerta__largo"> tu app</span> →</span>
-          <span class="idx__d">Que tu cliente vuelva a comprar solo. Mercado Pago le cobra cada mes.</span>
-          <span class="puerta__precio"><b>S/ 3,900</b><small>una vez</small><em>+ desde S/ 390 al mes</em></span>
-        </button></li>
-        <li><button type="button" class="puerta" data-cotiza="asesor">
+          <span class="idx__t">Vender en línea</span>
+          <span class="puerta__cta">Ver<span class="puerta__largo"> servicios</span> →</span>
+          <span class="idx__d">Página web, tienda Shopify, app de Suscripciones y Asesor Digital.</span>
+          <span class="puerta__precio"><b>Boceto gratis</b><em>de tu web, con tu marca</em></span>
+        </a></li>
+        <li><a class="puerta" href="servicios.html#ia">
           <span class="idx__n">02</span>
-          <span class="idx__t">Asesor Digital</span>
-          <span class="puerta__cta">Cotiza<span class="puerta__largo"> tu asesor</span> →</span>
-          <span class="idx__d">Atiende, recomienda y arma el pedido en el chat, a cualquier hora.</span>
-          <span class="puerta__precio"><b>A cotizar</b><em>según tu catálogo</em></span>
-        </button></li>
-        <li><button type="button" class="puerta" data-cotiza="tienda">
+          <span class="idx__t">Automatizar con IA</span>
+          <span class="puerta__cta">Ver<span class="puerta__largo"> servicios</span> →</span>
+          <span class="idx__d">Diagnóstico, taller para tu equipo, automatizaciones y política de uso.</span>
+          <span class="puerta__precio"><b>Diagnóstico gratis</b><em>por escrito, en 2 días hábiles</em></span>
+        </a></li>
+        <li><a class="puerta" href="servicios.html#crecer">
           <span class="idx__n">03</span>
-          <span class="idx__t">Tienda Shopify</span>
-          <span class="puerta__cta">Cotiza<span class="puerta__largo"> tu tienda</span> →</span>
-          <span class="idx__d">Con tu marca y tu dominio. Pagos y envíos integrados.</span>
-          <span class="puerta__precio"><small>desde</small><b>S/ 1,900</b><em>con dos meses de soporte incluidos</em></span>
-        </button></li>
+          <span class="idx__t">Crecer con anuncios</span>
+          <span class="puerta__cta">Ver<span class="puerta__largo"> servicio</span> →</span>
+          <span class="idx__d">Meta, Google y TikTok, medidos hasta la venta.</span>
+          <span class="puerta__precio"><b>Revisión gratis</b><em>de tu cuenta, con 3 hallazgos</em></span>
+        </a></li>
       </ol>
-      <p class="puertas__nota">Montos en soles. No incluyen el 8% del recibo por honorarios. Nuestras cuotas son fijas: no
-        cobramos un porcentaje de tus ventas. La comisión de Mercado Pago la cobra Mercado Pago directamente a tu negocio.</p>
+      <p class="puertas__nota puertas__nota--cot">¿Ya sabes lo que quieres?
+        <button type="button" class="puertas__cot" data-cotiza="">Cotiza en un minuto →</button></p>
     </section>
 
     <!-- ===== CASO DE ÉXITO: Lab Nutrition. Con su permiso escrito; sin cifras hasta que Lab apruebe una. ===== -->
@@ -1204,21 +1259,28 @@
     </section>
 
 
-    <!-- ===== SERVICIOS: ÍNDICE ===== -->
+    <!-- ===== SERVICIOS: ÍNDICE del catálogo de 3 líneas. Los precios son los de servicios.html. ===== -->
     <section class="py-24 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
       <div class="pegado">
         <p class="k mb-4">Lo que hacemos</p>
-        <h2 class="headline">Seis servicios.<br>Uno ya cobra solo.</h2>
-        <p class="mt-4 text-sm max-w-xs">Con Mercado Pago, hecho en Perú.</p>
+        <h2 class="headline">Nueve servicios.<br>Tres líneas.</h2>
+        <p class="mt-4 text-sm max-w-xs">Vender en línea, automatizar con IA y crecer con anuncios. Hecho en Lima.</p>
       </div>
-      <ol class="idx">
-        <li class="hot"><a href="suscripciones.html"><span class="idx__n">01</span><span class="idx__t">Suscripciones</span><span class="idx__d">Cobro automático recurrente con Mercado Pago, instalado sobre tu Shopify actual. Sin migrar, sin Plus, sin pedirle al cliente que pague a mano cada mes.</span><span class="idx__tag">Hecho en Perú, con soporte local</span></a></li>
-        <li><a href="asesor-digital.html"><span class="idx__n">02</span><span class="idx__t">Asesor IA</span><span class="idx__d">Recomienda con tu catálogo real, arma el pedido en el chat y manda el link de pago de Mercado Pago. Precio y stock de tu tienda, no del modelo.</span><span class="idx__tag">App propia</span></a></li>
-        <li><a href="servicios.html"><span class="idx__n">03</span><span class="idx__t">Apps a medida</span><span class="idx__d">Lo que el App Store no resuelve: integraciones con pasarelas, ERP y facturación peruana.</span><span class="idx__tag">Para Shopify</span></a></li>
-        <li><a href="servicios.html"><span class="idx__n">04</span><span class="idx__t">Tiendas</span><span class="idx__d">Creación desde cero y migración desde WooCommerce sin perder el historial de clientes.</span><span class="idx__tag">Desde S/ 1,900</span></a></li>
-        <li><a href="servicios.html"><span class="idx__n">05</span><span class="idx__t">Paid media</span><span class="idx__d">Meta, Google y TikTok. Medimos cada sol hasta la venta.</span><span class="idx__tag">Mensual</span></a></li>
-        <li><a href="servicios.html"><span class="idx__n">06</span><span class="idx__t">IA y buscadores</span><span class="idx__d">Que tu tienda la lean bien Google y los agentes de compra: datos estructurados, catálogo legible, respuestas citables.</span><span class="idx__tag">Nuevo</span></a></li>
-      </ol>
+      <div>
+        <ol class="idx">
+          <li><a href="servicios.html#web"><span class="idx__n">01</span><span class="idx__t">Página web</span><span class="idx__d">Para negocios de servicios: te encuentran, ven lo que ofreces y te escriben por WhatsApp.</span><span class="idx__tag">Boceto gratis</span></a></li>
+          <li><a href="servicios.html#tienda"><span class="idx__n">02</span><span class="idx__t">Tienda Shopify</span><span class="idx__d">Con tu marca y tu dominio. Nueva o migrada desde otra plataforma, con pagos y envíos integrados.</span><span class="idx__tag">Desde S/ 1,900</span></a></li>
+          <li><a href="suscripciones.html"><span class="idx__n">03</span><span class="idx__t">App de Suscripciones</span><span class="idx__d">Tu cliente se suscribe y Mercado Pago le cobra cada mes, sobre tu Shopify actual. Sin migrar y sin Plus.</span><span class="idx__tag">S/ 3,900 + desde S/ 390 al mes</span></a></li>
+          <li><a href="asesor-digital.html"><span class="idx__n">04</span><span class="idx__t">Asesor Digital</span><span class="idx__d">Recomienda con tu catálogo real, arma el pedido en el chat y manda el link de pago de Mercado Pago.</span><span class="idx__tag">A cotizar</span></a></li>
+          <li class="hot"><a href="servicios.html#diagnostico"><span class="idx__n">05</span><span class="idx__t">Diagnóstico de IA</span><span class="idx__d">Las 3 tareas que tu equipo puede dejar de hacer a mano, por escrito y en 2 días hábiles.</span><span class="idx__tag">Gratis</span></a></li>
+          <li><a href="servicios.html#taller"><span class="idx__n">06</span><span class="idx__t">Taller de IA</span><span class="idx__d">3 horas para tu equipo: qué usar, cómo pedirlo y qué datos no subir.</span><span class="idx__tag">A cotizar</span></a></li>
+          <li><a href="servicios.html#automatizacion"><span class="idx__n">07</span><span class="idx__t">Automatización con IA</span><span class="idx__d">Formularios, avisos, reportes y respuestas que se hacen solos, con las herramientas que ya usas.</span><span class="idx__tag">A cotizar</span></a></li>
+          <li><a href="servicios.html#politica"><span class="idx__n">08</span><span class="idx__t">Política de uso de IA</span><span class="idx__d">IA con reglas: tu equipo sabe qué usar y qué no subir.</span><span class="idx__tag">A cotizar</span></a></li>
+          <li><a href="servicios.html#anuncios"><span class="idx__n">09</span><span class="idx__t">Anuncios</span><span class="idx__d">Meta, Google y TikTok, medidos hasta la venta. Empezamos con una revisión de tu cuenta.</span><span class="idx__tag">Revisión gratis</span></a></li>
+        </ol>
+        <p class="puertas__nota">Montos en soles. No incluyen el 8% del recibo por honorarios. Nuestras cuotas son fijas: no
+          cobramos un porcentaje de tus ventas. La comisión de Mercado Pago la cobra Mercado Pago directamente a tu negocio.</p>
+      </div>
     </section>
 
     <!-- ===== CÓMO TRABAJAMOS ===== -->
@@ -1228,23 +1290,23 @@
         <h2 class="headline">Cinco pasos.<br>Ninguno se salta.</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-4">
-        <div class="process-card"><div class="step-number">01</div><h3>Inmersión</h3><p class="text-sm mt-2">Tu negocio, tu margen, tu cliente. Antes de proponer nada.</p></div>
-        <div class="process-card"><div class="step-number">02</div><h3>Definición</h3><p class="text-sm mt-2">Reglas de negocio por escrito y aprobadas. Sale un documento, no una promesa.</p></div>
-        <div class="process-card"><div class="step-number">03</div><h3>Construcción</h3><p class="text-sm mt-2">Se construye, se prueba con datos reales y se muestra funcionando.</p></div>
-        <div class="process-card"><div class="step-number">04</div><h3>Salida</h3><p class="text-sm mt-2">A producción acompañada: los primeros cobros y pedidos, monitoreados.</p></div>
-        <div class="process-card"><div class="step-number">05</div><h3>Soporte</h3><p class="text-sm mt-2">Dos meses incluidos. Después, mantenimiento mensual si lo quieres.</p></div>
+        <div class="process-card"><div class="step-number">01</div><h3>Conversación</h3><p class="text-sm mt-2">Nos escribes por WhatsApp o desde esta web. Te respondemos en menos de 24 horas.</p></div>
+        <div class="process-card"><div class="step-number">02</div><h3>Algo gratis, para ti</h3><p class="text-sm mt-2">Una llamada de 20 minutos y, en 2 días hábiles, tu diagnóstico, tu boceto o la revisión de tus anuncios.</p></div>
+        <div class="process-card"><div class="step-number">03</div><h3>Propuesta por escrito</h3><p class="text-sm mt-2">Qué se hace, cuánto cuesta y en cuánto tiempo. Antes de empezar, no después.</p></div>
+        <div class="process-card"><div class="step-number">04</div><h3>Construcción</h3><p class="text-sm mt-2">Se construye, se prueba con tus datos reales y lo ves funcionando antes de salir.</p></div>
+        <div class="process-card"><div class="step-number">05</div><h3>Salida y soporte</h3><p class="text-sm mt-2">Te acompañamos en la salida y te enseñamos a usarlo. El soporte va escrito en la propuesta.</p></div>
       </div>
     </section>
 
-    <!-- ===== CIERRE: las tres puertas otra vez ===== -->
+    <!-- ===== CIERRE: el cotizador y lo gratis ===== -->
     <section class="cta-section text-left my-20 scroll-reveal">
       <h2 class="headline mb-4 relative z-10">Cotiza<br>en un minuto.</h2>
-      <p class="max-w-2xl mb-8 relative z-10">Tres preguntas, el precio publicado y tu cotización lista para mandar por
-        WhatsApp. Te respondemos en menos de 24 horas.</p>
+      <p class="max-w-2xl mb-8 relative z-10">Tres preguntas y tu cotización lista para mandar por WhatsApp. O empieza
+        gratis: un diagnóstico de IA o el boceto de tu web. Te respondemos en menos de 24 horas.</p>
       <div class="relative z-10 flex flex-wrap gap-4">
-        <button type="button" class="btn" data-cotiza="plan">Cotiza tu app de Suscripciones</button>
-        <button type="button" class="btn" data-cotiza="asesor">Cotiza tu asesor</button>
-        <button type="button" class="btn" data-cotiza="tienda">Cotiza tu tienda</button>
+        <button type="button" class="btn" data-cotiza="">Cotiza en un minuto</button>
+        <button type="button" class="btn btn-secondary" data-cotiza="ia">Diagnóstico de IA gratis</button>
+        <button type="button" class="btn btn-secondary" data-cotiza="web">Boceto de tu web gratis</button>
       </div>
     </section>
   </main>
@@ -1310,7 +1372,7 @@
       const WA = '51975200420';
       const PRODUCTOS = {
         plan: {
-          titulo: 'Suscripciones', cab: 'Cotiza tu app de Suscripciones', msg: 'mi APP de Suscripciones', pagina: 'suscripciones.html',
+          titulo: 'Suscripciones', cab: 'Cotiza tu app de Suscripciones', msg: 'mi APP de Suscripciones', pagina: 'suscripciones.html', shopify: true,
           suma: 'Suscripciones: que tu cliente vuelva a comprar solo',
           preguntas: [
             { q: '¿Tu tienda ya está en Shopify?', c: 'Shopify', ops: ['Sí', 'Todavía no', 'Uso otra plataforma'] },
@@ -1326,7 +1388,7 @@
           plazo: 'Tres semanas de desarrollo y una de ajuste, con los primeros cobros monitoreados.',
         },
         asesor: {
-          titulo: 'Asesor Digital', cab: 'Cotiza tu asesor', msg: 'mi ASESOR digital', pagina: 'asesor-digital.html',
+          titulo: 'Asesor Digital', cab: 'Cotiza tu asesor', msg: 'mi ASESOR digital', pagina: 'asesor-digital.html', shopify: true,
           suma: 'Asesor Digital: atiende y vende en el chat',
           preguntas: [
             { q: '¿Tu tienda ya está en Shopify?', c: 'Shopify', ops: ['Sí', 'Todavía no', 'Uso otra plataforma'] },
@@ -1348,8 +1410,47 @@
           precio: r => [[r[0] === 'WordPress u otra web' ? 'Migración a Shopify' : 'Tienda nueva en Shopify', 'desde S/ 1,900', 'desde S/ 1,900']],
           plazo: 'Cuatro semanas de la firma a la tienda vendiendo. Te enseñamos a manejarla y tienes dos meses de soporte.',
         },
+        // Catálogo del 5 dic 2026. Lo nuevo va «a cotizar» hasta que tenga precio publicado; lo gratis es la entrada.
+        web: {
+          titulo: 'Página web', cab: 'Cotiza tu página web', msg: 'mi PÁGINA WEB', pagina: 'servicios.html#web', etiqueta: 'Precio',
+          suma: 'Página web: con tu marca y tu WhatsApp',
+          preguntas: [
+            { q: '¿Qué vende tu negocio?', c: 'Vendo', ops: ['Servicios', 'Productos', 'Las dos cosas'] },
+            { q: '¿Tienes web hoy?', c: 'Web hoy', ops: ['No tengo', 'Tengo una que no me sirve', 'Solo redes sociales'] },
+            { q: '¿Qué quieres que haga tu web?', c: 'Quiero', ops: ['Que me escriban por WhatsApp', 'Que reserven citas', 'Que me encuentren en Google', 'Todavía no lo sé'] },
+          ],
+          precio: () => [['Página web a tu medida', 'a cotizar', 'página web a cotizar'], ['Boceto de tu portada con tu marca', 'gratis', 'boceto gratis']],
+          plazo: 'Te mandamos el boceto de tu portada en 2 días hábiles.',
+          // Quien vende productos necesita carrito: se le cotiza también la tienda.
+          marca: r => r[0] !== 'Servicios' ? 'tienda' : null,
+          aviso: r => r[0] !== 'Servicios' ? 'Si vendes productos, te conviene una tienda en Shopify: te la cotizamos también.' : null,
+        },
+        ia: {
+          titulo: 'Diagnóstico de IA', cab: 'Pide tu diagnóstico de IA', msg: 'mi DIAGNÓSTICO de IA', pagina: 'servicios.html#ia', etiqueta: 'Precio',
+          pide: 'Hola Pixel, quiero mi diagnóstico de IA gratis.', gratis: true,
+          suma: 'Diagnóstico de IA gratis',
+          preguntas: [
+            { q: '¿Cuántas personas trabajan en tu empresa?', c: 'Equipo', ops: ['De 1 a 4', 'De 5 a 20', 'De 21 a 200', 'Más de 200'] },
+            { q: '¿Por dónde te escriben más tus clientes?', c: 'Me escriben por', ops: ['WhatsApp', 'Correo', 'Instagram', 'Teléfono'] },
+            { q: '¿Qué tarea le quita más tiempo a tu equipo?', c: 'Tarea', ops: ['Responder lo mismo', 'Pedidos y cotizaciones', 'Reportes y Excel', 'Agendar citas', 'Otra'] },
+          ],
+          precio: () => [['Llamada de 20 minutos y tu «Mapa de 3 tareas»', 'gratis', 'diagnóstico gratis']],
+          plazo: 'Tu «Mapa de 3 tareas» llega por escrito 2 días hábiles después de la llamada.',
+        },
+        anuncios: {
+          titulo: 'Anuncios', cab: 'Cotiza tus anuncios', msg: 'mis ANUNCIOS', pagina: 'servicios.html#anuncios', etiqueta: 'Precio',
+          suma: 'Anuncios: Meta, Google y TikTok',
+          preguntas: [
+            { q: '¿Dónde anuncias hoy?', c: 'Anuncio en', ops: ['Meta (Facebook e Instagram)', 'Google', 'TikTok', 'Todavía no anuncio'] },
+            { q: '¿Cuánto inviertes al mes en anuncios?', c: 'Inversión al mes', ops: ['Menos de S/ 500', 'De S/ 500 a S/ 2,000', 'Más de S/ 2,000'] },
+            { q: '¿Dónde vendes?', c: 'Vendo en', ops: ['Mi tienda o web', 'WhatsApp e Instagram', 'Local físico'] },
+          ],
+          precio: () => [['Gestión de anuncios', 'a cotizar', 'gestión a cotizar'], ['Revisión de tu cuenta: 3 hallazgos', 'gratis', 'revisión gratis']],
+          plazo: 'La revisión gratis llega 2 días hábiles después de que nos das acceso de lectura a tu cuenta.',
+        },
       };
-      const ELEGIR = [['plan', 'Mi app de Suscripciones'], ['asesor', 'Mi asesor digital'], ['tienda', 'Mi tienda Shopify']];
+      const ELEGIR = [['web', 'Mi página web'], ['tienda', 'Mi tienda Shopify'], ['plan', 'Mi app de Suscripciones'],
+        ['asesor', 'Mi asesor digital'], ['ia', 'Un diagnóstico de IA gratis'], ['anuncios', 'Mis anuncios']];
 
       const raiz = document.documentElement;
       const dlg = document.getElementById('cot'), cuerpo = document.getElementById('cot-cuerpo');
@@ -1404,9 +1505,9 @@
 
       function mensaje() {
         const P = PRODUCTOS[prod];
-        const lineas = ['Hola Pixel, quiero cotizar ' + P.msg + '.'];
+        const lineas = [P.pide || 'Hola Pixel, quiero cotizar ' + P.msg + '.'];
         P.preguntas.forEach((Q, i) => lineas.push('· ' + Q.c + ': ' + resp[i]));
-        lineas.push('Precio publicado: ' + P.precio(resp).map(f => f[2]).join(' + ') + '.');
+        lineas.push((P.etiqueta || 'Precio publicado') + ': ' + P.precio(resp).map(f => f[2]).join(' + ') + '.');
         const extra = [...cuerpo.querySelectorAll('.cot__suma input:checked')].map(x => PRODUCTOS[x.value].titulo);
         if (extra.length) lineas.push('También quiero cotizar: ' + extra.join(' y ') + '.');
         return lineas.join('\n');
@@ -1414,7 +1515,9 @@
 
       function final() {
         const P = PRODUCTOS[prod];
-        const sinShopify = prod !== 'tienda' && resp[0] !== 'Sí';
+        const sinShopify = P.shopify && resp[0] !== 'Sí';
+        const marcar = P.marca ? P.marca(resp) : (sinShopify ? 'tienda' : null);   // la app necesita Shopify: la tienda va sí o sí
+        const aviso = P.aviso ? P.aviso(resp) : (sinShopify ? 'La app se instala sobre Shopify: te cotizamos también la tienda.' : null);
         cab.textContent = P.cab;
 
         const precio = el('div', 'cot__precio');
@@ -1425,7 +1528,7 @@
         Object.keys(PRODUCTOS).filter(k => k !== prod).forEach(k => {
           const lab = el('label'), inp = el('input');
           inp.type = 'checkbox'; inp.value = k;
-          inp.checked = k === 'tienda' && sinShopify;   // la app necesita Shopify: la tienda va sí o sí
+          inp.checked = k === marcar;
           lab.append(inp, el('span', '', PRODUCTOS[k].suma));
           suma.appendChild(lab);
         });
@@ -1446,9 +1549,9 @@
           el('h3', 'cot__q', 'Tu cotización'),
           el('p', 'cot__resp', P.preguntas.map((Q, i) => Q.c + ': ' + resp[i]).join(' · ')),
           precio,
-          el('p', 'cot__nota', P.plazo + ' No incluye el 8% del recibo por honorarios.'),
+          el('p', 'cot__nota', P.plazo + (P.gratis ? '' : ' No incluye el 8% del recibo por honorarios.')),
         ];
-        if (sinShopify) nodos.push(el('p', 'cot__nota', 'La app se instala sobre Shopify: te cotizamos también la tienda.'));
+        if (aviso) nodos.push(el('p', 'cot__nota', aviso));
         nodos.push(suma, wa, el('p', 'cot__nota', 'Te respondemos en menos de 24 horas.'), pie);
         pintar(nodos, 'Listo', 1);
         actualizar();
@@ -1485,9 +1588,13 @@
       // La rueda y el dedo mueven la hoja, no la página de atrás (Lenis escucha en window).
       ['wheel', 'touchmove'].forEach(ev => dlg.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
 
-      // Enlaces directos para la bio y los anuncios: #cotiza-suscripciones, #cotiza-asesor, #cotiza-tienda.
-      // #cotiza-plan se mantiene porque ya circula en anuncios y en la bio; abre lo mismo que #cotiza-suscripciones.
-      const porHash = () => { const m = location.hash.match(/^#cotiza-(plan|suscripciones|asesor|tienda)$/); if (m) abrir(m[1] === 'suscripciones' ? 'plan' : m[1]); };
+      // Enlaces directos para la bio, los anuncios y los mensajes: #cotiza-suscripciones, #cotiza-asesor, #cotiza-tienda,
+      // #cotiza-web, #cotiza-ia y #cotiza-anuncios. #cotiza-plan se mantiene porque ya circula en anuncios y en la bio;
+      // abre lo mismo que #cotiza-suscripciones. #cotiza solo (el «Cotiza» de las otras páginas) abre la lista para elegir.
+      const porHash = () => {
+        const m = location.hash.match(/^#cotiza(?:-(plan|suscripciones|asesor|tienda|web|ia|anuncios))?$/);
+        if (m) abrir(m[1] === 'suscripciones' ? 'plan' : (m[1] || ''));
+      };
       window.addEventListener('hashchange', porHash);
       porHash();
     })();
