@@ -22,7 +22,7 @@ Detalle y precios: https://pixeldigital.vercel.app/servicios.html
 
 ### Automatizar con IA
 
-- [Diagnóstico de IA](https://pixeldigital.vercel.app/servicios.html#diagnostico): gratis. Llamada de 20 minutos y, en 2 días hábiles, un «Mapa de 3 tareas» por escrito: las tareas que el equipo puede dejar de hacer a mano, con la herramienta, el costo al mes y las horas que ahorra.
+- [Diagnóstico de IA](https://pixeldigital.vercel.app/servicios.html#diagnostico): gratis. Llamada de 20 minutos y, en 48 horas, un «Mapa de 3 tareas» por escrito: las tareas que el equipo puede dejar de hacer a mano, con la herramienta, el costo al mes y las horas que ahorra.
 - [Taller de IA para tu equipo](https://pixeldigital.vercel.app/servicios.html#taller): 3 horas, en línea o presencial en Lima, hasta 15 personas. Incluye una política de uso de 1 página. A cotizar.
 - [Automatización con IA](https://pixeldigital.vercel.app/servicios.html#automatizacion): un flujo funcionando con las herramientas del negocio (WhatsApp, Gmail, Google Sheets, formularios o Shopify), con manual y 30 días de ajustes. A cotizar, por flujo.
 - [Política de uso de IA](https://pixeldigital.vercel.app/servicios.html#politica): documento de 1 página con qué herramientas se usan, qué datos no se suben y quién revisa. Es una guía de trabajo, no asesoría legal. A cotizar.
@@ -34,7 +34,7 @@ Detalle y precios: https://pixeldigital.vercel.app/servicios.html
 ## Cómo trabajamos
 
 1. Conversación por WhatsApp o desde la web. Respuesta en menos de 24 horas.
-2. Algo gratis, hecho para el negocio: diagnóstico de IA, boceto de la web o revisión de los anuncios, en 2 días hábiles.
+2. Algo gratis, hecho para el negocio: diagnóstico de IA, boceto de la web o revisión de los anuncios, en 48 horas.
 3. Propuesta por escrito: qué se hace, cuánto cuesta y en cuánto tiempo, antes de empezar.
 4. Construcción y prueba con datos reales.
 5. Salida acompañada y soporte escrito en la propuesta.
