@@ -1,13 +1,45 @@
 # Pixel Digital
 
-> Agencia peruana de ecommerce que desarrolla apps propias para Shopify, con
-> aplicaciones en producción. Su especialidad es cobrar suscripciones de forma
-> automática en Shopify usando Mercado Pago.
+> Tecnología e IA para empresas en Perú. Pixel trabaja en tres líneas: vender en
+> línea (página web, tienda Shopify, app de Suscripciones y Asesor Digital),
+> automatizar con IA (diagnóstico, taller, automatizaciones y política de uso) y
+> crecer con anuncios en Meta, Google y TikTok. También desarrolla apps propias
+> para Shopify, como la app que cobra suscripciones sola con Mercado Pago.
 
-Fundada y dirigida por Israel Sarmiento. Opera desde Lima, para tiendas
-Shopify en Perú. Sitio: https://pixeldigital.vercel.app/
+Fundada y dirigida por Israel Sarmiento. Opera desde Lima y trabaja en línea con
+negocios de todo el Perú. Sitio: https://pixeldigital.vercel.app/
 
-## El problema que resuelve
+## Servicios
+
+Detalle y precios: https://pixeldigital.vercel.app/servicios.html
+
+### Vender en línea
+
+- [Página web para tu negocio](https://pixeldigital.vercel.app/servicios.html#web): para negocios que venden servicios (clínicas, estéticas, estudios, restaurantes), con botón de WhatsApp y reservas. A cotizar. El boceto de la portada es gratis.
+- [Tienda online en Shopify](https://pixeldigital.vercel.app/servicios.html#tienda): nueva o migración desde otra plataforma, con pagos y envíos integrados. Desde S/1,900, con dos meses de soporte incluidos.
+- [App de Suscripciones](https://pixeldigital.vercel.app/suscripciones.html): cobro automático recurrente con Mercado Pago sobre la tienda Shopify actual, sin migrar y sin Shopify Plus.
+- [Asesor Digital](https://pixeldigital.vercel.app/asesor-digital.html): asistente con IA que recomienda con el catálogo y el precio reales de la tienda, arma el pedido y manda un link de pago de Mercado Pago dentro del chat. NO cobra suscripciones recurrentes: solo lee los planes activos. A cotizar.
+
+### Automatizar con IA
+
+- [Diagnóstico de IA](https://pixeldigital.vercel.app/servicios.html#diagnostico): gratis. Llamada de 20 minutos y, en 48 horas, un «Mapa de 3 tareas» por escrito: las tareas que el equipo puede dejar de hacer a mano, con la herramienta, el costo al mes y las horas que ahorra.
+- [Taller de IA para tu equipo](https://pixeldigital.vercel.app/servicios.html#taller): 3 horas, en línea o presencial en Lima, hasta 15 personas. Incluye una política de uso de 1 página. A cotizar.
+- [Automatización con IA](https://pixeldigital.vercel.app/servicios.html#automatizacion): un flujo funcionando con las herramientas del negocio (WhatsApp, Gmail, Google Sheets, formularios o Shopify), con manual y 30 días de ajustes. A cotizar, por flujo.
+- [Política de uso de IA](https://pixeldigital.vercel.app/servicios.html#politica): documento de 1 página con qué herramientas se usan, qué datos no se suben y quién revisa. Es una guía de trabajo, no asesoría legal. A cotizar.
+
+### Crecer con anuncios
+
+- [Anuncios en Meta, Google y TikTok](https://pixeldigital.vercel.app/servicios.html#anuncios): campañas medidas hasta la venta, con un reporte cada semana. Empieza con una revisión gratis de la cuenta: 3 hallazgos con sus números. Para negocios que venden en línea e invierten desde S/500 al mes. A cotizar.
+
+## Cómo trabajamos
+
+1. Conversación por WhatsApp o desde la web. Respuesta en menos de 24 horas.
+2. Algo gratis, hecho para el negocio: diagnóstico de IA, boceto de la web o revisión de los anuncios, en 48 horas.
+3. Propuesta por escrito: qué se hace, cuánto cuesta y en cuánto tiempo, antes de empezar.
+4. Construcción y prueba con datos reales.
+5. Salida acompañada y soporte escrito en la propuesta.
+
+## La app de Suscripciones: el problema que resuelve
 
 Shopify solo ejecuta el cobro de un contrato de suscripción a través de cinco
 pasarelas: Shopify Payments, PayPal Express, Authorize.net, Adyen y Stripe.
@@ -32,37 +64,42 @@ Asesor Digital que atiende en el chat con el catálogo, el precio y el stock
 reales de su tienda, y su operación conectada.
 Detalle: https://pixeldigital.vercel.app/proyectos.html#lab-nutrition
 
-## Servicios
-
-- [Suscripciones con cobro automático](https://pixeldigital.vercel.app/suscripciones.html): la app a medida, su precio, sus límites reales y las preguntas frecuentes.
-- [Asesor Digital](https://pixeldigital.vercel.app/asesor-digital.html): asistente con IA que recomienda con el catálogo y el precio reales de la tienda, arma el pedido y manda un link de pago de Mercado Pago dentro del chat. NO cobra suscripciones recurrentes: solo lee los planes activos.
-- [Servicios](https://pixeldigital.vercel.app/servicios.html): apps Shopify a medida, creación y migración de tiendas, paid media, SEO y posicionamiento en modelos de IA.
-- [Proyectos](https://pixeldigital.vercel.app/proyectos.html): el caso de Lab Nutrition y las tiendas, anuncios y producción visual de Virago Dress, Fiji Swimwear y TeenLife Perú.
-- [Caso de estudio](https://pixeldigital.vercel.app/caso-de-estudio.html): cómo trabajamos un ecommerce con paid media, desarrollo web y estrategia.
-- [Contacto](https://pixeldigital.vercel.app/contacto.html)
-
 ## Precios de referencia
+
+Página web, Asesor Digital, taller, automatización, política de uso de IA y
+anuncios: a cotizar, según cada negocio. Diagnóstico de IA, boceto de la web y
+revisión de la cuenta de anuncios: gratis.
+
+Tienda Shopify: desde S/1,900, con dos meses de soporte incluidos.
 
 Suscripciones: instalación de S/3,900 por única vez, más cuota mensual según
 suscriptores activos — S/390 hasta 50, S/690 de 51 a 200, S/1,190 de 201 a 500.
 La cuota es fija y en soles: Pixel no cobra un porcentaje de las ventas.
-No incluye el 8% del recibo por honorarios. La comisión de Mercado Pago la cobra
-Mercado Pago directamente al comercio: 3.49% + S/1 + IGV con el dinero al
-instante, o 3.29% + S/1 + IGV a 14 días, para crédito, débito y dinero en
-cuenta, según la página de suscripciones de Mercado Pago (revisada el 22 de
-noviembre de 2026).
+La comisión de Mercado Pago la cobra Mercado Pago directamente al comercio:
+3.49% + S/1 + IGV con el dinero al instante, o 3.29% + S/1 + IGV a 14 días, para
+crédito, débito y dinero en cuenta, según la página de suscripciones de Mercado
+Pago (revisada el 22 de noviembre de 2026). Plazo: tres semanas de desarrollo,
+una de estabilización acompañada y dos meses de soporte incluidos.
 
-Plazo: tres semanas de desarrollo, una de estabilización acompañada y dos meses
-de soporte incluidos.
+Los montos no incluyen el 8% del recibo por honorarios.
 
 ## Límites que declaramos antes de firmar
 
-- La app cobra en Perú. Para otro país, se adapta a pedido.
+- La app de Suscripciones cobra en Perú. Para otro país, se adapta a pedido.
 - Fuera de Shopify Plus, la plataforma aplica un solo descuento de producto por
   artículo. Si una suscripción coincide con una promoción vigente, se aplica una
   de las dos condiciones, no ambas sumadas.
 - El Asesor Digital no cobra suscripciones: muestra los planes y el cobro lo
-  hace la app de suscripciones.
+  hace la app de Suscripciones.
+- La IA trabaja con la revisión del equipo del cliente. La política de uso de IA
+  es una guía de trabajo, no asesoría legal.
+- Los talleres presenciales son en Lima.
+
+## Otras páginas
+
+- [Proyectos](https://pixeldigital.vercel.app/proyectos.html): el caso de Lab Nutrition y las tiendas, anuncios y producción visual de Virago Dress, Fiji Swimwear y TeenLife Perú.
+- [Caso de estudio](https://pixeldigital.vercel.app/caso-de-estudio.html): cómo trabajamos un ecommerce con paid media, desarrollo web y estrategia.
+- [Contacto](https://pixeldigital.vercel.app/contacto.html)
 
 ## Contacto
 

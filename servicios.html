@@ -5,93 +5,578 @@
   <script>document.documentElement.classList.add('js')</script>
 
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servicios de Estrategia Digital • PIXEL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Servicios: página web, tienda Shopify, IA y anuncios • PIXEL</title>
   <meta name="description"
-    content="Desarrollamos apps propias para Shopify. Suscripciones con cobro automático por Mercado Pago, apps a medida, creación y migración de tiendas, Paid Media y SEO.">
+    content="Tecnología e IA para empresas en Perú. Página web, tienda Shopify, app de Suscripciones, Asesor Digital, diagnóstico y taller de IA, automatizaciones y anuncios. Empieza gratis.">
+  <link rel="canonical" href="https://pixeldigital.vercel.app/servicios.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Pixel Digital">
+  <meta property="og:url" content="https://pixeldigital.vercel.app/servicios.html">
+  <meta property="og:title" content="Servicios de Pixel: vender en línea, automatizar con IA y crecer con anuncios">
+  <meta property="og:description"
+    content="Empieza gratis: un diagnóstico de IA para tu equipo o el boceto de tu web, hechos para tu negocio.">
+  <meta property="og:image" content="https://pixeldigital.vercel.app/img/og-pixel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pixel: tu negocio vende en línea y trabaja con IA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pixeldigital.vercel.app/img/og-pixel.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FFFFFF">
 
+  <link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="tw.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    .service-detail {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity .3s ease;
-      opacity: 0;
+    body {
+      cursor: auto;
     }
 
-    .service-detail.open {
-      max-height: 300px;
-      opacity: 1;
-    }
-
-    .service-card-extended {
-      border: 1px solid var(--linea-clara);
-      padding: 0;
-transition: all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      color: var(--gris-oscuro);
--webkit-backdrop-filter: blur(10px);
-      border-left: 5px solid var(--rojo-acento);
-      overflow: hidden;
-    }
-
-    .service-card-extended:hover {
-      transform: translateY(-4px);
-border-left-color: var(--naranja);
-    }
-
-    .service-card-header {
-      padding: 1.5rem;
+    .btn {
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      justify-content: space-between;
     }
 
-    .service-card-header .expand-icon {
-      transition: transform .3s ease;
+    /* El encabezado fijo no tapa el título al saltar a una sección o a un servicio. */
+    section[id],
+    .srv > li[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    .sus-eyebrow {
+      font-family: var(--fuente-mono);
+      font-size: .84rem;
+      color: var(--rojo-acento);
+      font-weight: 600;
+    }
+
+    /* Saltos a las tres líneas: texto con filete, sin botones. */
+    .saltos {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem 1.6rem;
+    }
+
+    .saltos a {
+      color: var(--tinta);
+      font-weight: 650;
+      text-decoration: none;
+      border-bottom: 1px solid var(--linea-fuerte);
+      padding-bottom: .2rem;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .saltos a:hover,
+    .saltos a:focus-visible {
+      color: var(--rojo-acento);
+      border-color: var(--rojo-acento);
+    }
+
+    .saltos span {
       color: var(--muted);
-      flex-shrink: 0;
+      font-weight: 500;
+      font-size: .82rem;
+      margin-right: .4rem;
     }
 
-    .service-card-header.expanded .expand-icon {
-      transform: rotate(180deg);
-      color: var(--rojo-acento);
+    /* Lo gratis: dos cajas con filete fino. */
+    .regalos {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
     }
 
-    .service-detail-content {
-      padding: 0 1.5rem 1.5rem;
-      border-top: 1px solid var(--linea-clara);
+    @media (min-width: 820px) {
+      .regalos {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
     }
 
-    .service-feature {
+    .regalo {
+      border: 1px solid var(--linea-clara);
+      padding: clamp(1.4rem, 3vw, 2rem);
       display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
+      flex-direction: column;
+      gap: .9rem;
     }
 
-    .service-feature i {
+    .regalo .k {
+      margin: 0;
+    }
+
+    .regalo__t {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -.022em;
+      color: var(--tinta);
+    }
+
+    .regalo p {
+      margin: 0;
+      color: var(--gris-oscuro);
+    }
+
+    .regalo .btn {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    /* Cada línea: título pegado a la izquierda y sus servicios a la derecha. */
+    .linea,
+    .casa {
+      border-top: 1px solid var(--linea-clara);
+      padding: 5rem 0 3rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .linea,
+      .casa {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+        gap: 3.5rem;
+      }
+    }
+
+    .linea__lado p {
+      margin: 1rem 0 0;
+      max-width: 40ch;
+    }
+
+    .dato {
+      font-size: .88rem;
+      line-height: 1.6;
+      color: var(--gris-oscuro);
+      border-left: 2px solid var(--rojo-acento);
+      padding-left: .9rem;
+    }
+
+    .dato a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .srv {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--tinta);
+    }
+
+    .srv > li {
+      display: grid;
+      grid-template-columns: 2.4rem minmax(0, 1fr);
+      gap: .35rem 1rem;
+      padding: 1.6rem 0 1.7rem;
+      border-bottom: 1px solid var(--linea-clara);
+    }
+
+    .srv__n {
+      font-size: .82rem;
+      color: var(--muted);
+      padding-top: .5rem;
+    }
+
+    .srv__t {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+      font-weight: 750;
+      line-height: 1.12;
+      letter-spacing: -.022em;
+      color: var(--tinta);
+    }
+
+    .srv__marca {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: .45rem;
+      font-size: .74rem;
+      font-weight: 650;
+      letter-spacing: 0;
+      line-height: 1.4;
       color: var(--rojo-acento);
-      margin-top: 3px;
-      flex-shrink: 0;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: .05rem .55rem;
+    }
+
+    .srv__d,
+    .srv__lista,
+    .srv__pie {
+      grid-column: 2;
+    }
+
+    .srv__d {
+      margin: .3rem 0 0;
+      color: var(--gris-oscuro);
+      max-width: 62ch;
+    }
+
+    .srv__lista {
+      list-style: none;
+      margin: .8rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .4rem;
+      font-size: .9rem;
+      color: var(--gris-oscuro);
+    }
+
+    .srv__lista li {
+      position: relative;
+      padding-left: 1.1rem;
+    }
+
+    .srv__lista li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .72em;
+      width: .5rem;
+      height: 1px;
+      background: var(--rojo-acento);
+    }
+
+    .srv__pie {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .6rem 1.4rem;
+      margin-top: 1.1rem;
+      padding-top: .85rem;
+      border-top: 1px dashed var(--linea-fuerte);
+    }
+
+    .srv__precio {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .1rem .45rem;
+      font-size: .84rem;
+      color: var(--gris-oscuro);
+    }
+
+    .srv__precio b {
+      font-size: 1.4rem;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      color: var(--tinta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .srv__precio small {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .srv__cta {
+      font-weight: 650;
+      font-size: .92rem;
+      color: var(--rojo-acento);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .srv__cta:hover,
+    .srv__cta:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .nota-linea {
+      margin: 1.2rem 0 0;
+      font-size: .9rem;
+      color: var(--gris-oscuro);
+    }
+
+    .nota-linea a,
+    .casa a {
+      color: var(--rojo-acento);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .nota-linea a:hover,
+    .casa a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .precios-nota {
+      margin: 1rem 0 0;
+      font-size: .76rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .casa p {
+      margin: 0 0 1rem;
+      max-width: 62ch;
+      color: var(--gris-oscuro);
+    }
+
+    /* Preguntas: las mismas reglas que el home. */
+    .faq details {
+      border-bottom: 1px solid var(--linea-clara);
+      padding: 1.1rem 0;
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.02rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      color: var(--tinta);
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none
+    }
+
+    .faq summary::after {
+      content: '+';
+      color: var(--rojo-acento);
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .faq details[open] summary::after {
+      content: '−'
+    }
+
+    .faq p {
+      margin: .85rem 0 0;
+      color: var(--gris-oscuro);
+      max-width: 68ch;
+    }
+
+    .cta-section .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Servicios de Pixel Digital",
-    "description": "Suscripciones con cobro automatico, apps Shopify a medida, creacion y migracion de tiendas, paid media y posicionamiento en buscadores e IA.",
-    "url": "https://pixeldigital.vercel.app/servicios.html",
-    "inLanguage": "es-PE",
-    "isPartOf": { "@type": "WebSite", "name": "Pixel Digital", "url": "https://pixeldigital.vercel.app/" },
-    "publisher": { "@id": "https://pixeldigital.vercel.app/#organizacion" }
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Servicios de Pixel",
+  "description": "Tecnología e IA para empresas en Perú, en tres líneas: vender en línea, automatizar con IA y crecer con anuncios.",
+  "url": "https://pixeldigital.vercel.app/servicios.html",
+  "inLanguage": "es-PE",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Pixel Digital",
+    "url": "https://pixeldigital.vercel.app/"
+  },
+  "publisher": {
+    "@id": "https://pixeldigital.vercel.app/#organizacion"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Service",
+          "name": "Página web para tu negocio",
+          "serviceType": "Diseño web",
+          "category": "Vender en línea",
+          "url": "https://pixeldigital.vercel.app/servicios.html#web",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Service",
+          "name": "Tienda online en Shopify",
+          "serviceType": "Creación de tiendas Shopify",
+          "category": "Vender en línea",
+          "url": "https://pixeldigital.vercel.app/servicios.html#tienda",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "PEN",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 1900,
+              "priceCurrency": "PEN"
+            }
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Service",
+          "name": "App de Suscripciones",
+          "serviceType": "Cobro recurrente con Mercado Pago en Shopify",
+          "category": "Vender en línea",
+          "url": "https://pixeldigital.vercel.app/servicios.html#suscripciones",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "PEN",
+            "price": 3900,
+            "description": "S/ 3,900 una vez, más desde S/ 390 al mes según suscriptores activos"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Service",
+          "name": "Asesor Digital",
+          "serviceType": "Asistente de ventas con IA para Shopify",
+          "category": "Vender en línea",
+          "url": "https://pixeldigital.vercel.app/servicios.html#asesor",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "Service",
+          "name": "Diagnóstico de IA",
+          "serviceType": "Consultoría de IA",
+          "category": "Automatizar con IA",
+          "url": "https://pixeldigital.vercel.app/servicios.html#diagnostico",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "PEN",
+            "price": 0
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "Service",
+          "name": "Taller de IA para tu equipo",
+          "serviceType": "Capacitación en IA",
+          "category": "Automatizar con IA",
+          "url": "https://pixeldigital.vercel.app/servicios.html#taller",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "Service",
+          "name": "Automatización con IA",
+          "serviceType": "Automatización de procesos",
+          "category": "Automatizar con IA",
+          "url": "https://pixeldigital.vercel.app/servicios.html#automatizacion",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "Service",
+          "name": "Política de uso de IA",
+          "serviceType": "Consultoría de IA",
+          "category": "Automatizar con IA",
+          "url": "https://pixeldigital.vercel.app/servicios.html#politica",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "Service",
+          "name": "Anuncios en Meta, Google y TikTok",
+          "serviceType": "Gestión de anuncios",
+          "category": "Crecer con anuncios",
+          "url": "https://pixeldigital.vercel.app/servicios.html#anuncios",
+          "provider": {
+            "@id": "https://pixeldigital.vercel.app/#organizacion"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Perú"
+          }
+        }
+      }
+    ]
   }
+}
   </script>
   <script type="application/ld+json">
   {
@@ -102,6 +587,46 @@ border-left-color: var(--naranja);
       { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://pixeldigital.vercel.app/servicios.html" }
     ]
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿La IA reemplaza a mi equipo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Le quita tareas repetitivas, como responder lo mismo o pasar datos a mano. Las decisiones y la revisión siguen en tu equipo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa con los datos de mi empresa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Antes de automatizar, definimos qué datos se usan y cuáles no se suben a ninguna herramienta. Queda por escrito."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué algunos precios dicen «a cotizar»?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque dependen de tu caso: cuántas personas son, qué herramientas usas y qué tareas quieres resolver. Después de la llamada te mandamos el precio por escrito."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Trabajan solo en Lima?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trabajamos en línea con negocios de todo el Perú. Los talleres presenciales son en Lima."
+      }
+    }
+  ]
+}
   </script>
   <!-- Meta Pixel · Pixel Digital -->
   <script>
@@ -116,11 +641,18 @@ border-left-color: var(--naranja);
   <noscript><img height="1" width="1" style="display:none" alt=""
   src="https://www.facebook.com/tr?id=4748549178756369&ev=PageView&noscript=1"/></noscript>
   <!-- Fin Meta Pixel -->
+  <link rel="stylesheet" href="tw.css">
 </head>
 
 <body>
-  <div class="cursor-dot"></div>
-  <div class="cursor-outline"></div>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/> <line x1="4" x2="20" y1="6" y2="6"/> <line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/> <path d="M7 17 17 7"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  </svg>
 
   <header
     class="sticky top-0 left-0 right-0 z-40 bg-fondo-crema/80 border-b border-[var(--linea-clara)]">
@@ -129,429 +661,322 @@ border-left-color: var(--naranja);
         <span class="logo-text">Pixel.</span>
       </a>
       <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-[var(--gris-oscuro)]">
+        <a href="servicios.html" class="nav-link transition-colors active" aria-current="page">Servicios</a>
+        <a href="servicios.html#ia" class="nav-link transition-colors">IA para empresas</a>
         <a href="suscripciones.html" class="nav-link transition-colors">Suscripciones</a>
-        <a href="asesor-digital.html" class="nav-link transition-colors">Asesor IA</a>
-        <a href="servicios.html" class="nav-link transition-colors active">Servicios</a>
         <a href="proyectos.html" class="nav-link transition-colors">Proyectos</a>
         <a href="contacto.html" class="nav-link transition-colors">Contacto</a>
         <a href="index.html#cotiza" class="nav-cta">Cotiza</a>
       </nav>
       <button id="mobile-menu-btn" class="lg:hidden text-2xl text-[var(--gris-oscuro)]"
-        aria-label="Abrir menú de navegación" aria-expanded="false">
-        <i class="fas fa-bars"></i>
+        aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="ico ico-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ico ico-x" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
     <div id="mobile-menu" class="hidden lg:hidden bg-fondo-crema border-t border-[var(--linea-clara)]">
       <a href="index.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Inicio</a>
+      <a href="servicios.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link active">Servicios</a>
+      <a href="servicios.html#ia" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">IA para empresas</a>
       <a href="suscripciones.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Suscripciones</a>
-      <a href="asesor-digital.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Asesor IA</a>
-      <a href="proyectos.html"
-        class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Proyectos</a>
-      <a href="caso-de-estudio.html"
-        class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Resultados</a>
+      <a href="proyectos.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Proyectos</a>
       <a href="contacto.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Contacto</a>
-      <a href="servicios.html"
-        class="block text-center py-3 nav-link font-bold text-[var(--rojo-acento)]">
-        Servicios
-      </a>
+      <a href="index.html#cotiza" class="block text-center py-3 nav-link font-bold text-[var(--rojo-acento)]">Cotiza</a>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-20 pb-20">
-    <h1 class="headline text-center text-5xl md: mb-4 scroll-reveal">Lo que hacemos</h1>
-    <p class="text-center text-lg text-[var(--muted)] max-w-2xl mx-auto mb-16 scroll-reveal">Todo lo que hacemos para tiendas
-      Shopify en Perú, de la tienda a los anuncios. Toca un servicio para ver el detalle.</p>
+  <main class="max-w-7xl mx-auto px-4">
 
-    <!-- ===== SERVICIOS EXPANDIBLES ===== -->
-    <section class="py-12 scroll-reveal">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-rotate fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Suscripciones con cobro automático</h3>
-                <p class="text-sm text-[var(--muted)]">Shopify y Mercado Pago cobrando solos cada mes. Sin migrar de
-                  plataforma y sin necesitar Shopify Plus.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Debito
-                  automatico recurrente con tarjeta de credito y debito</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Widget de
-                  suscripcion en la pagina de producto, dentro de tu propio tema</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Panel para
-                  gestionar suscriptores, pausas y bajas</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Segmentos en
-                  Shopify listos para campanas y remarketing</span></div>
-              <a href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20suscripciones%20con%20cobro%20autom%C3%A1tico%20en%20mi%20Shopify"
-                target="_blank" rel="noopener noreferrer" class="btn mt-4 text-sm">Hablemos</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-code fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Apps Shopify a medida</h3>
-                <p class="text-sm text-[var(--muted)]">Desarrollamos apps para Shopify, propias y a medida. Lo que
-                  el App Store no resuelve, lo desarrollamos.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Apps propias
-                  en produccion: suscripciones, envio geolocalizado y asesor con IA</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Integracion
-                  con pasarelas, ERP y sistemas de facturacion peruanos</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Instalada en
-                  tu tienda y mantenida por nosotros</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Migracion
-                  desde WooCommerce sin perder historial de clientes</span></div>
-              <a href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20necesito%20una%20app%20a%20medida%20para%20mi%20Shopify"
-                target="_blank" rel="noopener noreferrer" class="btn mt-4 text-sm">Hablemos</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-shopping-cart fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Creación de tiendas Shopify</h3>
-                <p class="text-sm text-[var(--muted)]">Lanzamos tu tienda online optimizada para convertir y crecer
-                  desde el día uno.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Diseño UX/UI
-                  personalizado orientado a conversión</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Integración
-                  de pasarelas de pago y logística</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Optimización
-                  de velocidad y SEO técnico</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Capacitación
-                  completa del equipo</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-bullhorn fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Paid media (anuncios)</h3>
-                <p class="text-sm text-[var(--muted)]">Gestionamos tus anuncios en Meta, TikTok y Google para obtener un
-                  ROI real.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Estrategia
-                  full-funnel (awareness → conversión)</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Creación de
-                  audiencias custom y lookalike</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">A/B testing
-                  continuo de creatividades</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Reportes
-                  semanales con insights accionables</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-search-dollar fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Posicionamiento en IA y SEO</h3>
-                <p class="text-sm text-[var(--muted)]">Hacemos que tus clientes te encuentren en Google antes que a tu
-                  competencia.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Auditoría
-                  SEO técnica completa</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span
-                  class="text-sm">Investigación de keywords con IA</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Optimización
-                  on-page y off-page</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Tracking y
-                  reportes de posicionamiento</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-camera-retro fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Fotografía de producto</h3>
-                <p class="text-sm text-[var(--muted)]">Producción visual estratégica para que tu catálogo enamore y
-                  venda más.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Dirección de
-                  arte y styling profesional</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Fotografía
-                  de producto en estudio y lifestyle</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span
-                  class="text-sm">Postproducción y retoque avanzado</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Entrega
-                  optimizada para web y redes sociales</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-drafting-compass fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Optimización de diseño (UX/UI)</h3>
-                <p class="text-sm text-[var(--muted)]">Auditamos y rediseñamos tu web para maximizar las conversiones.
-                </p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Auditoría
-                  heurística de usabilidad</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Mapas de
-                  calor y análisis de comportamiento</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Prototipado
-                  interactivo en Figma</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span
-                  class="text-sm">Implementación pixel-perfect</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-cogs fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Estrategia de ecommerce</h3>
-                <p class="text-sm text-[var(--muted)]">Gestión integral para un crecimiento sostenible y escalable.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Plan
-                  estratégico trimestral personalizado</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Gestión
-                  omnicanal (web, redes, email)</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">CRM y
-                  automatizaciones de marketing</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Dashboard de
-                  KPIs en tiempo real</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-envelope-open-text fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Email marketing</h3>
-                <p class="text-sm text-[var(--muted)]">Automatizamos campañas para vender más y fidelizar a tus
-                  clientes.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Flujos
-                  automatizados (bienvenida, abandono, recompra)</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Segmentación
-                  avanzada de audiencias</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Diseño de
-                  newsletters premium</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">A/B testing
-                  de asuntos y contenido</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="service-card-extended">
-          <div class="service-card-header" onclick="toggleService(this)">
-            <div class="flex items-center gap-4">
-              <div><i class="fas fa-users-cog fa-2x text-[var(--rojo-acento)]"></i></div>
-              <div>
-                <h3 class="font-semibold text-lg">Segmentación de audiencias</h3>
-                <p class="text-sm text-[var(--muted)]">Identificamos y optimizamos las audiencias que realmente
-                  convierten.</p>
-              </div>
-            </div>
-            <i class="fas fa-chevron-down expand-icon"></i>
-          </div>
-          <div class="service-detail">
-            <div class="service-detail-content">
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Análisis de
-                  buyer persona basado en datos</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Construcción
-                  de audiencias custom y lookalike</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Retargeting
-                  avanzado multi-plataforma</span></div>
-              <div class="service-feature"><i class="fas fa-check-circle text-sm"></i><span class="text-sm">Optimización
-                  continua por cohortes</span></div>
-              <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn mt-4 text-sm">Cotizar</a>
-            </div>
-          </div>
-        </div>
-
+    <!-- ===== PORTADA: la marca y las tres líneas del catálogo (aprobado el 5 dic 2026) ===== -->
+    <section class="portada portada--serv pt-8 pb-14 md:pb-16">
+      <div class="portada__texto">
+        <p class="sus-eyebrow">Tecnología e IA para empresas · Hecho en Perú</p>
+        <h1 class="headline mt-4">Tres líneas.<br>Un solo <span class="text-highlight">equipo</span>.</h1>
+        <p class="mt-5 max-w-xl md:text-lg">Vender en línea, automatizar con IA y crecer con anuncios. Lo que te
+          vendemos, lo usamos en Pixel todos los días.</p>
+        <ul class="saltos">
+          <li><a href="#vender"><span>01</span>Vender en línea</a></li>
+          <li><a href="#ia"><span>02</span>Automatizar con IA</a></li>
+          <li><a href="#crecer"><span>03</span>Crecer con anuncios</a></li>
+          <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+        </ul>
       </div>
-
-      <!-- Mobile scroll cards -->
-      <div class="md:hidden overflow-x-auto flex gap-4 pb-4 mt-6">
-        <a href="https://wa.me/51975200420" target="_blank" rel="noopener noreferrer"
-          class="service-card flex-shrink-0 w-3/4">
-          <div class="flex items-center gap-4">
-            <div><i class="fas fa-rotate fa-2x"></i></div>
-            <div>
-              <h3 class="font-semibold text-lg">Suscripciones automáticas</h3>
-              <p class="text-sm">Shopify y Mercado Pago cobrando solos.</p>
-            </div>
-          </div>
-        </a>
-        <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-          class="service-card flex-shrink-0 w-3/4">
-          <div class="flex items-center gap-4">
-            <div><i class="fas fa-shopping-cart fa-2x"></i></div>
-            <div>
-              <h3 class="font-semibold text-lg">Creación de tiendas Shopify</h3>
-              <p class="text-sm">Lanzamos tu tienda online optimizada.</p>
-            </div>
-          </div>
-        </a>
-        <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-          class="service-card flex-shrink-0 w-3/4">
-          <div class="flex items-center gap-4">
-            <div><i class="fas fa-bullhorn fa-2x"></i></div>
-            <div>
-              <h3 class="font-semibold text-lg">Paid media (anuncios)</h3>
-              <p class="text-sm">Gestionamos tus anuncios para un ROI real.</p>
-            </div>
-          </div>
-        </a>
-        <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-          class="service-card flex-shrink-0 w-3/4">
-          <div class="flex items-center gap-4">
-            <div><i class="fas fa-search-dollar fa-2x"></i></div>
-            <div>
-              <h3 class="font-semibold text-lg">Posicionamiento en IA y SEO</h3>
-              <p class="text-sm">Hacemos que tus clientes te encuentren.</p>
-            </div>
-          </div>
-        </a>
-        <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-          class="service-card flex-shrink-0 w-3/4">
-          <div class="flex items-center gap-4">
-            <div><i class="fas fa-camera-retro fa-2x"></i></div>
-            <div>
-              <h3 class="font-semibold text-lg">Fotografía de producto</h3>
-              <p class="text-sm">Producción visual estratégica para tu catálogo.</p>
-            </div>
-          </div>
-        </a>
-      </div>
+      <figure class="portada__foto hero-visual">
+        <div class="foto"><img src="img/fotos/equipo-1080.webp" srcset="img/fotos/equipo-640.webp 640w, img/fotos/equipo-1080.webp 1080w" sizes="(min-width: 1024px) 36vw, 100vw" width="1080" height="1350" alt="Dos emprendedoras trabajan juntas en la laptop de su florería" fetchpriority="high" decoding="async"></div>
+        <span class="chip chip--1"><i aria-hidden="true"></i>Te respondemos en menos de 24 horas</span>
+      </figure>
     </section>
 
-    <!-- ===== PROCESO ===== -->
-    <section class="py-24 scroll-reveal">
-      <h2 class="headline mb-4">Cómo trabajamos</h2>
-      <p class="text-lg max-w-3xl mb-16">Cinco pasos, del primer diagnóstico a la mejora de cada mes.</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 text-center">
-        <div class="process-card">
-          <div class="step-number">1</div>
-          <i class="fas fa-binoculars fa-2x text-[var(--rojo-acento)] mb-3"></i>
-          <h3 class="font-bold text-base text-gray-800">Inmersión</h3>
-          <p class="text-sm mt-2">Entendemos tu negocio, mercado y objetivos a fondo.</p>
+    <!-- ===== LO GRATIS: la entrada de cada conversación ===== -->
+    <section id="gratis" class="pb-14 scroll-reveal">
+      <p class="k mb-4">Empieza gratis</p>
+      <h2 class="headline">Algo hecho para tu negocio,<br>antes de pagar nada.</h2>
+      <div class="regalos">
+        <div class="regalo">
+          <span class="foto foto--43 abre-img regalo__foto"><img src="img/fotos/diagnostico-960.webp" srcset="img/fotos/diagnostico-640.webp 640w, img/fotos/diagnostico-960.webp 960w" sizes="(min-width: 820px) 45vw, 100vw" width="960" height="720" alt="Emprendedor toma notas durante una llamada" loading="lazy" decoding="async"></span>
+          <p class="k">Diagnóstico de IA</p>
+          <h3 class="regalo__t">3 tareas que tu equipo puede dejar de hacer a mano.</h3>
+          <p>Una llamada de 20 minutos y, en 48 horas, tu «Mapa de 3 tareas» por escrito: la herramienta, el
+            costo al mes y las horas que te ahorra.</p>
+          <a class="btn" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20mi%20diagn%C3%B3stico%20de%20IA%20gratis." target="_blank" rel="noopener noreferrer">Pide tu diagnóstico</a>
         </div>
-        <div class="process-card">
-          <div class="step-number">2</div>
-          <i class="fas fa-map-signs fa-2x text-[var(--rojo-acento)] mb-3"></i>
-          <h3 class="font-bold text-base text-gray-800">Estrategia</h3>
-          <p class="text-sm mt-2">Diseñamos un plan a medida, con datos.</p>
-        </div>
-        <div class="process-card">
-          <div class="step-number">3</div>
-          <i class="fas fa-laptop-code fa-2x text-[var(--rojo-acento)] mb-3"></i>
-          <h3 class="font-bold text-base text-gray-800">Ejecución</h3>
-          <p class="text-sm mt-2">Creamos, desarrollamos y lanzamos las iniciativas.</p>
-        </div>
-        <div class="process-card">
-          <div class="step-number">4</div>
-          <i class="fas fa-chart-pie fa-2x text-[var(--rojo-acento)] mb-3"></i>
-          <h3 class="font-bold text-base text-gray-800">Análisis</h3>
-          <p class="text-sm mt-2">Medimos el rendimiento y vemos qué funciona.</p>
-        </div>
-        <div class="process-card">
-          <div class="step-number">5</div>
-          <i class="fas fa-sync-alt fa-2x text-[var(--rojo-acento)] mb-3"></i>
-          <h3 class="font-bold text-base text-gray-800">Optimización</h3>
-          <p class="text-sm mt-2">Ajustamos cada mes según los resultados.</p>
+        <div class="regalo">
+          <span class="foto foto--43 abre-img regalo__foto"><img src="img/fotos/boceto-960.webp" srcset="img/fotos/boceto-640.webp 640w, img/fotos/boceto-960.webp 960w" sizes="(min-width: 820px) 45vw, 100vw" width="960" height="720" alt="Dos emprendedoras revisan algo juntas en un celular" loading="lazy" decoding="async"></span>
+          <p class="k">Boceto de tu web</p>
+          <h3 class="regalo__t">Te regalamos un boceto de tu web, hecho con tu marca.</h3>
+          <p>Tu portada con tu logo, tus colores y lo que vendes, para que veas cómo se vería antes de decidir.</p>
+          <a class="btn" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20el%20boceto%20gratis%20de%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">Pide tu boceto</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== CTA BOTTOM ===== -->
-    <section class="cta-section text-left my-10 scroll-reveal">
-      <h2 class="headline mb-4 relative z-10">¿Listo para empezar?</h2>
-      <p class="text-xl max-w-2xl mb-10 relative z-10">Cuéntanos qué necesita tu tienda. Te respondemos en menos de
-        24 horas y la primera conversación no tiene costo.</p>
-      <div class="relative z-10 flex flex-wrap gap-4">
-        <a href="contacto.html" class="btn text-lg">Contáctanos</a>
-        <a href="https://cotizacion-umber.vercel.app/" target="_blank" rel="noopener noreferrer"
-          class="btn btn-secondary text-lg">Cotizar servicios</a>
+    <!-- ===== LÍNEA 1 ===== -->
+    <section id="vender" class="linea">
+      <div class="linea__lado pegado">
+        <p class="k mb-4">01 · Vender en línea</p>
+        <h2 class="headline">Tu propio canal<br>para vender.</h2>
+        <p class="dato">En Perú, 937,610 negocios venden por internet. Solo unos 27,700 tienen un canal propio: 3 de
+          cada 100. <a href="https://elperuano.pe/notas-suplemento/articulo/134-el-comercio-electronico-consolida-su-dinamismo"
+            target="_blank" rel="noopener">CAPECE en El Peruano, 28 set 2026</a></p>
+        <figure class="linea__foto foto foto--43 abre-img"><img src="img/fotos/vender-960.webp" srcset="img/fotos/vender-640.webp 640w, img/fotos/vender-960.webp 960w" sizes="(min-width: 1024px) 30vw, 100vw" width="960" height="720" alt="Emprendedora revisa un pedido en su celular junto a cajas listas para enviar" loading="lazy" decoding="async"></figure>
+      </div>
+      <div>
+        <ol class="srv">
+        <li id="web">
+          <span class="srv__n">01</span>
+          <h3 class="srv__t">Página web para tu negocio <span class="srv__marca">Nuevo</span></h3>
+          <p class="srv__d">Para negocios que venden servicios: clínicas, estéticas, estudios y restaurantes. Te encuentran, ven lo que ofreces y te escriben o reservan por WhatsApp. Si vendes productos, te conviene la tienda (02).</p>
+          <ul class="srv__lista">
+            <li>Diseño con tu marca, pensado primero para el celular</li>
+            <li>Botón de WhatsApp y reservas de citas</li>
+            <li>Te ayudamos a crear tu Perfil de Empresa en Google</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>A cotizar</b>con el boceto de tu portada gratis</p>
+            <a class="srv__cta" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20el%20boceto%20gratis%20de%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">Pide tu boceto <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li id="tienda">
+          <span class="srv__n">02</span>
+          <h3 class="srv__t">Tienda online en Shopify</h3>
+          <p class="srv__d">Para negocios que venden productos. Con tu marca y tu dominio, y los pagos y envíos integrados.</p>
+          <ul class="srv__lista">
+            <li>Tienda nueva o migración desde otra plataforma</li>
+            <li>Te enseñamos a manejarla: productos, pedidos, todo</li>
+            <li>Dos meses de soporte incluidos</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><small>desde</small><b>S/ 1,900</b></p>
+            <a class="srv__cta" href="index.html#cotiza-tienda">Cotiza tu tienda <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li id="suscripciones">
+          <span class="srv__n">03</span>
+          <h3 class="srv__t">App de Suscripciones</h3>
+          <p class="srv__d">Para quien vende algo que se vuelve a comprar. Tu cliente se suscribe y Mercado Pago le cobra solo, en tu Shopify actual.</p>
+          <ul class="srv__lista">
+            <li>Sin migrar de plataforma y sin Shopify Plus</li>
+            <li>Cobro cada 1, 2, 3 o 6 meses, y el pedido entra solo a tu tienda</li>
+            <li>Cuota fija: no cobramos un porcentaje de tus ventas</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>S/ 3,900</b>una vez, más desde S/ 390 al mes</p>
+            <a class="srv__cta" href="suscripciones.html">Ver la app <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li id="asesor">
+          <span class="srv__n">04</span>
+          <h3 class="srv__t">Asesor Digital</h3>
+          <p class="srv__d">Un asistente con IA en el chat de tu tienda. Recomienda con tu catálogo, tu precio y tu stock reales, y arma el pedido.</p>
+          <ul class="srv__lista">
+            <li>Atiende a cualquier hora</li>
+            <li>Manda el link de pago de Mercado Pago dentro del chat</li>
+            <li>Si un producto no está en tu catálogo, no lo recomienda</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>A cotizar</b>según tu catálogo</p>
+            <a class="srv__cta" href="asesor-digital.html">Ver el asesor <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        </ol>
+        <p class="precios-nota">Montos en soles. No incluyen el 8% del recibo por honorarios. Nuestras cuotas son fijas: no
+          cobramos un porcentaje de tus ventas. La comisión de Mercado Pago la cobra Mercado Pago directamente a tu negocio.</p>
       </div>
     </section>
 
+    <!-- ===== LÍNEA 2 ===== -->
+    <section id="ia" class="linea">
+      <div class="linea__lado pegado">
+        <p class="k mb-4">02 · Automatizar con IA</p>
+        <h2 class="headline">IA que tu equipo<br>usa bien.</h2>
+        <p class="dato">8 de cada 10 empresas en Perú ya usan IA, pero solo el 13 % a nivel avanzado
+          (<a href="https://andina.pe/agencia/noticia-peru-13-empresas-usan-inteligencia-artificial-a-nivel-avanzado-1090373.aspx"
+            target="_blank" rel="noopener">CAPECE en Andina, 4 set 2026</a>). Y solo el 10 % tiene una política de uso
+          (<a href="https://www.ey.com/es_pe/newsroom/2026/06/empresas-adoptan-ia-brechas" target="_blank"
+            rel="noopener">EY Perú, jun 2026</a>).</p>
+        <figure class="linea__foto foto foto--43 abre-img"><img src="img/fotos/ia-960.webp" srcset="img/fotos/ia-640.webp 640w, img/fotos/ia-960.webp 960w" sizes="(min-width: 1024px) 30vw, 100vw" width="960" height="720" alt="Emprendedora conversa por teléfono frente a su laptop" loading="lazy" decoding="async"></figure>
+      </div>
+      <div>
+        <ol class="srv" start="5">
+        <li id="diagnostico">
+          <span class="srv__n">05</span>
+          <h3 class="srv__t">Diagnóstico de IA <span class="srv__marca">Gratis</span></h3>
+          <p class="srv__d">Las 3 tareas que tu equipo puede dejar de hacer a mano, con la herramienta, el costo al mes y las horas que te ahorra.</p>
+          <ul class="srv__lista">
+            <li>Llamada de 20 minutos</li>
+            <li>Tu «Mapa de 3 tareas» por escrito, en 48 horas</li>
+            <li>Sin compromiso de compra</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>Gratis</b></p>
+            <a class="srv__cta" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20mi%20diagn%C3%B3stico%20de%20IA%20gratis." target="_blank" rel="noopener noreferrer">Pide tu diagnóstico <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li id="taller">
+          <span class="srv__n">06</span>
+          <h3 class="srv__t">Taller de IA para tu equipo <span class="srv__marca">Nuevo</span></h3>
+          <p class="srv__d">3 horas, en línea o presencial en Lima, para hasta 15 personas.</p>
+          <ul class="srv__lista">
+            <li>Instrucciones listas para las tareas de tu rubro</li>
+            <li>Qué datos no se suben a ninguna herramienta</li>
+            <li>Salen con una política de uso de 1 página</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>A cotizar</b></p>
+            <a class="srv__cta" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20cotizar%20un%20taller%20de%20IA%20para%20mi%20equipo." target="_blank" rel="noopener noreferrer">Cotiza tu taller <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li id="automatizacion">
+          <span class="srv__n">07</span>
+          <h3 class="srv__t">Automatización con IA <span class="srv__marca">Nuevo</span></h3>
+          <p class="srv__d">Un flujo funcionando con las herramientas que ya usas: formularios, avisos, reportes y respuestas que se hacen solos.</p>
+          <ul class="srv__lista">
+            <li>Con WhatsApp, Gmail, Google Sheets, formularios o Shopify</li>
+            <li>Manual de uso y 30 días de ajustes</li>
+            <li>La IA trabaja con la revisión de tu equipo</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>A cotizar</b>por flujo</p>
+            <a class="srv__cta" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20cotizar%20una%20automatizaci%C3%B3n%20con%20IA." target="_blank" rel="noopener noreferrer">Cotiza tu automatización <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li id="politica">
+          <span class="srv__n">08</span>
+          <h3 class="srv__t">Política de uso de IA <span class="srv__marca">Nuevo</span></h3>
+          <p class="srv__d">IA con reglas: tu equipo sabe qué usar y qué no subir. Un documento de 1 página, hecho para tu empresa.</p>
+          <ul class="srv__lista">
+            <li>Qué herramientas se usan y para qué</li>
+            <li>Qué datos no se suben y quién revisa</li>
+            <li>Es una guía de trabajo, no asesoría legal</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>A cotizar</b></p>
+            <a class="srv__cta" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20cotizar%20una%20pol%C3%ADtica%20de%20uso%20de%20IA%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">Cotiza tu política <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        </ol>
+        <p class="nota-linea">¿Buscas un asistente de IA que atienda en tu tienda? Es el <a href="#asesor">Asesor
+            Digital</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== LÍNEA 3 ===== -->
+    <section id="crecer" class="linea">
+      <div class="linea__lado pegado">
+        <p class="k mb-4">03 · Crecer con anuncios</p>
+        <h2 class="headline">Anuncios medidos<br>hasta la venta.</h2>
+        <p>Para negocios que ya venden en línea y quieren saber cuánto les cuesta cada cliente.</p>
+        <figure class="linea__foto foto foto--43 abre-img"><img src="img/fotos/crecer-960.webp" srcset="img/fotos/crecer-640.webp 640w, img/fotos/crecer-960.webp 960w" sizes="(min-width: 1024px) 30vw, 100vw" width="960" height="720" alt="Un repartidor entrega un pedido en la puerta de una clienta" loading="lazy" decoding="async"></figure>
+      </div>
+      <div>
+        <ol class="srv" start="9">
+        <li id="anuncios">
+          <span class="srv__n">09</span>
+          <h3 class="srv__t">Anuncios en Meta, Google y TikTok</h3>
+          <p class="srv__d">Armamos y medimos tus campañas con un número que manda: cuánto te cuesta cada venta.</p>
+          <ul class="srv__lista">
+            <li>Revisión gratis de tu cuenta: 3 hallazgos con tus números</li>
+            <li>Un reporte cada semana: qué funcionó y qué se corta</li>
+            <li>Para negocios que venden en línea e invierten desde S/ 500 al mes</li>
+          </ul>
+          <div class="srv__pie">
+            <p class="srv__precio"><b>A cotizar</b>con la revisión de tu cuenta gratis</p>
+            <a class="srv__cta" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20la%20revisi%C3%B3n%20gratis%20de%20mi%20cuenta%20de%20anuncios." target="_blank" rel="noopener noreferrer">Pide tu revisión <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== EN CASA ===== -->
+    <section class="casa scroll-reveal">
+      <div>
+        <p class="k mb-4">En casa</p>
+        <h2 class="headline">Lo que te vendemos,<br>lo usamos.</h2>
+      </div>
+      <div>
+        <p>En Pixel usamos IA todos los días: para leer nuestros anuncios, seguir a cada contacto y producir nuestro
+          contenido. Lo probamos primero en casa; después te lo ofrecemos.</p>
+        <p>Y en la tienda de un cliente: Lab Nutrition usa la app de Suscripciones y el Asesor Digital.
+          <a href="proyectos.html#lab-nutrition">Ver el caso</a></p>
+      </div>
+    </section>
+
+    <!-- ===== CÓMO TRABAJAMOS: el mismo método del home ===== -->
+    <section id="como-trabajamos" class="py-20 border-t border-[var(--linea-clara)] scroll-reveal">
+      <div class="mb-10">
+        <p class="k mb-4">Cómo trabajamos</p>
+        <h2 class="headline">Cinco pasos.<br>Ninguno se salta.</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-4">
+        <div class="process-card"><div class="step-number">01</div><h3>Conversación</h3><p class="text-sm mt-2">Nos escribes por WhatsApp o desde esta web. Te respondemos en menos de 24 horas.</p></div>
+        <div class="process-card"><div class="step-number">02</div><h3>Algo gratis, para ti</h3><p class="text-sm mt-2">Una llamada de 20 minutos y, en 48 horas, tu diagnóstico, tu boceto o la revisión de tus anuncios.</p></div>
+        <div class="process-card"><div class="step-number">03</div><h3>Propuesta por escrito</h3><p class="text-sm mt-2">Qué se hace, cuánto cuesta y en cuánto tiempo. Antes de empezar, no después.</p></div>
+        <div class="process-card"><div class="step-number">04</div><h3>Construcción</h3><p class="text-sm mt-2">Se construye, se prueba con tus datos reales y lo ves funcionando antes de salir.</p></div>
+        <div class="process-card"><div class="step-number">05</div><h3>Salida y soporte</h3><p class="text-sm mt-2">Te acompañamos en la salida y te enseñamos a usarlo. El soporte va escrito en la propuesta.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== PREGUNTAS ===== -->
+    <section id="preguntas" class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
+      <div class="pegado">
+        <p class="k mb-4">Antes de escribirnos</p>
+        <h2 class="headline">Lo que nos<br>preguntan.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿La IA reemplaza a mi equipo?</summary>
+          <p>No. Le quita tareas repetitivas, como responder lo mismo o pasar datos a mano. Las decisiones y la revisión siguen en tu equipo.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa con los datos de mi empresa?</summary>
+          <p>Antes de automatizar, definimos qué datos se usan y cuáles no se suben a ninguna herramienta. Queda por escrito.</p>
+        </details>
+        <details>
+          <summary>¿Por qué algunos precios dicen «a cotizar»?</summary>
+          <p>Porque dependen de tu caso: cuántas personas son, qué herramientas usas y qué tareas quieres resolver. Después de la llamada te mandamos el precio por escrito.</p>
+        </details>
+        <details>
+          <summary>¿Trabajan solo en Lima?</summary>
+          <p>Trabajamos en línea con negocios de todo el Perú. Los talleres presenciales son en Lima.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== CIERRE ===== -->
+    <section class="cta-section cta--foto text-left my-20 scroll-reveal">
+      <div class="relative z-10">
+        <h2 class="headline mb-4">Empieza por<br>lo gratis.</h2>
+        <p class="max-w-2xl mb-8">Un diagnóstico de IA o el boceto de tu web, hechos para tu negocio. Te
+          respondemos en menos de 24 horas.</p>
+        <div class="acciones">
+          <a class="btn" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20mi%20diagn%C3%B3stico%20de%20IA%20gratis." target="_blank" rel="noopener noreferrer">Pide tu diagnóstico de IA</a>
+          <a class="btn btn-secondary" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20quiero%20el%20boceto%20gratis%20de%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener noreferrer">Pide el boceto de tu web</a>
+          <a class="btn btn-secondary" href="index.html#cotiza">Cotiza en un minuto</a>
+        </div>
+      </div>
+      <figure class="cta__foto foto abre-img"><img src="img/fotos/abierto-1080.webp" srcset="img/fotos/abierto-640.webp 640w, img/fotos/abierto-1080.webp 1080w" sizes="(min-width: 1024px) 26vw, 100vw" width="1080" height="1350" alt="Dueña de una tienda voltea el letrero de abierto" loading="lazy" decoding="async"></figure>
+    </section>
   </main>
 
   <footer
@@ -561,54 +986,32 @@ border-left-color: var(--naranja);
         <span class="logo-text">Pixel.</span>
       </a>
       <p class="mt-2">© 2026 Pixel. Todos los derechos reservados.</p>
+      <p class="creditos">Fotos ilustrativas de Pexels.</p>
     </div>
     <div class="text-right">
       <div class="flex justify-end space-x-6 mb-2">
         <a href="https://www.instagram.com/pixel.adigital/" target="_blank" rel="noopener noreferrer"
-          class="text-2xl text-[var(--gris-oscuro)] hover:text-[var(--rojo-acento)] transition-colors"><i
-            class="fab fa-instagram"></i></a>
+          aria-label="Instagram de Pixel: @pixel.adigital"
+          class="text-2xl text-[var(--gris-oscuro)] hover:text-[var(--rojo-acento)] transition-colors"><svg
+            class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
         <a href="https://www.linkedin.com/company/pixelperu" target="_blank" rel="noopener noreferrer"
-          class="text-2xl text-[var(--gris-oscuro)] hover:text-[var(--rojo-acento)] transition-colors"><i
-            class="fab fa-linkedin"></i></a>
-        <a href="https://www.tiktok.com/@pixel.public" target="_blank" rel="noopener noreferrer"
-          class="text-2xl text-[var(--gris-oscuro)] hover:text-[var(--rojo-acento)] transition-colors"><i
-            class="fab fa-tiktok"></i></a>
-        <a href="https://www.behance.net/pixelpublic" target="_blank" rel="noopener noreferrer"
-          class="text-2xl text-[var(--gris-oscuro)] hover:text-[var(--rojo-acento)] transition-colors"><i
-            class="fab fa-behance"></i></a>
+          aria-label="LinkedIn de Pixel"
+          class="text-2xl text-[var(--gris-oscuro)] hover:text-[var(--rojo-acento)] transition-colors"><svg
+            class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
       </div>
       <a href="politica-privacidad.html" class="hover:text-[var(--rojo-acento)] transition-colors">Política de privacidad</a>
     </div>
   </footer>
 
-  <!-- WhatsApp floating button -->
-  <a href="https://wa.me/51975200420" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
+  <a href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20servicios." target="_blank" rel="noopener noreferrer" class="whatsapp-float"
     aria-label="Contactar por WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/vendor/gsap-3.12.5.min.js"></script>
+  <script src="js/vendor/ScrollTrigger-3.12.5.min.js"></script>
+  <script src="js/vendor/lenis-1.3.27.min.js"></script>
   <script src="main.js"></script>
-  <script>
-    // Accordion toggle for service details
-    function toggleService(header) {
-      const detail = header.nextElementSibling;
-      const isOpen = detail.classList.toggle('open');
-      header.classList.toggle('expanded', isOpen);
-
-      // Close other open details in same grid
-      if (isOpen) {
-        header.closest('.grid').querySelectorAll('.service-detail.open').forEach(other => {
-          if (other !== detail) {
-            other.classList.remove('open');
-            other.previousElementSibling.classList.remove('expanded');
-          }
-        });
-      }
-    }
-  </script>
   <script>
   /* Eventos del píxel: servicio visto, contacto por WhatsApp/correo/teléfono, agenda y formularios. */
   (function () {

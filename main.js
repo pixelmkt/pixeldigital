@@ -1,19 +1,29 @@
 // main.js — Pixel Digital
-// Motor de movimiento. Tres caminos, y el CSS sabe cuál corre:
+// Motor de movimiento. Cuatro caminos, y el CSS sabe cuál corre:
 //   html.gsap  -> GSAP anima con estilos en línea (texto enmascarado, barridos,
 //                 parallax con scrub, inercia de scroll con Lenis).
 //   html.io    -> sin GSAP: IntersectionObserver + clase is-visible.
-//   ninguno    -> sin JS o con "menos movimiento" pedido: todo visible, quieto.
+//   html.quieto-> con "menos movimiento" pedido: nada se desplaza; lo que entra
+//                 en pantalla aparece con un fundido.
+//   ninguno    -> sin JS: todo visible, quieto.
+//   html.mov   -> se suma a gsap o io: animaciones continuas (avisos, cinta).
 // Regla: nada de lo que se anima puede quedar invisible si algo falla.
 
 document.addEventListener('DOMContentLoaded', () => {
   const html = document.documentElement;
-  // ?motion=1 fuerza la ruta con movimiento (solo para probar en paneles que
-  // tienen "reducir movimiento" activo). ?motion=0 fuerza la estática.
-  const forzar = new URLSearchParams(location.search).get('motion');
+  // ?motion=1 fuerza la ruta con movimiento (para ver la web como la ve un cliente
+  // desde una PC con "reducir movimiento" activo). ?motion=0 fuerza la quieta.
+  // La elección se recuerda en la pestaña, para que siga al pasar de página.
+  let forzar = new URLSearchParams(location.search).get('motion');
+  try {
+    if (forzar === '1' || forzar === '0') sessionStorage.setItem('motion', forzar);
+    else forzar = sessionStorage.getItem('motion');
+  } catch (e) { /* almacenamiento bloqueado: vale solo la URL */ }
   const menosMovimiento = forzar === '1' ? false : forzar === '0' ? true
     : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hayGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  // html.mov: el CSS solo corre lo que se mueve solo (avisos que flotan, cinta, pulso de WhatsApp) con esta clase.
+  if (!menosMovimiento) html.classList.add('mov');
 
   /* ========== Cabecera: filete al hacer scroll ========== */
   const header = document.querySelector('header');
@@ -95,7 +105,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (menosMovimiento) {
-    // Nada se mueve. El CSS ya deja todo visible.
+    // Nada se desplaza: lo que entra en pantalla aparece con un fundido (html.quieto en base.css).
+    // Sin IntersectionObserver, todo queda visible y quieto. Al imprimir, todo visible.
+    if ('IntersectionObserver' in window) {
+      html.classList.add('quieto');
+      const quietos = document.querySelectorAll('.scroll-reveal, [data-reveal], .abre-img');
+      const ioQuieto = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); ioQuieto.unobserve(e.target); }
+        });
+      }, { threshold: 0 });
+      quietos.forEach(el => ioQuieto.observe(el));
+      window.addEventListener('beforeprint', () => quietos.forEach(el => el.classList.add('is-visible')));
+    }
   } else if (hayGsap) {
     html.classList.add('gsap');
     gsap.registerPlugin(ScrollTrigger);
@@ -143,6 +165,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (botones.length) tl.fromTo(botones, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .08 }, '-=.55');
       if (visual) tl.fromTo(visual, { y: 30, opacity: 0, scale: .98 }, { y: 0, opacity: 1, scale: 1, duration: 1 }, '-=.9');
 
+      // Foto de portada: se asienta con un zoom leve; los avisos y la línea de confianza entran después.
+      const fotoImg = hero.querySelector('.portada__foto .foto > img');
+      const chips = hero.querySelectorAll('.chip');
+      const confianza = hero.querySelector('.portada__confianza');
+      if (fotoImg) tl.fromTo(fotoImg, { scale: 1.12 }, { scale: 1, duration: 1.8, clearProps: 'transform' }, '<');
+      if (chips.length) tl.fromTo(chips, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .18, clearProps: 'transform' }, '-=1.1');
+      if (confianza) tl.fromTo(confianza, { opacity: 0 }, { opacity: 1, duration: .7 }, '-=.6');
+
       // Parallax leve del titular al bajar (solo escritorio).
       ScrollTrigger.matchMedia({
         '(min-width: 1024px)': () => {
@@ -177,7 +207,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const grupos = [
       '.kpi-card', '.idx li', '.process-card', '.service-card', '.service-card-extended',
       '.testimonial-card', '.lp-metric-card', '.lp-diff-card', '.ad-block', '.sus-block',
-      '.paso', '.gate', '.faq details', '.precio-fila', '.fila', '.portfolio-card'
+      '.paso', '.gate', '.faq details', '.precio-fila', '.fila', '.portfolio-card',
+      '.lineas__grid > li', '.regalo'
     ];
     grupos.forEach(sel => {
       const els = Array.from(document.querySelectorAll(sel));
