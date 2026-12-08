@@ -2020,3 +2020,548 @@ html.mov .whatsapp-float {
   0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
   100% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
 }
+
+/* ═══════════════ CHAT DE WHATSAPP (js/chat.js) ═══════════════
+   Ventana flotante en escritorio y hoja que sube en el celular. Las reglas van con «.chat» delante
+   porque tw.css carga después y su base pisaría botones y campos con la misma especificidad. */
+.chat[hidden],
+.chat-invitacion[hidden] {
+  display: none;
+}
+
+.chat {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  font-family: var(--fuente-display);
+  color: var(--tinta);
+}
+
+.chat .chat__fondo {
+  display: none;
+}
+
+.chat .chat__ventana {
+  pointer-events: auto;
+  position: absolute;
+  right: 22px;
+  bottom: 88px;
+  width: 372px;
+  height: min(600px, calc(100vh - 112px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--linea-clara);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -12px rgba(17, 17, 19, .3), 0 4px 14px rgba(17, 17, 19, .08);
+}
+
+.chat .chat__cab {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem .7rem .8rem 1rem;
+  background: var(--tinta);
+  color: #fff;
+}
+
+.chat .chat__avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-firma);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.chat .chat__avatar i {
+  font-style: normal;
+  color: var(--rojo-acento);
+}
+
+.chat .chat__quien {
+  min-width: 0;
+}
+
+.chat .chat__nombre {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.chat .chat__estado {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .15rem 0 0;
+  font-size: .78rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, .75);
+}
+
+.chat .chat__estado svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: #25D366;
+}
+
+.chat .chat__x {
+  margin-left: auto;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.chat .chat__x:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.chat .chat__x svg {
+  width: 22px;
+  height: 22px;
+}
+
+.chat .chat__log {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: 1rem .85rem 1.2rem;
+  background: #F4F4F5;
+}
+
+.chat .chat__msj {
+  max-width: 86%;
+  padding: .6rem .8rem;
+  border-radius: 14px;
+  font-size: .94rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.chat .chat__msj--pixel {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--linea-clara);
+  border-top-left-radius: 4px;
+}
+
+.chat .chat__msj--tu {
+  align-self: flex-end;
+  background: #D9FDD3;
+  border-top-right-radius: 4px;
+}
+
+.chat .chat__paso {
+  display: block;
+  margin-bottom: .15rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chat .chat__ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .1rem 0 .2rem;
+}
+
+.chat .chat__op {
+  padding: .5rem .85rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tinta);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.chat .chat__op:hover {
+  border-color: var(--tinta);
+}
+
+.chat .chat__op:focus-visible,
+.chat .chat__x:focus-visible,
+.chat .chat__cta:focus-visible,
+.chat .chat__enviar:focus-visible,
+.chat .chat__mas:focus-visible,
+.chat-invitacion button:focus-visible {
+  outline: 2px solid var(--rojo-acento);
+  outline-offset: 2px;
+}
+
+/* La cotización */
+.chat .chat__cot {
+  width: 100%;
+  max-width: 100%;
+  padding: .9rem .9rem 1rem;
+  white-space: normal;
+}
+
+.chat .chat__cot-tit {
+  margin: 0 0 .55rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.chat .chat__cot-filas {
+  margin: 0;
+  border-top: 1px solid var(--linea-clara);
+}
+
+.chat .chat__cot-filas div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .8rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--linea-clara);
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.chat .chat__cot-filas dt {
+  color: var(--gris-oscuro);
+}
+
+.chat .chat__cot-filas dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.chat .chat__cot-filas .es-gratis dd {
+  color: var(--verde-feedback);
+}
+
+.chat .chat__cot-nota,
+.chat .chat__cot-aviso {
+  margin: .6rem 0 0;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.chat .chat__cot-aviso {
+  padding-left: .6rem;
+  border-left: 2px solid var(--rojo-acento);
+  color: var(--tinta);
+}
+
+/* Lo que se suma: casillas cortas en fila para que la tarjeta no crezca. */
+.chat .chat__suma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .85rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.chat .chat__suma legend {
+  float: left;
+  width: 100%;
+  margin-bottom: .1rem;
+  padding: 0;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.chat .chat__suma label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .32rem .65rem .32rem .5rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.chat .chat__suma label:hover,
+.chat .chat__suma label:has(input:checked) {
+  border-color: var(--tinta);
+}
+
+.chat .chat__suma label:has(input:checked) {
+  background: #F4F4F5;
+}
+
+.chat .chat__suma input {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+/* Verde de WhatsApp con texto oscuro: el blanco sobre #25D366 no se lee bien (contraste 2 a 1). */
+.chat .chat__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: .9rem;
+  padding: .8rem 1rem;
+  border-radius: 10px;
+  background: #25D366;
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+
+.chat .chat__cta:hover {
+  background: #1EBE5A;
+  color: var(--tinta);
+}
+
+.chat .chat__cta svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chat .chat__mas {
+  display: inline-block;
+  margin-top: .65rem;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Escribir */
+.chat .chat__escribe {
+  display: flex;
+  align-items: flex-end;
+  gap: .5rem;
+  padding: .6rem .7rem .35rem;
+  border-top: 1px solid var(--linea-clara);
+  background: #fff;
+}
+
+.chat .chat__escribe textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 120px;
+  padding: .55rem .9rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 21px;
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.chat .chat__escribe textarea:focus {
+  outline: none;
+  border-color: var(--tinta);
+}
+
+.chat .chat__escribe textarea::placeholder {
+  color: var(--muted);
+}
+
+.chat .chat__enviar {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  color: var(--tinta);
+  transition: background-color .15s ease;
+}
+
+.chat .chat__enviar:hover {
+  background: #1EBE5A;
+  color: var(--tinta);
+}
+
+.chat .chat__enviar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.chat .chat__pie {
+  margin: 0;
+  padding: 0 .9rem .55rem;
+  background: #fff;
+  font-size: .72rem;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* El botón verde abre y cierra: con el chat abierto muestra la X. */
+.whatsapp-float .chat-ico-x,
+.whatsapp-float[aria-expanded="true"] .chat-ico-wa {
+  display: none;
+}
+
+.whatsapp-float[aria-expanded="true"] .chat-ico-x {
+  display: block;
+}
+
+/* Invitación junto al botón verde (solo escritorio) */
+.chat-invitacion {
+  position: fixed;
+  right: 22px;
+  bottom: 88px;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  max-width: 270px;
+  padding: .25rem;
+  background: #fff;
+  border: 1px solid var(--linea-clara);
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: 0 14px 34px -10px rgba(17, 17, 19, .28);
+  font-family: var(--fuente-display);
+}
+
+.chat-invitacion .chat-invitacion__ir {
+  padding: .55rem .2rem .55rem .7rem;
+  background: transparent;
+  color: var(--tinta);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-invitacion .chat-invitacion__x {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chat-invitacion .chat-invitacion__x svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Celular: hoja que sube desde abajo, con la página quieta detrás. */
+@media (max-width: 639px) {
+  .chat {
+    pointer-events: auto;
+  }
+
+  .chat .chat__fondo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 19, .5);
+  }
+
+  .chat .chat__ventana {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 88vh;
+    height: 88dvh;
+    border: 0;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  html.chat-abierto,
+  html.chat-abierto body {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 767px) {
+  .chat-invitacion {
+    display: none;
+  }
+}
+
+/* Movimiento solo si el visitante no pidió reducirlo (main.js pone html.mov). */
+html.mov .chat:not([hidden]) .chat__ventana {
+  animation: chat-abre .3s var(--suave);
+  transform-origin: 100% 100%;
+}
+
+html.mov .chat .chat__nuevo,
+html.mov .chat-invitacion.chat__nuevo {
+  animation: chat-entra .28s var(--suave) both;
+}
+
+@keyframes chat-abre {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes chat-entra {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 639px) {
+  html.mov .chat:not([hidden]) .chat__ventana {
+    animation-name: chat-sube;
+  }
+
+  html.mov .chat:not([hidden]) .chat__fondo {
+    animation: chat-fondo .25s ease;
+  }
+
+  @keyframes chat-sube {
+    from { transform: translateY(48px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  @keyframes chat-fondo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
