@@ -19,6 +19,11 @@
   <meta property="og:description"
     content="Tu negocio vende en línea y trabaja con IA. Lo construimos contigo.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://pixeldigital.vercel.app/img/og-pixel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pixel: tu negocio vende en línea y trabaja con IA">
+  <meta name="twitter:image" content="https://pixeldigital.vercel.app/img/og-pixel.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#FFFFFF">
@@ -981,6 +986,7 @@
     "name": "Pixel Digital",
     "alternateName": "PIXEL",
     "url": "https://pixeldigital.vercel.app/",
+    "image": "https://pixeldigital.vercel.app/img/og-pixel.jpg",
     "description": "Tecnología e IA para empresas en Perú, en tres líneas: vender en línea (página web, tienda Shopify, app de Suscripciones con cobro automático por Mercado Pago y Asesor Digital), automatizar con IA (diagnóstico gratis, taller para equipos, automatizaciones y política de uso) y crecer con anuncios en Meta, Google y TikTok.",
     "slogan": "Tecnología e IA para empresas",
     "founder": { "@type": "Person", "name": "Israel Sarmiento", "jobTitle": "Fundador" },
@@ -1106,42 +1112,63 @@
 
   <main class="max-w-7xl mx-auto px-4">
 
-    <!-- ===== PORTADA: la marca y las tres líneas del catálogo (aprobado el 5 dic 2026).
+    <!-- ===== PORTADA: la marca, el WhatsApp y una foto real de un negocio (8 dic 2026).
          El cotizador sigue en «Cotiza», en la barra del celular y en los enlaces #cotiza-… de la bio y los anuncios. ===== -->
-    <section class="hero-cot pt-8 pb-14 md:pt-20 md:pb-20 relative">
-      <p class="sus-eyebrow">Tecnología e IA para empresas · Hecho en Perú</p>
-      <h1 class="headline hero-headline mt-4">
-        Tu negocio vende en línea<br>y trabaja con <span class="text-highlight">IA</span>.
-      </h1>
-      <p class="mt-5 max-w-xl md:text-lg">Lo construimos contigo: tu página web o tu tienda, las tareas que la IA puede
-        hacer por tu equipo y los anuncios que te traen clientes.</p>
+    <section class="hero-cot portada pt-8 pb-14 md:pb-20 relative">
+      <div class="portada__texto">
+        <p class="sus-eyebrow">Tecnología e IA para empresas · Hecho en Perú</p>
+        <h1 class="headline hero-headline mt-4">Tu negocio vende en línea y trabaja con <span class="text-highlight">IA</span>.</h1>
+        <p class="mt-5 max-w-xl md:text-lg">Lo construimos contigo: tu página web o tu tienda, las tareas que la IA
+          puede hacer por tu equipo y los anuncios que te traen clientes.</p>
+        <div class="portada__botones">
+          <a class="btn btn-rojo" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20vi%20su%20web%20y%20quiero%20vender%20m%C3%A1s%20con%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escríbenos por WhatsApp</a>
+          <button type="button" class="btn btn-secondary" data-cotiza="">Cotiza en un minuto</button>
+        </div>
+        <p class="portada__confianza">Te respondemos en menos de 24 horas · Lima, Perú · Sin compromiso</p>
+      </div>
+      <figure class="portada__foto hero-visual">
+        <div class="foto"><img src="img/fotos/portada-1080.webp" srcset="img/fotos/portada-640.webp 640w, img/fotos/portada-1080.webp 1080w" sizes="(min-width: 1024px) 40vw, 100vw" width="1080" height="1350" alt="Dueña de una florería atiende un pedido por teléfono" fetchpriority="high" decoding="async"></div>
+        <span class="chip chip--1"><i aria-hidden="true"></i>Boceto de tu web gratis</span>
+        <span class="chip chip--2"><i aria-hidden="true"></i>Diagnóstico de IA en 48 horas</span>
+      </figure>
+    </section>
 
-      <!-- Tres puertas, una por línea. Cada una lleva a su parte de servicios.html y nombra lo gratis de esa línea. -->
-      <ol class="idx puertas puertas--lineas">
-        <li><a class="puerta" href="servicios.html#vender">
-          <span class="idx__n">01</span>
-          <span class="idx__t">Vender en línea</span>
-          <span class="puerta__cta">Ver<span class="puerta__largo"> servicios</span> →</span>
-          <span class="idx__d">Página web, tienda Shopify, app de Suscripciones y Asesor Digital.</span>
-          <span class="puerta__precio"><b>Boceto gratis</b><em>de tu web, con tu marca</em></span>
+    <!-- ===== LAS TRES LÍNEAS: foto, lo que incluye y lo gratis de cada una. Llevan a su parte de servicios.html. ===== -->
+    <section class="lineas py-16 border-t border-[var(--linea-clara)]" aria-labelledby="lineas-titulo">
+      <div class="lineas__cab">
+        <div>
+          <p class="k mb-4">Lo que hacemos</p>
+          <h2 class="headline" id="lineas-titulo">Tres líneas.<br>Empieza gratis en cualquiera.</h2>
+        </div>
+        <p class="puertas__nota puertas__nota--cot">¿Ya sabes lo que quieres?
+          <button type="button" class="puertas__cot" data-cotiza="">Cotiza en un minuto →</button></p>
+      </div>
+      <ol class="lineas__grid">
+        <li><a class="linea-card" href="servicios.html#vender">
+          <span class="foto foto--43 abre-img"><img src="img/fotos/vender-960.webp" srcset="img/fotos/vender-640.webp 640w, img/fotos/vender-960.webp 960w" sizes="(min-width: 768px) 31vw, 100vw" width="960" height="720" alt="Emprendedora revisa un pedido en su celular junto a cajas listas para enviar" loading="lazy" decoding="async"></span>
+          <span class="linea-card__n">01</span>
+          <span class="linea-card__t">Vender en línea</span>
+          <span class="linea-card__d">Página web, tienda Shopify, app de Suscripciones y Asesor Digital.</span>
+          <span class="linea-card__gratis"><b>Boceto gratis</b>de tu web, con tu marca</span>
+          <span class="linea-card__cta">Ver servicios <span aria-hidden="true">→</span></span>
         </a></li>
-        <li><a class="puerta" href="servicios.html#ia">
-          <span class="idx__n">02</span>
-          <span class="idx__t">Automatizar con IA</span>
-          <span class="puerta__cta">Ver<span class="puerta__largo"> servicios</span> →</span>
-          <span class="idx__d">Diagnóstico, taller para tu equipo, automatizaciones y política de uso.</span>
-          <span class="puerta__precio"><b>Diagnóstico gratis</b><em>por escrito, en 48 horas</em></span>
+        <li><a class="linea-card" href="servicios.html#ia">
+          <span class="foto foto--43 abre-img"><img src="img/fotos/ia-960.webp" srcset="img/fotos/ia-640.webp 640w, img/fotos/ia-960.webp 960w" sizes="(min-width: 768px) 31vw, 100vw" width="960" height="720" alt="Emprendedora conversa por teléfono frente a su laptop" loading="lazy" decoding="async"></span>
+          <span class="linea-card__n">02</span>
+          <span class="linea-card__t">Automatizar con IA</span>
+          <span class="linea-card__d">Diagnóstico, taller para tu equipo, automatizaciones y política de uso.</span>
+          <span class="linea-card__gratis"><b>Diagnóstico gratis</b>por escrito, en 48 horas</span>
+          <span class="linea-card__cta">Ver servicios <span aria-hidden="true">→</span></span>
         </a></li>
-        <li><a class="puerta" href="servicios.html#crecer">
-          <span class="idx__n">03</span>
-          <span class="idx__t">Crecer con anuncios</span>
-          <span class="puerta__cta">Ver<span class="puerta__largo"> servicio</span> →</span>
-          <span class="idx__d">Meta, Google y TikTok, medidos hasta la venta.</span>
-          <span class="puerta__precio"><b>Revisión gratis</b><em>de tu cuenta, con 3 hallazgos</em></span>
+        <li><a class="linea-card" href="servicios.html#crecer">
+          <span class="foto foto--43 abre-img"><img src="img/fotos/crecer-960.webp" srcset="img/fotos/crecer-640.webp 640w, img/fotos/crecer-960.webp 960w" sizes="(min-width: 768px) 31vw, 100vw" width="960" height="720" alt="Un repartidor entrega un pedido en la puerta de una clienta" loading="lazy" decoding="async"></span>
+          <span class="linea-card__n">03</span>
+          <span class="linea-card__t">Crecer con anuncios</span>
+          <span class="linea-card__d">Meta, Google y TikTok, medidos hasta la venta.</span>
+          <span class="linea-card__gratis"><b>Revisión gratis</b>de tu cuenta, con 3 hallazgos</span>
+          <span class="linea-card__cta">Ver servicio <span aria-hidden="true">→</span></span>
         </a></li>
       </ol>
-      <p class="puertas__nota puertas__nota--cot">¿Ya sabes lo que quieres?
-        <button type="button" class="puertas__cot" data-cotiza="">Cotiza en un minuto →</button></p>
     </section>
 
     <!-- ===== CASO DE ÉXITO: Lab Nutrition. Con su permiso escrito; sin cifras hasta que Lab apruebe una. ===== -->
@@ -1164,72 +1191,6 @@
       <div class="lab__pie">
         <a class="btn" href="proyectos.html#lab-nutrition">Ver el caso completo</a>
         <button type="button" class="lab__cot" data-cotiza="plan">Cotiza tu app de Suscripciones →</button>
-      </div>
-    </section>
-
-    <!-- ===== OBJECIONES: respuestas que ya están en la web y en los reels ===== -->
-    <section class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
-      <div class="pegado">
-        <p class="k mb-4">Antes de cotizar</p>
-        <h2 class="headline">Lo que todos<br>preguntan.</h2>
-      </div>
-      <div class="faq">
-        <details open>
-          <summary>¿Tengo que migrar o pagar Shopify Plus para cobrar suscripciones?</summary>
-          <p>No. La app se instala sobre tu Shopify actual y funciona en cualquier plan de Shopify. Tu catálogo, tus clientes y
-            tu checkout siguen igual.</p>
-        </details>
-        <details>
-          <summary>¿Quién cobra cada mes y cuánto se queda Mercado Pago?</summary>
-          <p>Mercado Pago cobra solo, con la tarjeta de crédito o débito que tu cliente registró, y el pedido entra a
-            tu Shopify. Su comisión la cobra Mercado Pago directo a tu negocio: 3.49% + S/1 + IGV con acreditación
-            inmediata, según su tarifario público.</p>
-        </details>
-        <details>
-          <summary>¿El asesor puede inventar precios o productos?</summary>
-          <p>No. El precio y el stock se consultan en tu Shopify al armar el pedido. Si un producto no está en tu
-            catálogo, no lo recomienda.</p>
-        </details>
-        <details>
-          <summary>¿Necesito más publicidad para que el asesor venda?</summary>
-          <p>No. Trabaja sobre el tráfico que ya tienes: atiende a quien entra a tu tienda cuando nadie está
-            contestando el WhatsApp.</p>
-        </details>
-        <details>
-          <summary>Si me paso a Shopify, ¿pierdo mis clientes o lo que gané en Google?</summary>
-          <p>No. Migramos tu tienda completa: productos, clientes y pedidos. Y cada página vieja apunta a la nueva con
-            redirecciones 301, para que Google te siga encontrando.</p>
-        </details>
-        <details>
-          <summary>Nunca manejé una tienda online. ¿Me van a dejar solo?</summary>
-          <p>No. Te enseñamos a manejarla: subir productos, ver pedidos, todo. Y tienes dos meses de soporte
-            incluidos.</p>
-        </details>
-        <details>
-          <summary>¿Qué no hacen?</summary>
-          <p>Te lo decimos antes de firmar. El asesor no cobra suscripciones: muestra los planes que ofrece tu tienda y el cobro lo hace la
-            app de Suscripciones. Y no te prometemos cifras de ventas antes de conocer tu negocio.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- ===== PLATAFORMAS ===== -->
-    <section class="py-16 border-t border-[var(--linea-clara)]">
-      <p class="k scroll-reveal mb-6">Plataformas con las que trabajamos</p>
-      <div class="marquee-container">
-        <div class="marquee-track">
-          <div class="logo-box"><svg aria-hidden="true"><use href="#i-shopify"/></svg><span>Shopify</span></div>
-          <div class="logo-box"><svg aria-hidden="true"><use href="#i-mercadopago"/></svg><span>Mercado Pago</span></div>
-          <div class="logo-box"><svg aria-hidden="true"><use href="#i-meta"/></svg><span>Meta</span></div>
-          <div class="logo-box"><svg aria-hidden="true"><use href="#i-googleads"/></svg><span>Google Ads</span></div>
-          <div class="logo-box"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></div>
-          <!-- Repetido para que la cinta no tenga corte -->
-          <div class="logo-box" aria-hidden="true"><svg><use href="#i-shopify"/></svg><span>Shopify</span></div>
-          <div class="logo-box" aria-hidden="true"><svg><use href="#i-mercadopago"/></svg><span>Mercado Pago</span></div>
-          <div class="logo-box" aria-hidden="true"><svg><use href="#i-meta"/></svg><span>Meta</span></div>
-          <div class="logo-box" aria-hidden="true"><svg><use href="#i-googleads"/></svg><span>Google Ads</span></div>
-          <div class="logo-box" aria-hidden="true"><svg><use href="#i-tiktok"/></svg><span>TikTok</span></div>
-        </div>
       </div>
     </section>
 
@@ -1284,12 +1245,13 @@
     </section>
 
     <!-- ===== CÓMO TRABAJAMOS ===== -->
-    <section class="py-20 scroll-reveal">
-      <div class="mb-10">
+    <section class="pasos py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
+      <div class="pegado">
         <p class="k mb-4">Cómo trabajamos</p>
         <h2 class="headline">Cinco pasos.<br>Ninguno se salta.</h2>
+        <figure class="pasos__foto foto abre-img"><img src="img/fotos/llamada-1080.webp" srcset="img/fotos/llamada-640.webp 640w, img/fotos/llamada-1080.webp 1080w" sizes="(min-width: 1024px) 28vw, 100vw" width="1080" height="1350" alt="Emprendedora en una llamada frente a su laptop" loading="lazy" decoding="async"></figure>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-4">
+      <div class="pasos__lista">
         <div class="process-card"><div class="step-number">01</div><h3>Conversación</h3><p class="text-sm mt-2">Nos escribes por WhatsApp o desde esta web. Te respondemos en menos de 24 horas.</p></div>
         <div class="process-card"><div class="step-number">02</div><h3>Algo gratis, para ti</h3><p class="text-sm mt-2">Una llamada de 20 minutos y, en 48 horas, tu diagnóstico, tu boceto o la revisión de tus anuncios.</p></div>
         <div class="process-card"><div class="step-number">03</div><h3>Propuesta por escrito</h3><p class="text-sm mt-2">Qué se hace, cuánto cuesta y en cuánto tiempo. Antes de empezar, no después.</p></div>
@@ -1298,16 +1260,85 @@
       </div>
     </section>
 
+    <!-- ===== PLATAFORMAS ===== -->
+    <section class="py-16 border-t border-[var(--linea-clara)]">
+      <p class="k scroll-reveal mb-6">Plataformas con las que trabajamos</p>
+      <div class="marquee-container">
+        <div class="marquee-track">
+          <div class="logo-box"><svg aria-hidden="true"><use href="#i-shopify"/></svg><span>Shopify</span></div>
+          <div class="logo-box"><svg aria-hidden="true"><use href="#i-mercadopago"/></svg><span>Mercado Pago</span></div>
+          <div class="logo-box"><svg aria-hidden="true"><use href="#i-meta"/></svg><span>Meta</span></div>
+          <div class="logo-box"><svg aria-hidden="true"><use href="#i-googleads"/></svg><span>Google Ads</span></div>
+          <div class="logo-box"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></div>
+          <!-- Repetido para que la cinta no tenga corte -->
+          <div class="logo-box" aria-hidden="true"><svg><use href="#i-shopify"/></svg><span>Shopify</span></div>
+          <div class="logo-box" aria-hidden="true"><svg><use href="#i-mercadopago"/></svg><span>Mercado Pago</span></div>
+          <div class="logo-box" aria-hidden="true"><svg><use href="#i-meta"/></svg><span>Meta</span></div>
+          <div class="logo-box" aria-hidden="true"><svg><use href="#i-googleads"/></svg><span>Google Ads</span></div>
+          <div class="logo-box" aria-hidden="true"><svg><use href="#i-tiktok"/></svg><span>TikTok</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OBJECIONES: respuestas que ya están en la web y en los reels ===== -->
+    <section class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
+      <div class="pegado">
+        <p class="k mb-4">Antes de cotizar</p>
+        <h2 class="headline">Lo que todos<br>preguntan.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>¿Tengo que migrar o pagar Shopify Plus para cobrar suscripciones?</summary>
+          <p>No. La app se instala sobre tu Shopify actual y funciona en cualquier plan de Shopify. Tu catálogo, tus clientes y
+            tu checkout siguen igual.</p>
+        </details>
+        <details>
+          <summary>¿Quién cobra cada mes y cuánto se queda Mercado Pago?</summary>
+          <p>Mercado Pago cobra solo, con la tarjeta de crédito o débito que tu cliente registró, y el pedido entra a
+            tu Shopify. Su comisión la cobra Mercado Pago directo a tu negocio: 3.49% + S/1 + IGV con acreditación
+            inmediata, según su tarifario público.</p>
+        </details>
+        <details>
+          <summary>¿El asesor puede inventar precios o productos?</summary>
+          <p>No. El precio y el stock se consultan en tu Shopify al armar el pedido. Si un producto no está en tu
+            catálogo, no lo recomienda.</p>
+        </details>
+        <details>
+          <summary>¿Necesito más publicidad para que el asesor venda?</summary>
+          <p>No. Trabaja sobre el tráfico que ya tienes: atiende a quien entra a tu tienda cuando nadie está
+            contestando el WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Si me paso a Shopify, ¿pierdo mis clientes o lo que gané en Google?</summary>
+          <p>No. Migramos tu tienda completa: productos, clientes y pedidos. Y cada página vieja apunta a la nueva con
+            redirecciones 301, para que Google te siga encontrando.</p>
+        </details>
+        <details>
+          <summary>Nunca manejé una tienda online. ¿Me van a dejar solo?</summary>
+          <p>No. Te enseñamos a manejarla: subir productos, ver pedidos, todo. Y tienes dos meses de soporte
+            incluidos.</p>
+        </details>
+        <details>
+          <summary>¿Qué no hacen?</summary>
+          <p>Te lo decimos antes de firmar. El asesor no cobra suscripciones: muestra los planes que ofrece tu tienda y el cobro lo hace la
+            app de Suscripciones. Y no te prometemos cifras de ventas antes de conocer tu negocio.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- ===== CIERRE: el cotizador y lo gratis ===== -->
-    <section class="cta-section text-left my-20 scroll-reveal">
-      <h2 class="headline mb-4 relative z-10">Cotiza<br>en un minuto.</h2>
-      <p class="max-w-2xl mb-8 relative z-10">Tres preguntas y tu cotización lista para mandar por WhatsApp. O empieza
+    <section class="cta-section cta--foto text-left my-20 scroll-reveal">
+      <div class="relative z-10">
+        <h2 class="headline mb-4">Cotiza<br>en un minuto.</h2>
+        <p class="max-w-2xl mb-8">Tres preguntas y tu cotización lista para mandar por WhatsApp. O empieza
         gratis: un diagnóstico de IA o el boceto de tu web. Te respondemos en menos de 24 horas.</p>
-      <div class="relative z-10 flex flex-wrap gap-4">
+        <div class="flex flex-wrap gap-4">
         <button type="button" class="btn" data-cotiza="">Cotiza en un minuto</button>
         <button type="button" class="btn btn-secondary" data-cotiza="ia">Diagnóstico de IA gratis</button>
         <button type="button" class="btn btn-secondary" data-cotiza="web">Boceto de tu web gratis</button>
+        </div>
       </div>
+      <figure class="cta__foto foto abre-img"><img src="img/fotos/abierto-1080.webp" srcset="img/fotos/abierto-640.webp 640w, img/fotos/abierto-1080.webp 1080w" sizes="(min-width: 1024px) 26vw, 100vw" width="1080" height="1350" alt="Dueña de una tienda voltea el letrero de abierto" loading="lazy" decoding="async"></figure>
     </section>
   </main>
 
@@ -1318,6 +1349,7 @@
         <span class="logo-text">Pixel.</span>
       </a>
       <p class="mt-2">© 2026 Pixel. Todos los derechos reservados.</p>
+      <p class="creditos">Fotos ilustrativas de Pexels.</p>
     </div>
     <div class="text-right">
       <div class="flex justify-end space-x-6 mb-2">
