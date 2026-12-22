@@ -285,6 +285,7 @@ header.scrolled {
 #mobile-menu.menu-open a:nth-child(5) { transition-delay: .20s }
 #mobile-menu.menu-open a:nth-child(6) { transition-delay: .24s }
 #mobile-menu.menu-open a:nth-child(7) { transition-delay: .28s }
+#mobile-menu.menu-open a:nth-child(8) { transition-delay: .32s }
 
 /* ═══════════════ CIFRAS ═══════════════ */
 /* Números tabulares en la condensada, alineados a la izquierda con filete. */

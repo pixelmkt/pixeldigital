@@ -95,6 +95,13 @@ Los montos no incluyen el 8% del recibo por honorarios.
   es una guía de trabajo, no asesoría legal.
 - Los talleres presenciales son en Lima.
 
+## Guías gratis
+
+Guías en PDF para dueños de negocio y equipos de venta en Perú. Se descargan
+gratis después de un registro de 4 datos: https://pixeldigital.vercel.app/guias.html
+
+- [Responde en menos de 1 hora](https://pixeldigital.vercel.app/guia-whatsapp-business.html): guía de WhatsApp Business e IA, 24 páginas. Explica cómo medir cuánto tarda un negocio en responder con una prueba de 5 mensajes, 3 textos para el mensaje de ausencia, 10 respuestas rápidas con atajo, la instrucción para un agente con IA con su examen de 10 preguntas y una lista de chequeo.
+
 ## Otras páginas
 
 - [Proyectos](https://pixeldigital.vercel.app/proyectos.html): el caso de Lab Nutrition y las tiendas, anuncios y producción visual de Virago Dress, Fiji Swimwear y TeenLife Perú.

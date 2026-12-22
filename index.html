@@ -977,6 +977,26 @@
         padding-bottom: 78px;
       }
     }
+
+    /* Portada de la guía gratis. */
+    .tapa-guia {
+      display: block;
+      max-width: 18rem;
+    }
+
+    .tapa-guia img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--linea-clara);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 1023px) {
+      .tapa-guia {
+        max-width: 12rem;
+      }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -1084,6 +1104,7 @@
         <a href="servicios.html#ia" class="nav-link transition-colors">IA para empresas</a>
         <a href="suscripciones.html" class="nav-link transition-colors">Suscripciones</a>
         <a href="proyectos.html" class="nav-link transition-colors">Proyectos</a>
+        <a href="guias.html" class="nav-link transition-colors">Guías</a>
         <a href="contacto.html" class="nav-link transition-colors">Contacto</a>
         <!-- El botón del menú abre el cotizador -->
         <a href="#cotiza" class="nav-cta" data-cotiza="">Cotiza</a>
@@ -1102,6 +1123,7 @@
       <a href="servicios.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Servicios</a>
       <a href="proyectos.html"
         class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Proyectos</a>
+      <a href="guias.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Guías</a>
       <a href="contacto.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Contacto</a>
       <a href="#cotiza" data-cotiza=""
         class="block text-center py-3 nav-link font-bold text-[var(--rojo-acento)]">
@@ -1277,6 +1299,18 @@
           <div class="logo-box" aria-hidden="true"><svg><use href="#i-googleads"/></svg><span>Google Ads</span></div>
           <div class="logo-box" aria-hidden="true"><svg><use href="#i-tiktok"/></svg><span>TikTok</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== GUÍA GRATIS ===== -->
+    <section class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-center">
+      <a class="tapa-guia" href="guia-whatsapp-business.html" tabindex="-1" aria-hidden="true"><img src="img/guias/guia-1-portada-480.webp" srcset="img/guias/guia-1-portada-480.webp 480w, img/guias/guia-1-portada-1080.webp 1080w" sizes="(min-width: 1024px) 18rem, 12rem" width="1080" height="1350" alt="" loading="lazy" decoding="async"></a>
+      <div>
+        <p class="k mb-4">Guía gratis</p>
+        <h2 class="headline">Responde en menos<br>de 1 hora.</h2>
+        <p class="mt-5 max-w-2xl md:text-lg">Los pasos y 14 textos para copiar en tu WhatsApp Business: mensajes de
+          ausencia, respuestas rápidas y la instrucción para tu agente con IA.</p>
+        <p class="mt-6"><a class="btn" href="guia-whatsapp-business.html">Ver la guía</a></p>
       </div>
     </section>
 

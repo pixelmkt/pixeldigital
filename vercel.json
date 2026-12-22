@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/guias/",
+      "destination": "/guias",
+      "permanent": false
+    },
+    {
+      "source": "/plantillas/",
+      "destination": "/plantillas",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/guias",
+      "destination": "/guias.html"
+    },
+    {
+      "source": "/plantillas",
+      "destination": "/plantillas-whatsapp.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/descargas/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
