@@ -977,6 +977,52 @@
         padding-bottom: 78px;
       }
     }
+
+    /* Portadas de las guías gratis. */
+    .tapas {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      max-width: 40rem;
+    }
+
+    .tapa {
+      display: block;
+      color: var(--tinta);
+      font-weight: 750;
+      font-size: 1.12rem;
+      line-height: 1.25;
+      letter-spacing: -.015em;
+      text-decoration: none;
+    }
+
+    .tapa:hover {
+      color: var(--rojo-acento);
+    }
+
+    .tapa img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: .9rem;
+      border: 1px solid var(--linea-clara);
+      border-radius: 12px;
+    }
+
+    .tapas p {
+      margin: .4rem 0 0;
+      font-size: .95rem;
+      color: var(--gris-oscuro);
+    }
+
+    @media (min-width: 640px) {
+      .tapas {
+        gap: 1.8rem;
+      }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -1084,6 +1130,7 @@
         <a href="servicios.html#ia" class="nav-link transition-colors">IA para empresas</a>
         <a href="suscripciones.html" class="nav-link transition-colors">Suscripciones</a>
         <a href="proyectos.html" class="nav-link transition-colors">Proyectos</a>
+        <a href="guias.html" class="nav-link transition-colors">Guías</a>
         <a href="contacto.html" class="nav-link transition-colors">Contacto</a>
         <!-- El botón del menú abre el cotizador -->
         <a href="#cotiza" class="nav-cta" data-cotiza="">Cotiza</a>
@@ -1102,6 +1149,7 @@
       <a href="servicios.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Servicios</a>
       <a href="proyectos.html"
         class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Proyectos</a>
+      <a href="guias.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Guías</a>
       <a href="contacto.html" class="block text-center py-3 border-b border-[var(--linea-clara)] nav-link">Contacto</a>
       <a href="#cotiza" data-cotiza=""
         class="block text-center py-3 nav-link font-bold text-[var(--rojo-acento)]">
@@ -1124,7 +1172,7 @@
           <a class="btn btn-rojo" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20vi%20su%20web%20y%20quiero%20vender%20m%C3%A1s%20con%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escríbenos por WhatsApp</a>
           <button type="button" class="btn btn-secondary" data-cotiza="">Cotiza en un minuto</button>
         </div>
-        <p class="portada__confianza">Te respondemos en menos de 24 horas · Lima, Perú · Sin compromiso</p>
+        <p class="portada__confianza">Te respondemos el mismo día · Lima, Perú · Sin compromiso</p>
       </div>
       <figure class="portada__foto hero-visual">
         <div class="foto"><img src="img/fotos/portada-1080.webp" srcset="img/fotos/portada-640.webp 640w, img/fotos/portada-1080.webp 1080w" sizes="(min-width: 1024px) 40vw, 100vw" width="1080" height="1350" alt="Dueña de una florería atiende un pedido por teléfono" fetchpriority="high" decoding="async"></div>
@@ -1252,7 +1300,7 @@
         <figure class="pasos__foto foto abre-img"><img src="img/fotos/llamada-1080.webp" srcset="img/fotos/llamada-640.webp 640w, img/fotos/llamada-1080.webp 1080w" sizes="(min-width: 1024px) 28vw, 100vw" width="1080" height="1350" alt="Emprendedora en una llamada frente a su laptop" loading="lazy" decoding="async"></figure>
       </div>
       <div class="pasos__lista">
-        <div class="process-card"><div class="step-number">01</div><h3>Conversación</h3><p class="text-sm mt-2">Nos escribes por WhatsApp o desde esta web. Te respondemos en menos de 24 horas.</p></div>
+        <div class="process-card"><div class="step-number">01</div><h3>Conversación</h3><p class="text-sm mt-2">Nos escribes por WhatsApp o desde esta web. Te respondemos el mismo día.</p></div>
         <div class="process-card"><div class="step-number">02</div><h3>Algo gratis, para ti</h3><p class="text-sm mt-2">Una llamada de 20 minutos y, en 48 horas, tu diagnóstico, tu boceto o la revisión de tus anuncios.</p></div>
         <div class="process-card"><div class="step-number">03</div><h3>Propuesta por escrito</h3><p class="text-sm mt-2">Qué se hace, cuánto cuesta y en cuánto tiempo. Antes de empezar, no después.</p></div>
         <div class="process-card"><div class="step-number">04</div><h3>Construcción</h3><p class="text-sm mt-2">Se construye, se prueba con tus datos reales y lo ves funcionando antes de salir.</p></div>
@@ -1278,6 +1326,27 @@
           <div class="logo-box" aria-hidden="true"><svg><use href="#i-tiktok"/></svg><span>TikTok</span></div>
         </div>
       </div>
+    </section>
+
+    <!-- ===== GUÍAS GRATIS ===== -->
+    <section class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
+      <div class="pegado">
+        <p class="k mb-4">Hazlo tú: guías gratis</p>
+        <h2 class="headline">Dos guías para<br>vender más.</h2>
+        <p class="mt-5">En PDF, con los pasos y los textos para copiar. Las usas sin contratarnos. Te registras con 4 datos
+          y las descargas.</p>
+        <p class="mt-6"><a class="btn" href="guias.html">Ver las guías</a></p>
+      </div>
+      <ul class="tapas">
+        <li>
+          <a class="tapa" href="guia-whatsapp-business.html"><img src="img/guias/guia-1-portada-480.webp" srcset="img/guias/guia-1-portada-480.webp 480w, img/guias/guia-1-portada-1080.webp 1080w" sizes="(min-width: 700px) 19rem, 46vw" width="1080" height="1350" alt="" loading="lazy" decoding="async">Responde en menos de 1 hora</a>
+          <p>Mensajes de ausencia, respuestas rápidas y tu agente con IA en WhatsApp Business.</p>
+        </li>
+        <li>
+          <a class="tapa" href="guia-anuncios-meta.html"><img src="img/guias/guia-2-portada-480.webp" srcset="img/guias/guia-2-portada-480.webp 480w, img/guias/guia-2-portada-1080.webp 1080w" sizes="(min-width: 700px) 19rem, 46vw" width="1080" height="1350" alt="" loading="lazy" decoding="async">Anuncios en Meta sin gastar de más</a>
+          <p>Los anuncios de tu competencia, 10 ángulos con ejemplos y 3 comandos de IA.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- ===== OBJECIONES: respuestas que ya están en la web y en los reels ===== -->
@@ -1331,7 +1400,7 @@
       <div class="relative z-10">
         <h2 class="headline mb-4">Cotiza<br>en un minuto.</h2>
         <p class="max-w-2xl mb-8">Tres preguntas y tu cotización lista para mandar por WhatsApp. O empieza
-        gratis: un diagnóstico de IA o el boceto de tu web. Te respondemos en menos de 24 horas.</p>
+        gratis: un diagnóstico de IA o el boceto de tu web. Te respondemos el mismo día.</p>
         <div class="flex flex-wrap gap-4">
         <button type="button" class="btn" data-cotiza="">Cotiza en un minuto</button>
         <button type="button" class="btn btn-secondary" data-cotiza="ia">Diagnóstico de IA gratis</button>

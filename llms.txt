@@ -33,7 +33,7 @@ Detalle y precios: https://pixeldigital.vercel.app/servicios.html
 
 ## Cómo trabajamos
 
-1. Conversación por WhatsApp o desde la web. Respuesta en menos de 24 horas.
+1. Conversación por WhatsApp o desde la web. Respuesta el mismo día.
 2. Algo gratis, hecho para el negocio: diagnóstico de IA, boceto de la web o revisión de los anuncios, en 48 horas.
 3. Propuesta por escrito: qué se hace, cuánto cuesta y en cuánto tiempo, antes de empezar.
 4. Construcción y prueba con datos reales.
@@ -94,6 +94,15 @@ Los montos no incluyen el 8% del recibo por honorarios.
 - La IA trabaja con la revisión del equipo del cliente. La política de uso de IA
   es una guía de trabajo, no asesoría legal.
 - Los talleres presenciales son en Lima.
+
+## Guías gratis
+
+Guías en PDF para dueños de negocio y equipos de venta en Perú. Las hace Pixel y
+se usan sin contratarla. Se descargan gratis después de un registro de 4 datos:
+https://pixeldigital.vercel.app/guias.html
+
+- [Responde en menos de 1 hora](https://pixeldigital.vercel.app/guia-whatsapp-business.html): guía de WhatsApp Business e IA, 24 páginas. Explica cómo medir cuánto tarda un negocio en responder con una prueba de 5 mensajes, 3 textos para el mensaje de ausencia, 10 respuestas rápidas con atajo, la instrucción para un agente con IA con su examen de 10 preguntas y una lista de chequeo.
+- [Anuncios en Meta sin gastar de más](https://pixeldigital.vercel.app/guia-anuncios-meta.html): guía de anuncios en Facebook e Instagram, 24 páginas. Explica en 5 pasos cómo ver los anuncios de la competencia en la Biblioteca de anuncios de Meta, 10 ángulos con un anuncio de ejemplo y una regla para cada uno, 3 comandos de IA, una prueba de 3 anuncios en 7 días, qué se puede hacer con IA en la foto de un producto y una lista para revisar antes de publicar.
 
 ## Otras páginas
 
