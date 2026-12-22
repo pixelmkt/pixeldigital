@@ -5,7 +5,10 @@
    repo, ni en el navegador de la persona.
 
    Para una guía nueva no se toca este archivo: cambian los data-* del formulario
-   (data-guia, data-pdf y data-acepta) y los textos de su página. */
+   (data-guia, data-pdf y los textos que acepta la persona) y los textos de su página.
+
+   Hay dos casillas: la primera es para recibir la guía; la segunda, opcional, para que Pixel
+   escriba sobre sus servicios. Sin la segunda, la guía se entrega igual. */
 (function () {
   'use strict';
 
@@ -160,16 +163,20 @@
       if (malos.length) { primero(malos[0].campo).focus(); return; }
 
       var nombre = valor('Nombre'), marca = valor('Marca'), paga = valor('Paga anuncios en Meta');
+      var servicios = !!valor('Acepta servicios');
       var registro = {
-        'subject': '[Pixel lead] Guía: ' + guia + ' (' + marca.slice(0, 80) + ')',
+        'subject': '[Pixel lead] Guía' + (servicios ? ' y servicios' : '') + ': ' + guia + ' (' + marca.slice(0, 80) + ')',
         'Guía': guia,
         'Nombre': nombre,
         'WhatsApp': normalizaWa(valor('WhatsApp')),
         'Marca': marca,
         'Paga anuncios en Meta': paga,
+        'Escribirle sobre servicios': servicios ? 'Sí' : 'No',
         'Origen': ORIGEN,
         'Fecha (Lima)': new Date().toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'medium', timeStyle: 'short' }),
-        'Aceptó': form.getAttribute('data-acepta'),
+        /* Solo lo que la persona marcó, con las mismas palabras que leyó. */
+        'Aceptó': form.getAttribute('data-acepta') + (servicios ? ' ' + form.getAttribute('data-acepta-servicios') : '') +
+          ' (' + form.getAttribute('data-aviso') + ')',
         'Registro': Math.random().toString(36).slice(2, 8)
       };
 

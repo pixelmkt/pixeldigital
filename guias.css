@@ -99,6 +99,35 @@ div[id] {
 }
 
 /* ═══════════════ PIEZAS COMUNES ═══════════════ */
+/* Rótulos: dicen qué es cada bloque. «Hazlo tú» enseña y va en línea; «Lo hacemos por ti» vende y va relleno. */
+.rotulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .8rem;
+  margin: 0;
+}
+
+.sello {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: .15rem .85rem .2rem;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  color: var(--tinta);
+  font-size: .86rem;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.sello--vende {
+  border-color: var(--rojo-acento);
+  background: var(--rojo-acento);
+  color: #fff;
+}
+
 /* Una página de la guía, tal como sale en el PDF. */
 .hoja {
   display: block;
@@ -277,6 +306,50 @@ div[id] {
   margin-top: auto;
   padding: .8rem 0 .3rem;
   min-height: 44px;
+}
+
+/* Lo que vendemos: el único bloque de venta de la página, con su rótulo y sus dos pasos gratis. */
+.vende .rotulo {
+  margin-bottom: 1.3rem;
+}
+
+.vende__dos {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1.8rem 2.5rem;
+}
+
+.vende__dos li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.3rem;
+  border-top: 1px solid rgba(255, 255, 255, .28);
+}
+
+.vende__dos h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.32rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.vende__dos p {
+  margin: .5rem 0 1.3rem;
+  max-width: 44ch;
+}
+
+.vende__dos .btn {
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .vende__dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ═══════════════ PÁGINA DE CADA GUÍA ═══════════════ */
@@ -518,6 +591,13 @@ html:not(.js) .registro__form {
   outline-offset: 2px;
 }
 
+.acepta__baja {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--gris-oscuro);
+}
+
 .aviso {
   font-size: .88rem;
   line-height: 1.55;
@@ -615,7 +695,7 @@ html:not(.js) .registro__form {
 }
 
 .gracias__sigue h3 {
-  margin: 0;
+  margin: .7rem 0 0;
   font-size: 1.08rem;
   font-weight: 750;
   letter-spacing: -.015em;

@@ -102,7 +102,15 @@
       "name": "¿Es gratis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, y no pedimos tarjeta. A cambio nos dejas tus datos y Pixel te puede escribir por WhatsApp."
+        "text": "Sí, y no pedimos tarjeta. Nos dejas 4 datos y te escribimos por WhatsApp para saber cómo te fue con ella."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Me van a vender algo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La guía la usas sin contratarnos. Lo que vendemos está solo en la última página, con el rótulo «Lo hacemos por ti». Por WhatsApp te hablamos de nuestros servicios solo si marcas la segunda casilla del registro."
       }
     },
     {
@@ -110,7 +118,7 @@
       "name": "¿Para qué piden mi WhatsApp?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Para preguntarte cómo te fue con la guía y contarte sobre nuestros servicios. Si no quieres más mensajes, responde «BAJA» y dejamos de escribirte."
+        "text": "Para preguntarte cómo te fue con la guía y, si marcas la segunda casilla, contarte de nuestros servicios. Responde «BAJA» cuando quieras y dejamos de escribirte."
       }
     },
     {
@@ -196,10 +204,11 @@
     <!-- ===== PORTADA + REGISTRO ===== -->
     <section class="guia-portada pt-8 pb-14 md:pb-16">
       <div class="portada__texto">
-        <p class="sus-eyebrow"><a href="guias.html">Guías</a> / Guía 1, gratis en PDF</p>
+        <p class="rotulo"><span class="sello">Hazlo tú</span><span class="sus-eyebrow"><a href="guias.html">Guías</a> / Guía 1, gratis en PDF</span></p>
         <h1 class="headline mt-4">Responde en menos de <span class="text-highlight">1 hora</span>.</h1>
         <p class="mt-5 max-w-xl md:text-lg">WhatsApp Business e IA, paso a paso, para no perder al cliente que ya te
           escribió.</p>
+        <p class="mt-3 text-sm text-[var(--muted)]">La hizo Pixel, una agencia digital de Perú. La usas sin contratarnos.</p>
         <div class="baja"><a class="btn btn-rojo" href="#registro">Descargar la guía gratis</a></div>
         <div class="trae hero-visual">
           <img class="hoja" src="img/guias/guia-1-portada-480.webp" srcset="img/guias/guia-1-portada-480.webp 480w, img/guias/guia-1-portada-1080.webp 1080w" sizes="(min-width: 640px) 13rem, 8rem" width="1080" height="1350" alt="Portada de la guía «Responde en menos de 1 hora»" fetchpriority="high" decoding="async">
@@ -215,11 +224,13 @@
       <div class="registro" id="registro">
         <div class="registro__alta" id="registro-alta">
           <h2 class="registro__t">Descarga la guía</h2>
-          <p class="registro__nota">Es gratis. A cambio, nos dejas 4 datos y Pixel te puede escribir por WhatsApp.</p>
+          <p class="registro__nota">Es gratis. Nos dejas 4 datos y te escribimos por WhatsApp para saber cómo te fue con ella.</p>
           <form class="registro__form" id="registro-guia" action="https://formspree.io/f/mdklbdky" method="POST"
             data-guia="Responde en menos de 1 hora"
             data-pdf="descargas/pixel-guia-1-responde-en-menos-de-1-hora.pdf"
-            data-acepta="Acepto que Pixel me escriba por WhatsApp sobre esta guía y sobre sus servicios. (Aviso del 22 dic 2026)">
+            data-acepta="Acepto que Pixel me escriba por WhatsApp sobre esta guía."
+            data-acepta-servicios="También quiero que Pixel me escriba por WhatsApp sobre sus servicios."
+            data-aviso="Aviso del 22 dic 2026">
             <p class="campo">
               <label for="r-nombre">Tu nombre</label>
               <input class="input" id="r-nombre" name="Nombre" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="e-nombre">
@@ -246,13 +257,17 @@
             </fieldset>
             <p class="trampa" aria-hidden="true"><label>No llenes este campo <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
             <div class="campo">
-              <label class="acepta"><input type="checkbox" name="Acepta mensajes" value="Sí" required aria-describedby="e-acepta"><span>Acepto que Pixel me escriba por WhatsApp sobre esta guía y sobre sus servicios.</span></label>
+              <label class="acepta"><input type="checkbox" name="Acepta mensajes" value="Sí" required aria-describedby="e-acepta"><span>Acepto que Pixel me escriba por WhatsApp sobre esta guía.</span></label>
               <span class="error" id="e-acepta" role="alert"></span>
             </div>
+            <div class="campo">
+              <label class="acepta"><input type="checkbox" name="Acepta servicios" value="Sí"><span>Opcional: también quiero que Pixel me escriba por WhatsApp sobre sus servicios.</span></label>
+            </div>
+            <p class="acepta__baja">Responde «BAJA» cuando quieras y dejamos de escribirte.</p>
             <details class="aviso">
               <summary>Qué hacemos con tus datos</summary>
-              <p>Los usa Pixel, agencia digital de Lima, para escribirte sobre la guía y sobre sus servicios. No los
-                vendemos.</p>
+              <p>Los usa Pixel, agencia digital de Lima, para darte la guía y preguntarte cómo te fue con ella. Sobre sus
+                servicios te escribe solo si marcas la segunda casilla. No los vendemos.</p>
               <p>El formulario viaja por Formspree y llega a nuestro correo de Google. Las dos empresas tienen servidores
                 en Estados Unidos.</p>
               <p>Los guardamos hasta 12 meses después de la última conversación. Puedes verlos, corregirlos o borrarlos
@@ -275,19 +290,24 @@
           <p class="gracias__falla" id="gracias-app" hidden>¿El PDF no se abre dentro de la app? Toca «Guárdala en WhatsApp» y ábrela desde ese chat.</p>
           <p class="gracias__falla" id="gracias-falla" role="status" hidden>La guía ya es tuya, pero tu registro no nos llegó por un problema de conexión. Si quieres que te escribamos, usa el botón de WhatsApp.</p>
           <div class="gracias__sigue">
+            <span class="sello">Hazlo tú</span>
             <h3>Copia los textos desde aquí</h3>
             <p>Los mensajes de ausencia, las 10 respuestas y la instrucción de IA, con un botón para copiar cada uno.</p>
             <a class="enlace" href="plantillas-whatsapp.html">Abrir los textos</a>
           </div>
           <div class="gracias__sigue" data-sigue="anuncios">
-            <h3>Revisamos tus anuncios gratis</h3>
-            <p>Miramos tu cuenta y te damos 3 hallazgos con sus números.</p>
-            <a class="enlace" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20ya%20tengo%20la%20gu%C3%ADa%201.%20Quiero%20la%20revisi%C3%B3n%20gratis%20de%20mis%20anuncios." target="_blank" rel="noopener noreferrer">Pedir la revisión</a>
+            <span class="sello sello--vende">Lo hacemos por ti</span>
+            <h3>¿Revisamos tu cuenta de anuncios?</h3>
+            <p>Primero, una revisión gratis: 3 hallazgos con sus números, sin pedirte contraseñas. Si te sirve, te
+              cotizamos. Si no, te quedas con los hallazgos.</p>
+            <a class="enlace" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20ya%20tengo%20la%20gu%C3%ADa%201.%20Quiero%20la%20revisi%C3%B3n%20gratis%20de%20mis%20anuncios." target="_blank" rel="noopener noreferrer">Pedir la revisión gratis</a>
           </div>
           <div class="gracias__sigue" data-sigue="ia">
-            <h3>Diagnóstico de IA gratis</h3>
-            <p>Una llamada de 20 minutos y un mapa de 3 tareas que tu equipo puede dejar de hacer a mano.</p>
-            <a class="enlace" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20ya%20tengo%20la%20gu%C3%ADa%201.%20Quiero%20el%20diagn%C3%B3stico%20de%20IA%20gratis." target="_blank" rel="noopener noreferrer">Pedir el diagnóstico</a>
+            <span class="sello sello--vende">Lo hacemos por ti</span>
+            <h3>¿Lo armamos nosotros?</h3>
+            <p>Primero, un diagnóstico gratis: una llamada de 20 minutos y, por escrito, 3 tareas de tu negocio que puede
+              hacer una IA. Si te sirve, te cotizamos. Si no, te quedas con el diagnóstico.</p>
+            <a class="enlace" href="https://wa.me/51975200420?text=Hola%20Pixel%2C%20ya%20tengo%20la%20gu%C3%ADa%201.%20Quiero%20el%20diagn%C3%B3stico%20de%20IA%20gratis." target="_blank" rel="noopener noreferrer">Pedir el diagnóstico gratis</a>
           </div>
         </div>
       </div>
@@ -367,11 +387,15 @@
       <div class="faq">
         <details>
           <summary>¿Es gratis?</summary>
-          <p>Sí, y no pedimos tarjeta. A cambio nos dejas tus datos y Pixel te puede escribir por WhatsApp.</p>
+          <p>Sí, y no pedimos tarjeta. Nos dejas 4 datos y te escribimos por WhatsApp para saber cómo te fue con ella.</p>
+        </details>
+        <details>
+          <summary>¿Me van a vender algo?</summary>
+          <p>La guía la usas sin contratarnos. Lo que vendemos está solo en la última página, con el rótulo «Lo hacemos por ti». Por WhatsApp te hablamos de nuestros servicios solo si marcas la segunda casilla del registro.</p>
         </details>
         <details>
           <summary>¿Para qué piden mi WhatsApp?</summary>
-          <p>Para preguntarte cómo te fue con la guía y contarte sobre nuestros servicios. Si no quieres más mensajes, responde «BAJA» y dejamos de escribirte.</p>
+          <p>Para preguntarte cómo te fue con la guía y, si marcas la segunda casilla, contarte de nuestros servicios. Responde «BAJA» cuando quieras y dejamos de escribirte.</p>
         </details>
         <details>
           <summary>¿Necesito saber de IA?</summary>
