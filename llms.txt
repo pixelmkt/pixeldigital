@@ -33,7 +33,7 @@ Detalle y precios: https://pixeldigital.vercel.app/servicios.html
 
 ## Cómo trabajamos
 
-1. Conversación por WhatsApp o desde la web. Respuesta en menos de 24 horas.
+1. Conversación por WhatsApp o desde la web. Respuesta el mismo día.
 2. Algo gratis, hecho para el negocio: diagnóstico de IA, boceto de la web o revisión de los anuncios, en 48 horas.
 3. Propuesta por escrito: qué se hace, cuánto cuesta y en cuánto tiempo, antes de empezar.
 4. Construcción y prueba con datos reales.
