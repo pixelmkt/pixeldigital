@@ -1,5 +1,6 @@
 /* guias.css: sección «Guías» (dic 2026).
-   La usan guias.html, guia-whatsapp-business.html y plantillas-whatsapp.html.
+   La usan guias.html, la página de cada guía (guia-whatsapp-business.html, guia-anuncios-meta.html)
+   y las de copiar (plantillas-whatsapp.html, comandos-anuncios.html).
    Va después de base.css y antes de tw.css. Mismo diseño del resto de la web: blanco,
    Manrope y el rojo solo como acento. Lo que se luce son las páginas reales de cada guía. */
 
@@ -149,19 +150,31 @@ div[id] {
 }
 
 /* ═══════════════ GUIAS.HTML ═══════════════ */
-/* Portada: la guía y dos de sus páginas, sin maquetas. */
+/* Portada: las guías que ya se pueden descargar, una más abajo que la otra. */
 .mesa {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .8rem;
-  text-decoration: none;
+  align-items: start;
 }
 
-.mesa .hoja:first-child {
-  grid-row: 1 / span 2;
-  height: 100%;
-  aspect-ratio: auto;
+.mesa a {
+  display: block;
+  border-radius: 12px;
+}
+
+.mesa a:last-child {
+  margin-top: 1.6rem;
+}
+
+@media (min-width: 1024px) {
+  .mesa {
+    gap: 1.2rem;
+  }
+
+  .mesa a:last-child {
+    margin-top: 4.5rem;
+  }
 }
 
 /* Índice de la guía: las filas del inicio, con un texto un poco más grande para leer. */
@@ -207,7 +220,7 @@ div[id] {
 
 @media (min-width: 1024px) {
   .vienen {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

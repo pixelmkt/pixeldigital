@@ -10,6 +10,11 @@
       "source": "/plantillas/",
       "destination": "/plantillas",
       "permanent": false
+    },
+    {
+      "source": "/comandos-anuncios/",
+      "destination": "/comandos-anuncios",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -20,6 +25,10 @@
     {
       "source": "/plantillas",
       "destination": "/plantillas-whatsapp.html"
+    },
+    {
+      "source": "/comandos-anuncios",
+      "destination": "/comandos-anuncios.html"
     }
   ],
   "headers": [

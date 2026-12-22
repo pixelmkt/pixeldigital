@@ -978,23 +978,49 @@
       }
     }
 
-    /* Portada de la guía gratis. */
-    .tapa-guia {
-      display: block;
-      max-width: 18rem;
+    /* Portadas de las guías gratis. */
+    .tapas {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      max-width: 40rem;
     }
 
-    .tapa-guia img {
+    .tapa {
+      display: block;
+      color: var(--tinta);
+      font-weight: 750;
+      font-size: 1.12rem;
+      line-height: 1.25;
+      letter-spacing: -.015em;
+      text-decoration: none;
+    }
+
+    .tapa:hover {
+      color: var(--rojo-acento);
+    }
+
+    .tapa img {
       display: block;
       width: 100%;
       height: auto;
+      margin-bottom: .9rem;
       border: 1px solid var(--linea-clara);
       border-radius: 12px;
     }
 
-    @media (max-width: 1023px) {
-      .tapa-guia {
-        max-width: 12rem;
+    .tapas p {
+      margin: .4rem 0 0;
+      font-size: .95rem;
+      color: var(--gris-oscuro);
+    }
+
+    @media (min-width: 640px) {
+      .tapas {
+        gap: 1.8rem;
       }
     }
   </style>
@@ -1302,16 +1328,24 @@
       </div>
     </section>
 
-    <!-- ===== GUÍA GRATIS ===== -->
-    <section class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-center">
-      <a class="tapa-guia" href="guia-whatsapp-business.html" tabindex="-1" aria-hidden="true"><img src="img/guias/guia-1-portada-480.webp" srcset="img/guias/guia-1-portada-480.webp 480w, img/guias/guia-1-portada-1080.webp 1080w" sizes="(min-width: 1024px) 18rem, 12rem" width="1080" height="1350" alt="" loading="lazy" decoding="async"></a>
-      <div>
-        <p class="k mb-4">Guía gratis</p>
-        <h2 class="headline">Responde en menos<br>de 1 hora.</h2>
-        <p class="mt-5 max-w-2xl md:text-lg">Los pasos y 14 textos para copiar en tu WhatsApp Business: mensajes de
-          ausencia, respuestas rápidas y la instrucción para tu agente con IA.</p>
-        <p class="mt-6"><a class="btn" href="guia-whatsapp-business.html">Ver la guía</a></p>
+    <!-- ===== GUÍAS GRATIS ===== -->
+    <section class="py-20 border-t border-[var(--linea-clara)] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] gap-8 lg:gap-14 items-start">
+      <div class="pegado">
+        <p class="k mb-4">Guías gratis</p>
+        <h2 class="headline">Dos guías para<br>vender más.</h2>
+        <p class="mt-5">En PDF, con los pasos y los textos para copiar. Te registras con 4 datos y las descargas.</p>
+        <p class="mt-6"><a class="btn" href="guias.html">Ver las guías</a></p>
       </div>
+      <ul class="tapas">
+        <li>
+          <a class="tapa" href="guia-whatsapp-business.html"><img src="img/guias/guia-1-portada-480.webp" srcset="img/guias/guia-1-portada-480.webp 480w, img/guias/guia-1-portada-1080.webp 1080w" sizes="(min-width: 700px) 19rem, 46vw" width="1080" height="1350" alt="" loading="lazy" decoding="async">Responde en menos de 1 hora</a>
+          <p>Mensajes de ausencia, respuestas rápidas y tu agente con IA en WhatsApp Business.</p>
+        </li>
+        <li>
+          <a class="tapa" href="guia-anuncios-meta.html"><img src="img/guias/guia-2-portada-480.webp" srcset="img/guias/guia-2-portada-480.webp 480w, img/guias/guia-2-portada-1080.webp 1080w" sizes="(min-width: 700px) 19rem, 46vw" width="1080" height="1350" alt="" loading="lazy" decoding="async">Anuncios en Meta sin gastar de más</a>
+          <p>Los anuncios de tu competencia, 10 ángulos con ejemplos y 3 comandos de IA.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- ===== OBJECIONES: respuestas que ya están en la web y en los reels ===== -->
