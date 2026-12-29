@@ -16,7 +16,7 @@ Detalle y precios: https://pixeldigital.vercel.app/servicios.html
 ### Vender en línea
 
 - [Página web para tu negocio](https://pixeldigital.vercel.app/servicios.html#web): para negocios que venden servicios (clínicas, estéticas, estudios, restaurantes), con botón de WhatsApp y reservas. A cotizar. El boceto de la portada es gratis.
-- [Tienda online en Shopify](https://pixeldigital.vercel.app/servicios.html#tienda): nueva o migración desde otra plataforma, con pagos y envíos integrados. Desde S/1,900, con dos meses de soporte incluidos.
+- [Tienda online en Shopify](https://pixeldigital.vercel.app/servicios.html#tienda): nueva o migración desde otra plataforma, con pagos y envíos integrados. Desde S/1,900, con dos meses de soporte incluidos. Las fotos de los productos se cotizan aparte, junto con la tienda.
 - [App de Suscripciones](https://pixeldigital.vercel.app/suscripciones.html): cobro automático recurrente con Mercado Pago sobre la tienda Shopify actual, sin migrar y sin Shopify Plus.
 - [Asesor Digital](https://pixeldigital.vercel.app/asesor-digital.html): asistente con IA que recomienda con el catálogo y el precio reales de la tienda, arma el pedido y manda un link de pago de Mercado Pago dentro del chat. NO cobra suscripciones recurrentes: solo lee los planes activos. A cotizar.
 

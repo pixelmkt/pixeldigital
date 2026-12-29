@@ -16,10 +16,13 @@
      Los montos son los que publican suscripciones.html, asesor-digital.html, servicios.html y el inicio;
      si cambian allá, cambian aquí. */
   const WA = '51975200420';
+  const CON_FOTOS = 'Sí, están listas';
+  // `va`: lo que conviene sumar a cada cotización, no el catálogo entero.
   const PRODUCTOS = {
     plan: {
       titulo: 'Suscripciones', cab: 'Cotiza tu app de Suscripciones', msg: 'mi APP de Suscripciones', pagina: 'suscripciones.html', shopify: true,
       suma: 'Suscripciones: que tu cliente vuelva a comprar solo',
+      va: ['tienda', 'asesor', 'anuncios', 'ia'],
       preguntas: [
         { q: '¿Tu tienda ya está en Shopify?', c: 'Shopify', ops: ['Sí', 'Todavía no', 'Uso otra plataforma'] },
         { q: '¿Qué vendes que tu cliente vuelve a comprar?', c: 'Vendo', ops: ['Mascotas', 'Belleza', 'Café o alimentos', 'Cuidado personal', 'Canasta del mes', 'Otro'] },
@@ -36,6 +39,7 @@
     asesor: {
       titulo: 'Asesor Digital', cab: 'Cotiza tu asesor', msg: 'mi ASESOR digital', pagina: 'asesor-digital.html', shopify: true,
       suma: 'Asesor Digital: atiende y vende en el chat',
+      va: ['tienda', 'plan', 'anuncios', 'ia'],
       preguntas: [
         { q: '¿Tu tienda ya está en Shopify?', c: 'Shopify', ops: ['Sí', 'Todavía no', 'Uso otra plataforma'] },
         { q: '¿Qué vendes?', c: 'Vendo', ops: ['Belleza', 'Mascotas', 'Ferretería', 'Tecnología', 'Regalos', 'Otro'] },
@@ -48,18 +52,26 @@
     tienda: {
       titulo: 'Tienda Shopify', cab: 'Cotiza tu tienda', msg: 'mi TIENDA Shopify', pagina: 'servicios.html',
       suma: 'Tienda Shopify: con tu marca y tu dominio',
+      va: ['plan', 'asesor', 'anuncios', 'ia'],
       preguntas: [
         { q: '¿Dónde vendes hoy?', c: 'Vendo en', ops: ['Instagram y WhatsApp', 'Marketplace', 'Ferias', 'WordPress u otra web', 'Todavía en ningún lado'] },
         { q: '¿Cuántos productos vas a subir?', c: 'Productos', ops: ['Hasta 50', 'De 51 a 300', 'Más de 300'] },
-        { q: '¿Para cuándo la quieres vendiendo?', c: 'La quiero', ops: ['Para diciembre', 'En uno o dos meses', 'Estoy averiguando'] },
+        { q: '¿Tienes fotos de tus productos?', c: 'Fotos', ops: [CON_FOTOS, 'Sí, pero quiero mejores', 'No, las necesito'] },
+        { q: '¿Para cuándo la quieres vendiendo?', c: 'La quiero', ops: ['Lo antes posible', 'En uno o dos meses', 'Estoy averiguando'] },
       ],
-      precio: r => [[r[0] === 'WordPress u otra web' ? 'Migración a Shopify' : 'Tienda nueva en Shopify', 'desde S/ 1,900', 'desde S/ 1,900']],
+      // Quien no tiene fotos listas las ve como un extra de su tienda; sueltas no se ofrecen.
+      precio: r => {
+        const filas = [[r[0] === 'WordPress u otra web' ? 'Migración a Shopify' : 'Tienda nueva en Shopify', 'desde S/ 1,900', 'desde S/ 1,900']];
+        if (r[2] !== CON_FOTOS) filas.push(['Fotos de tus productos', 'a cotizar', 'fotos de mis productos a cotizar']);
+        return filas;
+      },
       plazo: 'Cuatro semanas de la firma a la tienda vendiendo. Te enseñamos a manejarla y tienes dos meses de soporte.',
     },
     // Catálogo del 5 dic 2026. Lo nuevo va «a cotizar» hasta que tenga precio publicado; lo gratis es la entrada.
     web: {
       titulo: 'Página web', cab: 'Cotiza tu página web', msg: 'mi PÁGINA WEB', pagina: 'servicios.html#web', etiqueta: 'Precio',
       suma: 'Página web: con tu marca y tu WhatsApp',
+      va: ['tienda', 'anuncios', 'ia', 'automatizacion'],
       preguntas: [
         { q: '¿Qué vende tu negocio?', c: 'Vendo', ops: ['Servicios', 'Productos', 'Las dos cosas'] },
         { q: '¿Tienes web hoy?', c: 'Web hoy', ops: ['No tengo', 'Tengo una que no me sirve', 'Solo redes sociales'] },
@@ -75,6 +87,7 @@
       titulo: 'Diagnóstico de IA', cab: 'Pide tu diagnóstico de IA', msg: 'mi DIAGNÓSTICO de IA', pagina: 'servicios.html#ia', etiqueta: 'Precio',
       pide: 'Hola Pixel, quiero mi diagnóstico de IA gratis.', gratis: true,
       suma: 'Diagnóstico de IA gratis',
+      va: ['taller', 'automatizacion', 'web', 'tienda', 'anuncios'],
       preguntas: [
         { q: '¿Cuántas personas trabajan en tu empresa?', c: 'Equipo', ops: ['De 1 a 4', 'De 5 a 20', 'De 21 a 200', 'Más de 200'] },
         { q: '¿Por dónde te escriben más tus clientes?', c: 'Me escriben por', ops: ['WhatsApp', 'Correo', 'Instagram', 'Teléfono'] },
@@ -83,9 +96,35 @@
       precio: () => [['Llamada de 20 minutos y tu «Mapa de 3 tareas»', 'gratis', 'diagnóstico gratis']],
       plazo: 'Tu «Mapa de 3 tareas» llega por escrito 48 horas después de la llamada.',
     },
+    taller: {
+      titulo: 'Taller de IA', cab: 'Cotiza tu taller de IA', msg: 'un TALLER de IA para mi equipo', pagina: 'servicios.html#taller', etiqueta: 'Precio',
+      suma: 'Taller de IA: 3 horas con tu equipo',
+      va: ['ia', 'automatizacion', 'web', 'anuncios'],
+      preguntas: [
+        { q: '¿Cuántas personas van a participar?', c: 'Participan', ops: ['Hasta 5', 'De 6 a 15', 'Más de 15'] },
+        { q: '¿Qué área quieres capacitar?', c: 'Área', ops: ['Ventas y atención', 'Marketing', 'Administración', 'Todo el equipo'] },
+        { q: '¿Cómo lo prefieres?', c: 'Lo quiero', ops: ['En línea', 'Presencial en Lima', 'Todavía no lo sé'] },
+      ],
+      precio: () => [['Taller de 3 horas para tu equipo', 'a cotizar', 'taller a cotizar']],
+      plazo: 'Tu equipo sale con instrucciones listas para las tareas de tu rubro y una política de uso de IA de 1 página.',
+      aviso: r => r[0] === 'Más de 15' ? 'Cada taller es para hasta 15 personas. Si son más, te lo cotizamos por grupos.' : null,
+    },
+    automatizacion: {
+      titulo: 'Automatización con IA', cab: 'Cotiza tu automatización', msg: 'una AUTOMATIZACIÓN con IA', pagina: 'servicios.html#automatizacion', etiqueta: 'Precio',
+      suma: 'Automatización con IA: una tarea que se hace sola',
+      va: ['ia', 'taller', 'asesor', 'tienda'],
+      preguntas: [
+        { q: '¿Qué tarea quieres que se haga sola?', c: 'Tarea', ops: ['Responder mensajes', 'Pedidos y cotizaciones', 'Reportes y Excel', 'Avisos y recordatorios', 'Otra'] },
+        { q: '¿Qué herramienta usas para eso?', c: 'Uso', ops: ['WhatsApp', 'Gmail', 'Google Sheets o Excel', 'Shopify', 'Otra'] },
+        { q: '¿Cuántas veces al día la hacen?', c: 'Veces al día', ops: ['Menos de 10', 'De 10 a 50', 'Más de 50', 'No lo sé'] },
+      ],
+      precio: () => [['Un flujo funcionando con tus herramientas', 'a cotizar', 'flujo a cotizar']],
+      plazo: 'Incluye manual de uso y 30 días de ajustes. La IA trabaja con la revisión de tu equipo.',
+    },
     anuncios: {
       titulo: 'Anuncios', cab: 'Cotiza tus anuncios', msg: 'mis ANUNCIOS', pagina: 'servicios.html#anuncios', etiqueta: 'Precio',
       suma: 'Anuncios: Meta, Google y TikTok',
+      va: ['tienda', 'web', 'plan', 'asesor', 'ia'],
       preguntas: [
         { q: '¿Dónde anuncias hoy?', c: 'Anuncio en', ops: ['Meta (Facebook e Instagram)', 'Google', 'TikTok', 'Todavía no anuncio'] },
         { q: '¿Cuánto inviertes al mes en anuncios?', c: 'Inversión al mes', ops: ['Menos de S/ 500', 'De S/ 500 a S/ 2,000', 'Más de S/ 2,000'] },
@@ -96,7 +135,8 @@
     },
   };
   const ELEGIR = [['web', 'Mi página web'], ['tienda', 'Mi tienda Shopify'], ['plan', 'Mi app de Suscripciones'],
-    ['asesor', 'Mi asesor digital'], ['ia', 'Un diagnóstico de IA gratis'], ['anuncios', 'Mis anuncios']];
+    ['asesor', 'Mi asesor digital'], ['ia', 'Un diagnóstico de IA gratis'], ['taller', 'Un taller de IA'],
+    ['automatizacion', 'Una automatización con IA'], ['anuncios', 'Mis anuncios']];
 
   /* ===== Utilidades ===== */
   const raiz = document.documentElement;
@@ -122,7 +162,7 @@
 
   // #chat abre el chat; #cotiza, la lista para elegir; #cotiza-<producto>, ese producto.
   // Devuelve undefined si el ancla no es del chat, null para #chat, '' para elegir o la clave del producto.
-  const RE_HASH = /^#(?:chat|cotiza(?:-(plan|suscripciones|asesor|tienda|web|ia|anuncios))?)$/;
+  const RE_HASH = /^#(?:chat|cotiza(?:-(plan|suscripciones|asesor|tienda|web|ia|taller|automatizacion|anuncios))?)$/;
   const modoDeHash = h => {
     const m = h.match(RE_HASH);
     if (!m) return undefined;
@@ -249,7 +289,7 @@
       opciones(ops);
     };
 
-    // Tres preguntas, una por mensaje, con sus respuestas para tocar.
+    // Tres o cuatro preguntas, una por mensaje, con sus respuestas para tocar.
     const cotizar = prod => {
       const P = PRODUCTOS[prod], r = [], total = P.preguntas.length;
       const preguntar = i => {
@@ -285,7 +325,7 @@
 
       const suma = el('fieldset', 'chat__suma');
       suma.appendChild(el('legend', null, 'Súmale a tu cotización'));
-      Object.keys(PRODUCTOS).filter(k => k !== prod).forEach(k => {
+      P.va.forEach(k => {
         const lab = el('label'), inp = el('input');
         inp.type = 'checkbox';
         inp.value = k;
@@ -368,7 +408,7 @@
       } else {
         if (!n) burbuja('pixel', 'Hola, somos Pixel.');
         const P = PRODUCTOS[modo];
-        if (P) { burbuja('pixel', P.cab + ' en un minuto: son tres preguntas.'); cotizar(modo); }
+        if (P) { burbuja('pixel', P.cab + ' en un minuto: son ' + (P.preguntas.length === 4 ? 'cuatro' : 'tres') + ' preguntas.'); cotizar(modo); }
         else elegir();
       }
       if (!foco || !foco.isConnected) foco = panel.querySelector('.chat__x');
