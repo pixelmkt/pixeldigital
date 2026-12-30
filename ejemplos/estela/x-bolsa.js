@@ -86,7 +86,7 @@ function regresa(id) {
 /* ---- gracias: tus frascos asoman de la bolsa ---- */
 const SG = [[-.60, -.30, .20, -14], [.62, -.36, .22, 16], [-.68, .06, .17, 20], [.70, .02, .17, -18], [-.44, -.56, .14, 30], [.40, -.60, .15, -26], [.60, .34, .13, 12]];
 const escena = (u, X) => `<div class="bo-g" aria-hidden="true" style="--luz:${X.P[u.l[0].id].luz}"><i class="bo-l"></i><i class="bo-s"></i><img class="bo-a" src="${AT}" alt=""><img class="bo-b" src="${FR}" alt=""><i class="bo-n"></i></div>`;
-const nombre = (X, i) => { const p = X.P[i.id]; return `<li><b>${p.marca}</b><span>${p.n}</span><small>${[i.t || (p.tallas ? p.tallas[0] : ''), i.n > 1 && i.n + ' unidades'].filter(Boolean).join(', ')}</small></li>`; };
+const nombre = (X, i) => { const p = X.P[i.id]; return `<li><b>${p.marca}</b><span>${p.n}</span><small>${[i.t || (p.tallas ? p.tallas[0] : ''), i.n > 1 && i.n + ' unidades', i.s && 'cada ' + i.s + ' meses'].filter(Boolean).join(', ')}</small>${i.s && X.T.sus ? `<em>Tu próximo frasco sale el ${X.T.sus.fecha(i.s, 1)}</em>` : ''}</li>`; };
 const graciasH = (u, X) => `${escena(u, X)}<ul class="bo-li">${u.l.map(i => nombre(X, i)).join('')}</ul>`;
 function viveG(u, v, X) {
   const g = v.querySelector('.bo-g'); if (!g) return; const at = g.querySelector('.bo-a'), fr = g.querySelector('.bo-b'), so = g.querySelector('.bo-s'), lz = g.querySelector('.bo-l'), nie = g.querySelector('.bo-n');
