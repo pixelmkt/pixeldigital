@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplos de webs • PIXEL</title>
+<meta name="description" content="Webs de ejemplo hechas por Pixel en Lima. Ábrelas en tu celular o en tu laptop: cada una tiene su propio estilo y se mueve distinto al bajar.">
+<link rel="canonical" href="https://pixeldigital.vercel.app/ejemplos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Pixel Digital">
+<meta property="og:url" content="https://pixeldigital.vercel.app/ejemplos/">
+<meta property="og:title" content="Pixel · Ejemplos de webs">
+<meta property="og:description" content="Abre una y baja. Cada web tiene su propio estilo y se mueve distinto.">
+<meta property="og:image" content="https://pixeldigital.vercel.app/ejemplos/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-var.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(/fonts/playfair-display-700.woff2) format('woff2')}
+:root{--tinta:#111113;--gris:#3F3F46;--rojo:#C6341E;--linea:#E4E4E7;--m:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:500 17px/1.55 Manrope,system-ui,sans-serif;color:var(--gris);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px;border-radius:6px}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:16px var(--m);border-bottom:1px solid var(--linea);background:#fff;position:relative;z-index:3}
+.marca{font:700 28px/1 'Playfair Display',Georgia,serif;color:var(--rojo)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;background:var(--rojo);color:#fff;transition:background .25s,color .25s,transform .25s}
+.bt:hover{background:#a82a17}.bt:active{transform:scale(.97)}
+.cab .bt{min-height:42px;padding:0 20px;font-size:15px}
+.ini{padding:clamp(44px,8vw,104px) var(--m) clamp(36px,5vw,64px);max-width:1180px}
+h1{font-size:clamp(46px,9.2vw,132px);line-height:.96;letter-spacing:-.045em;font-weight:800;color:var(--tinta);text-wrap:balance}
+.ini p{margin-top:clamp(18px,2vw,28px);font-size:clamp(17px,1.5vw,21px);max-width:34em}
+.rub{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.rub a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #D4D4D8;border-radius:999px;font-weight:600;font-size:15px;color:var(--tinta);transition:background .25s,color .25s,border-color .25s}
+.rub a:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.pila{position:relative}
+.ej{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--f);color:var(--t);--e:0}
+.ej-a{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:clamp(20px,3.6vw,64px);padding:clamp(20px,4vh,56px) var(--m);transform:scale(calc(1 - var(--e)*.07));transform-origin:50% 0}
+.ej::after{content:'';position:absolute;inset:0;background:#000;opacity:calc(var(--e)*.55);pointer-events:none}
+.ej-r{font-weight:600;font-size:16px;opacity:.82}
+.ej h2{font-size:clamp(44px,6.2vw,104px);line-height:.94;letter-spacing:-.04em;font-weight:800;margin:.06em 0 .2em}
+.ej-p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:25em;opacity:.92}
+.ej .bt{margin-top:26px;background:var(--b);color:var(--bt)}
+.ej-a:hover .bt{transform:translateX(6px)}
+.ej-v{position:relative;aspect-ratio:16/10;max-height:calc(100svh - 72px);width:100%;border-radius:clamp(10px,1vw,18px);overflow:hidden;background:#0002;box-shadow:0 40px 90px -30px #0009,0 0 0 1px #ffffff1c}
+.ej-v video,.ej-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pau{position:absolute;right:var(--m);bottom:clamp(16px,3vh,30px);z-index:2;min-height:44px;padding:0 16px;border:0;border-radius:999px;font:600 14px Manrope,system-ui,sans-serif;color:var(--t);background:#0000003d;cursor:pointer}
+.fin{position:relative;z-index:2;background:#fff;padding:clamp(72px,12vw,160px) var(--m);text-align:left}
+.fin h2{font-size:clamp(38px,6.6vw,96px);line-height:1;letter-spacing:-.045em;font-weight:800;color:var(--tinta);max-width:11em;text-wrap:balance}
+.fin p{margin:22px 0 30px;font-size:clamp(17px,1.4vw,20px);max-width:32em}
+.fin-b{display:flex;flex-wrap:wrap;gap:12px}
+.bt.s{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #D4D4D8}.bt.s:hover{background:var(--tinta);color:#fff;box-shadow:none}
+.pie{position:relative;z-index:2;background:#fff;border-top:1px solid var(--linea);padding:28px var(--m) 40px;font-size:14px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
+.pie p{max-width:60em}.pie a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .ej-a{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:clamp(18px,3.6vh,40px)}
+  .ej-v{order:-1;aspect-ratio:16/10.4;max-height:52svh}
+  .ej h2{font-size:clamp(46px,14vw,96px)}
+  .ej .bt{margin-top:20px}
+  .pau{bottom:18px}
+}
+@media (max-height:480px) and (orientation:landscape){.ej{min-height:0}.ej-a{padding-block:16px;gap:24px}.ej h2{font-size:clamp(34px,6vw,54px)}.ej-p{font-size:14.5px}.ej .bt{margin-top:12px;min-height:44px}.ej-v{max-height:calc(100svh - 32px)}.pau{display:none}}
+</style>
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4748549178756369');
+  fbq('track', 'PageView');
+</script>
+</head>
+<body>
+<header class="cab"><a class="marca" href="/" aria-label="Ir al inicio de Pixel">Pixel.</a><a class="bt" href="/#cotiza-tienda">Quiero una así</a></header>
+<main>
+  <section class="ini">
+    <h1>Abre una y baja.</h1>
+    <p>Son webs de ejemplo hechas por Pixel en Lima. Cada una tiene su propio estilo y se mueve distinto, en celular y en laptop.</p>
+      </section>
+  <div class="pila"><article class="ej" id="estela" style="--f:#1c060c;--t:#fbe9dc;--b:#fbeee6;--bt:#1c060c"><a class="ej-a" href="/ejemplos/estela/" aria-label="Perfumes: abrir la tienda Estela"><div class="ej-x"><p class="ej-r">Perfumes</p><h2>Estela</h2><p class="ej-p">Bajas y un frasco se convierte en el siguiente, con sus ingredientes en el aire.</p><span class="bt">Abrir la tienda</span></div><div class="ej-v"><video muted loop playsinline preload="none" poster="/ejemplos/v/estela.webp" data-src="/ejemplos/v/estela.mp4"></video></div></a><button class="pau" type="button">Pausar</button></article></div>
+  <section class="fin">
+    <h2>¿Cuál se parece a tu negocio?</h2>
+    <p>Cuéntanos qué vendes. Te mandamos gratis el boceto de tu portada, con tu marca y tus productos.</p>
+    <div class="fin-b"><a class="bt" href="/#cotiza-tienda">Quiero una así</a><a class="bt s" href="/#cotiza-web">Boceto de tu web gratis</a></div>
+  </section>
+</main>
+<footer class="pie">
+  <p>Todo es de ejemplo: aquí no se vende ni se cobra nada. Los productos y sus marcas pertenecen a sus dueños, que no participan en estas páginas.</p>
+  <p><a href="/">pixeldigital.vercel.app</a></p>
+</footer>
+<script>
+(() => {
+  const E = [...document.querySelectorAll('.ej')], V = E.map(e => e.querySelector('video')); let pausa = false, pide = 0;
+  /* cada video carga y corre solo cuando su web esta a la vista */
+  const toca = (v, si) => { if (si && !pausa) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
+  const io = new IntersectionObserver(l => l.forEach(x => { x.target._v = x.isIntersecting; toca(x.target, x.isIntersecting); }), { rootMargin: '20% 0px' }); V.forEach(v => io.observe(v));
+  document.addEventListener('visibilitychange', () => V.forEach(v => toca(v, !document.hidden && v._v)));
+  document.querySelectorAll('.pau').forEach(b => b.addEventListener('click', () => { pausa = !pausa; V.forEach(v => toca(v, v._v)); document.querySelectorAll('.pau').forEach(x => x.textContent = pausa ? 'Mover' : 'Pausar'); }));
+  /* la web de atras se aleja mientras la siguiente la tapa */
+  const pinta = () => { pide = 0; E.forEach((e, i) => { const s = E[i + 1] || document.querySelector('.fin'), h = e.offsetHeight, t = s.getBoundingClientRect().top; e.style.setProperty('--e', Math.max(0, Math.min(1, 1 - t / h)).toFixed(3)); }); };
+  const pideP = () => { if (!pide) pide = requestAnimationFrame(pinta); }; addEventListener('scroll', pideP, { passive: true }); addEventListener('resize', pideP); pinta();
+  document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || !window.fbq) return; const h = a.getAttribute('href') || ''; if (/^\/ejemplos\/[a-z]/.test(h)) fbq('trackCustom', 'VerEjemplo', { ejemplo: h.split('/')[2] }); else if (/#cotiza/.test(h)) fbq('trackCustom', 'QuieroUnaAsi', { desde: 'ejemplos' }); });
+})();
+</script>
+</body>
+</html>
