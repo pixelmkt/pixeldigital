@@ -11,7 +11,7 @@ const T = window.TIENDA = {
   buscaTexto: 'Perfume, casa o nota', buscados: ['Café', 'Rosa', 'Cuero', 'Chanel', 'Versace', 'Unisex'], sugiereT: 'También te puede gustar', sugiere: ['jpg-scandal', 'bleu-de-chanel', 'versace-bright-crystal'], relT: 'Se parecen en las notas',
   tallaT: 'Tamaño', tallaCorta: 'Frasco de', eligeTalla: 'Elige el tamaño', graciasT: 'Tu pedido ya está en su bolsa',
   sobre: p => `<p class="tj-s">${p.marca}</p>`, bajo: p => `<p class="tj-o">${p.tipo}</p>`,
-  beneficios: [['camion', 'Envío gratis desde S/ 350', 'A Lima en 1 o 2 días hábiles'], ['cambio', 'Una muestra en cada pedido', '2 ml para probar antes de abrir'], ['escudo', 'Pago seguro', 'Yape, Plin, tarjeta o contra entrega'], ['chat', 'Te ayudamos a elegir', 'De lunes a sábado, de 9 a. m. a 7 p. m.']],
+  beneficios: [['camion', 'Envío gratis desde S/ 350', 'A Lima en 1 o 2 días hábiles'], ['cambio', 'Una muestra en cada pedido', '2 ml para probar antes de abrir'], ['escudo', 'Pago seguro', 'Yape, Plin, tarjeta o contra entrega'], ['chat', 'Te ayudamos a elegir', '<button type="button" class="li" data-asesor>Pregúntale a la Nariz</button>']],
   boletin: ['Avísame cuando llegue uno nuevo', 'Un correo por perfume, con sus notas y su foto. Nada más.', 'Avísenme'],
   envioCorto: 'A Lima llega en 1 o 2 días hábiles y a provincias en 4. Pruébalo con la muestra de 2 ml y, si no te convence, devuelve el frasco sellado. <a href="#/i/cambios"><u>Cómo devolver</u></a>',
   distritos: [['Miraflores', 1], ['San Isidro', 1], ['Surco', 1], ['La Molina', 1], ['San Borja', 1], ['Barranco', 1], ['Jesús María', 1], ['Los Olivos', 2], ['San Juan de Lurigancho', 2], ['Ate', 2], ['Callao', 2], ['Arequipa', 4], ['Trujillo', 4], ['Cusco', 4]],
@@ -27,9 +27,10 @@ const T = window.TIENDA = {
     reclamos: { t: 'Libro de Reclamaciones', h: '<p>Si algo salió mal con tu compra, cuéntanos aquí y te respondemos por correo.</p><form><label>Es un<select><option>Reclamo por el producto</option><option>Queja por la atención</option></select></label><label>Número de pedido<input placeholder="ES-00000" autocomplete="off"></label><label>¿Qué pasó?<textarea></textarea></label><button class="b">Enviar hoja</button></form>' }
   }
 };
+T.asesorB = '<button type="button" class="cab-a" data-asesor aria-label="Abrir el asesor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.500h-8.500L7 20v-3.500H4V5Z"/></svg><span>Asesor</span></button>'; T.asesorM = '<button type="button" data-asesor><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.500h-8.500L7 20v-3.500H4V5Z"/></svg> Pregúntale a la Nariz</button>';
 T.dentroF = p => POP.capa(p.k); T.prende = X => { POP.prende(X); window.ESCENAS?.prende(X); };
 window.NOTAS_?.pon(T);
 const PIEZAS = [window.VIAJE, window.MURO, window.NOTAS_, window.ESCENAS].filter(Boolean);
 T.inicio = X => ({ t: '', html: PIEZAS.map(p => p.html(X)).join('') + X.beneficios() + X.boletin(), vive(v) { PIEZAS.forEach(p => p.vive(v, X)); } });
-window.FICHA?.pon(T); window.BOLSA?.pon(T); window.ESCENAS?.pon?.(T);
+window.FICHA?.pon(T); window.SUSCRIBE?.pon(T); window.BOLSA?.pon(T); window.ESCENAS?.pon?.(T);
 })();
