@@ -3,9 +3,9 @@
   const I = 'img/a/', lim = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, sua = t => t * t * (3 - 2 * t);
   const TELA = { arena: { n: 'Arena', media: [.6558, .6328, .6219] }, petroleo: { n: 'Petróleo', media: [.2452, .4348, .5005] }, mostaza: { n: 'Mostaza', media: [.7498, .6, .3244] } }, KS = Object.keys(TELA);
   const CASA = {
-    arena: { F: [.515, .53], enc: [.42, .66], lado: 1, cm: 190, prof: [.784, 5.728, 3.203], caja: [.05664, .41553, .74805, .9375] },
-    petroleo: { F: [.63, .585], enc: [.5, .69], lado: -1, cm: 217, prof: [.674, 4.928, 2.867], caja: [.16455, .47656, .80371, .97656] },
-    mostaza: { F: [.4, .555], enc: [.42, .63], lado: 1, cm: 267, prof: [1.115, 6.154, 2.357], caja: [.10156, .47559, .58057, .87402] }
+    arena: { F: [.515, .53], enc: [.42, .66], lado: 1, cm: 190, prof: [.784, 5.728, 3.203], caja: [.05664, .41553, .74805, .93701] },
+    petroleo: { F: [.63, .585], enc: [.5, .69], lado: -1, cm: 217, prof: [.674, 4.928, 2.867], caja: [.16553, .47656, .80371, .97998] },
+    mostaza: { F: [.4, .555], enc: [.42, .63], lado: 1, cm: 267, prof: [1.115, 6.154, 2.357], caja: [.10156, .47559, .58057, .87256] }
   };
   const TR = [[.05, 1.5], [1.72, 3.17], [3.39, 4.74]], FIN = 5.3, CAJA = [.0444, .096, .9556, .904];
   const lee = u => { for (let i = 0; i < 3; i++) { const [a, b] = TR[i]; if (u < a) return { i, x: 0, q: 0 }; if (u < b) { const p = (u - a) / (b - a); return { i, x: (1 - Math.abs(2 * p - 1) ** 2.2) ** 1.5, q: lim((p - .37) / .26), p }; } } return { i: 3, x: 0, q: 0 }; };
