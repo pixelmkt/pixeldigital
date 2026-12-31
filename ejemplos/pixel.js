@@ -16,9 +16,9 @@ html.fijo .px-l,body[data-v="pagar"] .px-l,.px-l.px-f{transform:translate(110%,-
   d.head.append(s);
   const l = d.createElement('div'); l.className = 'px-l'; l.innerHTML = `<a class="px-b" href="/ejemplos/">Otros ejemplos</a><a class="px-a" href="/#cotiza-${quiere}">Quiero una así</a>`;
   d.body.append(l);
-  // en celular se aparta cuando debajo tiene un botón o una tarjeta de producto: nunca tapa el «+»
+  // se aparta cuando debajo tiene un botón (en celular, también una tarjeta de producto): nunca tapa el «+»
   const m = matchMedia('(max-width:700px),(max-height:480px)'); let t = 0;
-  const mira = () => { t = 0; if (!m.matches) return l.classList.remove('px-f'); const h = l.offsetHeight, y = innerHeight / 2, tapa = [-.5, -.25, 0, .25, .5].some(k => [6, 25].some(x => d.elementsFromPoint(innerWidth - x, y + h * k).some(e => !l.contains(e) && e.closest('button,.tj,input,select,textarea,.b')))); l.classList.toggle('px-f', tapa); };
+  const mira = () => { t = 0; const c = m.matches, q = 'button,input,select,textarea,.b' + (c ? ',.tj' : ''), W = d.documentElement.clientWidth, h = l.offsetHeight, y = innerHeight / 2; let tapa = false; for (let k = -4; k < 5 && !tapa; k++) for (const x of [6, c ? 25 : 32]) if (d.elementsFromPoint(W - x, y + h * k / 8).some(e => { const b = !l.contains(e) && e.closest(q); return b && (c || b.offsetWidth < 420); })) { tapa = true; break; } l.classList.toggle('px-f', tapa); };
   const pide = () => { t = t || setTimeout(mira, 90); };
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); addEventListener('hashchange', () => setTimeout(mira, 500)); setTimeout(mira, 1200);
 })();
