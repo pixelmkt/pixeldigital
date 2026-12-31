@@ -71,7 +71,7 @@ function armazon() {
   D.body.insertAdjacentHTML('afterbegin', `
   <a class="salta" href="#app">Ir al contenido</a>
   <div class="aviso"><div class="aviso-p">${T.avisos.map((a, i) => `<p class="${i ? '' : 'on'}">${a}</p>`).join('')}</div></div>
-  <header class="cab"><button class="cab-m" data-menu aria-label="Abrir el menú">${ico('menu')}</button>
+  <header class="cab${T.cabSobre && /^#?\/?$/.test(location.hash) ? ' sobre' : ''}"><button class="cab-m" data-menu aria-label="Abrir el menú">${ico('menu')}</button>
     <a class="logo" href="#/" aria-label="${T.nombre}, inicio">${T.logo || T.nombre}</a>
     <nav class="cab-n" aria-label="Principal">${T.menu.map(m => `<a href="${m[1]}">${m[0]}</a>`).join('')}</nav>
     <div class="cab-i">${T.asesorB || ''}<button data-busca aria-label="Buscar">${ico('buscar')}<span>Buscar</span></button><a class="cab-f" href="#/favoritos" aria-label="Favoritos">${ico('fav')}<em data-nfav></em></a><button data-bolsa aria-label="Abrir ${T.bolN?.[0] || 'la bolsa'}" class="cab-b">${ico('bolsa')}<em data-nb>0</em></button></div></header>`);

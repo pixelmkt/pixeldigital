@@ -10,7 +10,7 @@ const HORAS = [['De mañana', 'entreno|7'], ['De tarde', 'entreno|17'], ['De noc
 const DUERMO = () => [22, 23, 24].map(h => [al(h)[0].toUpperCase() + al(h).slice(1), 'dormir|' + h]), CALMA = [['creon', 'No lleva cafeína. Va a cualquier hora, en agua o jugo.'], ['whey/wheyvai', 'Después de entrenar, con leche fría.']];
 /* porciones que trae cada pote; las de la proteína grande y la de galletas salen de dividir el peso entre la porción */
 const POR = { c4polvo: 30, onpre: 30, wheych2: 70, wheyore: 27, wheychoc: 29, wheyvai: 30, creon: 60, cremas: 40, cremt: 80, intra: 20, alpha: 30 };
-const CUANDO = { pre: 'Entre 20 y 30 minutos antes de entrenar, y como tarde 6 horas antes de acostarte.', energia: 'De a pocos, antes de entrenar o cuando te haga falta, pero como tarde 6 horas antes de acostarte.', proteina: 'A cualquier hora del día. Mucha gente la toma al terminar de entrenar porque le queda cómodo.', barras: 'A cualquier hora: a media mañana o al salir de entrenar.' };
+const CUANDO = { pre: 'Entre 20 y 30 minutos antes de entrenar, y a más tardar 6 horas antes de acostarte.', energia: 'De a pocos, antes de entrenar o cuando te haga falta, pero a más tardar 6 horas antes de acostarte.', proteina: 'A cualquier hora del día. Mucha gente la toma al terminar de entrenar porque le queda cómodo.', barras: 'A cualquier hora: a media mañana o al salir de entrenar.' };
 const HACE = p => ({ energia: 'viene lista para tomar', pre: 'se toma 20 a 30 minutos antes', proteina: 'completa la proteína de tu día', barras: 'es para comer al paso' })[cat(p)] || (/^cre/.test(p.id) ? 'se toma todos los días, a cualquier hora' : 'se toma mientras entrenas');
 const ALE = {
   whey: 'Lleva leche y soya. La de vainilla avisa que puede tener rastros de gluten, huevo, maní y frutos secos.',
@@ -56,7 +56,7 @@ const nodos = {
   dormir(d) { S().d = +d; return S().h >= 0 ? nodos.entreno(S().h) : { di: [`Entonces la última cafeína, antes ${de(d - 6)}`, '¿A qué hora entrenas?'], op: HORAS }; },
   porque: () => ({ di: 'En un estudio, 400 mg de cafeína tomados 6 horas antes de acostarse quitaron más de una hora de sueño. Fueron 12 personas, y dormir también es parte de entrenar.', op: [['De dónde sale', '#/i/cafeina'], ['Me duermo a otra hora', 'duermo'], ['¿Qué tomo de noche?', 'noche']] }),
   noche(id) {
-    const p = P[id]; if (!p) return { di: 'De noche, mejor sin cafeína: tómala como tarde 6 horas antes de acostarte. Esto sí va a cualquier hora:', ficha: H.cosas(CALMA), op: [['¿Por qué 6 horas?', 'porque'], ['¿Qué tomo mientras entreno?', 'durante'], otra] };
+    const p = P[id]; if (!p) return { di: 'De noche, mejor sin cafeína: tómala a más tardar 6 horas antes de acostarte. Esto sí va a cualquier hora:', ficha: H.cosas(CALMA), op: [['¿Por qué 6 horas?', 'porque'], ['¿Qué tomo mientras entreno?', 'durante'], otra] };
     if (!caf(p)) return { di: `Sí. No lleva cafeína añadida, así que va a cualquier hora.${/whey|barebells/.test(id) ? ' El chocolate puede tener un poco, la del cacao.' : ''}`, op: [['¿Cómo se toma?', 'como|' + id], ['¿Cuánto dura?', 'dura|' + id], otra] };
     return { di: `Mejor no: lleva cafeína (${cafs(p)}). Si te duermes a las 11 p.&nbsp;m., ${ella(p) ? 'tómala' : 'tómalo'} antes de las 5 p.&nbsp;m.`, op: [['¿Qué tomo de noche?', 'noche'], ['Me duermo a otra hora', 'duermo'], ['¿Por qué 6 horas?', 'porque']] };
   },
