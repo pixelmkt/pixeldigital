@@ -169,18 +169,18 @@ const topH = X => `<section class="sec"><div class="sec-h"><h2>Lo que más sale<
 const caH = X => `<section class="ab">${X.foto('cardigan-rojo-1', '(min-width:900px) 46vw, 100vw', 'Una modelo sonríe con el cárdigan rojo', 'loading="lazy"')}<div><h2 class="gt">Pregúntale a Cata.</h2><p>Es la asesora de la tienda. Sabe qué queda en tu talla, qué combina con lo que ya tienes y si llega a tiempo.</p><div class="ab-q">${[['talla|', '¿Qué talla soy?'], ['va|matri', 'Tengo un matrimonio de día'], ['con|jean', '¿Qué me pongo con un jean?'], ['envio|', '¿Llega antes del sábado?']].map(q => `<button data-asesor="${q[0]}" data-as-di>${q[1]}</button>`).join('')}</div></div></section>`;
 
 T.dentroF = (p, c) => { const X = window.X, m = video(p, c), f = c.fotos; return m ? `<video class="f2 tj-v" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-v="${m}"></video>` : f[1] ? X.foto(f[1], '25vw', '', 'loading="lazy" class="f2" aria-hidden="true"') : ''; };
-/* los videos de las tarjetas: con el mouse, al pasar; en el celular, los que están al centro */
+/* los videos de las tarjetas: con el mouse, al pasar; en el celular, los dos que están al centro. Se encienden en cada página */
 const da = (e, si) => { if (!e) return; if (si) { if (!e.src) e.src = e.dataset.v; const q = e.play(); q?.then(() => e.classList.add('ya')).catch(() => { }); } else { e.pause(); e.classList.remove('ya'); } };
 document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest?.('.tj'), v = t?.querySelector('.tj-v'); if (v && !t._d) { t._d = 1; da(v, 1); t.addEventListener('pointerleave', () => { t._d = 0; da(v, 0); }, { once: true }); } });
-T.prende = X => {
-  const v = document.querySelector('#app'); if (!v) return;
+const corren = (v, X) => {
   X.$$('.gal-v video', v).forEach(e => X.aLaVista(e, d => { if (d) { if (!e.src) e.src = e.dataset.v; e.play().then(() => e.classList.add('ya')).catch(() => { }); } else e.pause(); }, '0px'));
   if (!X.tactil) return; let pide = 0; const mira = () => { pide = 0; const H = innerHeight, l = X.$$('.tj-v', v).map(e => { const r = e.getBoundingClientRect(); return [Math.abs(r.top + r.height / 2 - H * .46), e, r.bottom > 0 && r.top < H]; }).sort((a, b) => a[0] - b[0]); l.forEach(([, e, d], i) => { const si = i < 2 && d; if (si !== !!e._si) { e._si = si; da(e, si); } }); };
-  X.oye(window, 'scroll', () => { pide ||= setTimeout(mira, 160); }, { passive: true }); mira();
+  X.oye(window, 'scroll', () => { pide ||= setTimeout(mira, 160); }, { passive: true }); X.alSalir(() => clearTimeout(pide)); mira();
 };
+T.viveC = (k, C, v, X) => corren(v, X); T.viveP = (p, c, v, X) => corren(v, X);
 /* la ficha: la segunda foto es el video de la sesión */
 T.galeria = (p, c) => { const X = window.X, m = video(p, c), n = X.nombre(p, c), t = '(min-width:900px) 32vw, 100vw', L = c.fotos.map((f, i) => `<figure>${X.foto(f, t, i ? '' : n, i ? 'loading="lazy"' : 'fetchpriority="high" class="gal-0"')}</figure>`); if (m) L.splice(1, 0, `<figure class="gal-v">${X.foto(c.fotos[1] || c.fotos[0], t, '', 'loading="lazy"')}<video muted loop playsinline preload="none" data-v="${m}" aria-label="Video corto de ${X.esc(n)}"></video></figure>`); return `<div class="gal"><div class="gal-p">${L.join('')}</div><div class="gal-n">${L.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>`; };
 T.trasP = p => p.tallas.length > 1 ? `<button class="pd-al" data-asesor="talla|${p.id}" data-as-di="¿Qué talla me llevo?"><b>¿Qué talla me llevo?</b><span>Pregúntale a Cata</span></button>` : '';
 
-T.inicio = X => ({ t: '', html: PORTADA.html(X) + loH() + topH(X) + doH(X) + cmH(X) + caH(X) + X.beneficios() + X.boletin(), vive(v) { PORTADA.vive(v, X); looks(v, X); donde(v, X); mideCm(v, X); } });
+T.inicio = X => ({ t: '', html: PORTADA.html(X) + loH() + topH(X) + doH(X) + cmH(X) + caH(X) + X.beneficios() + X.boletin(), vive(v) { PORTADA.vive(v, X); looks(v, X); donde(v, X); mideCm(v, X); corren(v, X); } });
 })();

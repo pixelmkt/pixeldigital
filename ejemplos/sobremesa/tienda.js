@@ -78,3 +78,5 @@ return {
   T.productos.forEach(p => ['b', 'd', 'como', 'cuida', 'info', 'op'].forEach(k => p[k] && va(p, k)));
   Object.values(T.categorias).forEach(c => va(c, 'd')); ['avisos', 'beneficios', 'boletin', 'envioCorto', 'lema'].forEach(k => T[k] && va(T, k));
 })(window.TIENDA);
+/* palabras que la gente escribe y no salen en el nombre */
+TIENDA.tambien = p => p.cafe ? 'moka prensa filtro espresso' + (p.sus ? ' suscripcion' : '') : '';

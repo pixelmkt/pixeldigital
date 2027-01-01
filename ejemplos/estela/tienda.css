@@ -249,3 +249,5 @@ body[data-v=p] .pd{margin-top:calc(var(--cab)*-1)}.pd .migas{display:none}.gc fi
 @media(max-height:480px){.as header{padding:4px 8px 2px 18px}.as header b{font-size:22px}.as header span{margin-top:1px;font-size:13px}.as-a{font-size:21px;max-width:none}.as-o{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.as-o button{flex:none}.as form input,.as form>button{height:46px}}
 @media(max-width:350px){.nf{grid-template-columns:80px minmax(0,1fr);gap:10px;padding-right:11px}.nf-f{height:108px}.nf b{font-size:21px}.nf p{font-size:14px}.nf footer{font-size:14px}.nf .b{padding:8px 12px;font-size:14px}.as-a{font-size:22px}}
 @media(max-width:359px){.cab .logo{left:52px;transform:none}}
+/* beneficios: los títulos a la misma altura */
+.bene li{align-content:start}

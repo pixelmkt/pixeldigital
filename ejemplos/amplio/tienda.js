@@ -114,3 +114,5 @@ const T = {
 Object.defineProperty(P[0], 'sel', { get: () => S.cu(S.n || 3) });
 return T;
 })();
+/* palabras que la gente escribe y no salen en el nombre */
+TIENDA.tambien = p => p.id === 'giro' ? 'oficina' : '';

@@ -117,3 +117,5 @@ return {
   pieNota: 'Mediodía es una tienda de ejemplo hecha por Pixel. Marca, recetas, precios y opiniones son inventados: aquí no se vende ni se cobra nada. Fotos: Pexels.'
 };
 })();
+/* palabras que la gente escribe y no salen en el nombre */
+TIENDA.tambien = p => { if (!p.r) return ''; const a = (p.info || []).find(x => x[0] === 'Alérgenos')?.[1] || '', lleva = /Lleva ([^.]*)\./.exec(a)?.[1] || ''; return ['proteina sin lacteos sin lactosa', /gluten/.test(lleva) ? '' : 'sin gluten', /^res/.test(p.id) ? 'carne vacuno' : ''].join(' , '); };

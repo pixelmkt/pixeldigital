@@ -180,3 +180,5 @@ return {
   T.productos.forEach(p => { ['d', 'como', 'info', 'op', 'tipo'].forEach(k => p[k] && va(p, k)); });
   Object.values(T.categorias).forEach(c => va(c, 'd')); ['avisos', 'beneficios', 'boletin', 'envioCorto', 'lema'].forEach(k => T[k] && va(T, k));
 })(window.TIENDA);
+/* palabras que la gente escribe y no salen en el nombre */
+TIENDA.tambien = p => p.mm >= 10 ? 'grueso gruesa' : '';

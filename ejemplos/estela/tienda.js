@@ -34,3 +34,5 @@ const PIEZAS = [window.VIAJE, window.MURO, window.NOTAS_, window.ESCENAS].filter
 T.inicio = X => ({ t: '', html: PIEZAS.map(p => p.html(X)).join('') + X.beneficios() + X.boletin(), vive(v) { PIEZAS.forEach(p => p.vive(v, X)); } });
 window.FICHA?.pon(T); window.SUSCRIBE?.pon(T); window.BOLSA?.pon(T); window.ESCENAS?.pon?.(T);
 })();
+/* palabras que la gente escribe y no salen en el nombre */
+TIENDA.tambien = p => { const n = (p.cat || []).join(' '); return ['colonia fragancia regalo', /vainilla|miel/.test(n) ? 'dulce' : '', /citricos|mandarina|menta|pomelo/.test(n) ? 'fresco citrico' : '', /rosa|jazmin|magnolia|peonia|gardenia/.test(n) ? 'floral flores' : '', /cedro|sandalo/.test(n) ? 'amaderado' : '', p.id === 'chanel-n5' ? 'n5 numero 5' : ''].join(' '); };

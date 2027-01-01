@@ -110,3 +110,6 @@ input:checked+.ck,.on>.ck{background:var(--menta)}input:checked+.ck svg,.on>.ck 
 .gal-v{position:relative;overflow:clip}.gal-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.gal-v .ya{opacity:1}
 .bene li span,.bene li p{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.do-f img,.tj-v,.lo-m{transition-duration:.01s}}
+/* gracias con muchas cosas: las fotos pasan a otra fila */
+.gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}
+.bene li{align-content:start}

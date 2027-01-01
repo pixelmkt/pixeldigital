@@ -175,3 +175,5 @@ body[data-v=p] .pie{margin-top:clamp(56px,7vw,112px)}
 @media(max-width:369px){.me-p>div{display:flex;width:100%}.me-p label{flex:1 1 auto}.me-p span{padding:0 5px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.te li button>*,.me-f img,.as{transition:none}}
 .me-f img{object-position:50% 8%}.me-c[data-me=todas] .me-f img{object-position:50% 45%}.me-c[data-me=dos] .me-f img{object-position:50% 22%}
+/* gracias con muchas cosas: las fotos pasan a otra fila */
+.gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}

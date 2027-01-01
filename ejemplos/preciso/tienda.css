@@ -125,3 +125,5 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
 @media(max-width:899px){body[data-v=p] .tos{bottom:calc(92px + env(safe-area-inset-bottom))}}
 .gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}
 .men-as+.men-as{margin-top:10px}.men-as[data-garaje]{background:var(--bla);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+/* beneficios: los títulos a la misma altura */
+.bene li{align-content:start}

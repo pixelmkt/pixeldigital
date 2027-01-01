@@ -136,3 +136,6 @@ body{font-weight:350;letter-spacing:-.006em}
 /* pantallas anchas: la letra de la ficha y de la bolsa también crece */
 @media(min-width:1600px){.pd-s{max-width:640px;font-size:17px}.pd-d{font-size:18.5px}.pd-pr .pr{font-size:25px}.pd h1{font-size:clamp(28px,3vw,62px)}.pd .op p,.pd .ent,.pd summary,.pd .b-ag{font-size:17.5px}.pd .ta button{font-size:16.5px}.pd .ta small{font-size:14px}.pd details>div,.pd details li{font-size:16.5px}.pd .cof a{width:72px}.co-b,.fil{font-size:16px}}
 .pd-al{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 16px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--lin);font-size:15.5px;text-align:left;transition:box-shadow .2s}.pd-al b{font-weight:480}.pd-al span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}@media(hover:hover){.pd-al:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}}@media(min-width:1600px){.pd-al{font-size:17px}}
+/* gracias con muchas cosas: las fotos pasan a otra fila */
+.gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}
+.bene li{align-content:start}

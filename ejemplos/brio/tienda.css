@@ -158,3 +158,5 @@ body[data-v=p] .pie{margin-top:clamp(56px,7vw,112px)}
 
 /* el botón de compra toma el color del sabor, sin filo de tinta */
 .b-ag,.b-ag:hover{border-color:transparent}
+/* gracias con muchas cosas: las fotos pasan a otra fila */
+.gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}
