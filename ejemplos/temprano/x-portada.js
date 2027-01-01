@@ -36,7 +36,7 @@ const TOT = { lado: 2.3, mov: 1.9 }; // pantallas de recorrido
 const vive = (v, X) => {
   const { D } = X, $ = s => v.querySelector(s), $$ = s => [...v.querySelectorAll(s)], sec = $('.po'), e = $('.po-e'), fo = $('.po-f'), cv = $('.po-c'), im = $('.po-i'), ij = $('.po-j'), ta = $('[data-po="a"]'), tb = $('[data-po="b"]'), h = $('.po-h'), sol = $('[data-sol]'), ho = $('[data-hora]'), ets = $$('.po-l');
   const FIL = !!window.FILMA || typeof window.FILMA_P === 'number', gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }) || cv.getContext('webgl', { alpha: false, antialias: false });
-  let W = 0, H = 0, fw = 0, fh = 0, REC = 1, lado = true, corta = false, k = '', rec = [0, 0, 1, 1], viva = true, dentro = true, sucio = 1, ys = -1, pv = -1, intro = FIL ? 1 : 0, lista = 0, pr = null, U = {}, T = {}, sale = SOL(), hv = '', cl = '';
+  let W = 0, H = 0, fw = 0, fh = 0, REC = 1, lado = true, corta = false, k = '', rec = [0, 0, 1, 1], viva = true, dentro = true, sucio = 1, ys = -1, pv = -1, intro = FIL ? 1 : 0, lista = 0, pr = null, U = {}, T = {}, sale = SOL(), hv = '', cl = '', yo = 0, ido = false, sv = 0, atras = false;
   const pon = (n, a, dy = 0) => { const o = a < .004 ? 0 : a > .996 ? 1 : +a.toFixed(3); n.style.opacity = o; n.style.visibility = a < .02 ? 'hidden' : 'visible'; n.style.transform = dy ? `translate3d(0,${dy.toFixed(1)}px,0)` : ''; n.inert = a < .5; };
   const mide = () => {
     W = e.clientWidth; H = e.clientHeight; if (!W || !H) return; lado = W > H * 1.45; sec.classList.toggle('mov', !lado); corta = lado && H < 520; sec.classList.toggle('corta', corta);
@@ -65,16 +65,17 @@ const vive = (v, X) => {
     lista = 1; sucio = 1; pv = -1; pinta(intro < 1 ? 0 : deS(leer())); cv.classList.add('ya'); sec.dataset.lista = '1'; };
   cv.addEventListener('webglcontextlost', x => { x.preventDefault(); lista = 0; cv.classList.remove('ya'); });
   /* ---- recorrido ---- */
-  const leer = () => typeof window.FILMA_P === 'number' ? window.FILMA_P : lim(-sec.getBoundingClientRect().top / REC), deS = s => .13 + .87 * lim(s / .86);
+  const leer = () => { yo = -sec.getBoundingClientRect().top; return typeof window.FILMA_P === 'number' ? window.FILMA_P : lim(yo / REC); }, deS = s => .13 + .87 * lim(s / .86);
   const paso = (s, p) => {
-    pinta(p); /* en teléfono el panel de día sube y tapa al de noche: nunca queda vacío */
+    pinta(p); if (Math.abs(s - sv) > .0004) { atras = s < sv; sv = s; }
+    /* en teléfono el panel de día sube y tapa al de noche: nunca queda vacío */
     if (lado) { const a = 1 - sua(.2, .31, s), b = sua(.6, .69, s); pon(ta, a, -(1 - a) * 22); pon(tb, b, (1 - b) * 22); if (cl) tb.style.clipPath = cl = ''; }
     else { const b = lim((s - .2) / .18); pon(ta, b < 1 ? 1 : 0); pon(tb, b > 0 ? 1 : 0); ta.inert = b > .5; tb.inert = b <= .5; const q = b > 0 && b < 1 ? `inset(${((1 - b) * 100).toFixed(2)}% 0 0 0)` : ''; if (q !== cl) tb.style.clipPath = cl = q; }
-    ets.forEach(l => { const on = p >= LUZ[l.dataset.l] && !(lado && s < .31) && !(corta && s > .57); if (on !== l.classList.contains('on')) { l.classList.toggle('on', on); l.inert = !on; } });
+    ets.forEach(l => { const on = p >= LUZ[l.dataset.l] && !(lado && s < (atras ? .4 : .31)) && !(corta && s > .57); if (on !== l.classList.contains('on')) { l.classList.toggle('on', on); l.inert = !on; } });
     const y = (40 - 25.5 * sua(.13, .92, p)).toFixed(2); if (sol.getAttribute('cy') !== y) sol.setAttribute('cy', y); const t = hora(reloj(p, sale)); if (t !== hv) ho.textContent = hv = t;
   };
   mide(); { const s = leer(); ys = s; pv = intro < 1 && s < .01 ? 0 : deS(s); if (s >= .01) intro = 1; paso(s, pv); }
-  X.cuadro((t, dt) => { if (window.FILMA_R) sucio = 1; const s = leer(), q = Math.min(.05, dt || .016); let meta = deS(s), anda = 0;
+  X.cuadro((t, dt) => { if (window.FILMA_R) sucio = 1; const s = leer(), q = Math.min(.05, dt || .016); if ((yo > REC + 4) !== ido) sec.classList.toggle('ido', ido = !ido); let meta = deS(s), anda = 0;
     if (intro < 1 && lista) { intro = Math.min(1, intro + q / 1.5); anda = 1; } const u = 1 - (1 - intro) ** 3; if (s > .02) meta = Math.max(meta, 0); meta = s < .002 ? .13 * u : Math.max(deS(s) - .13 * (1 - u), 0);
     const np = FIL || pv < 0 || Math.abs(meta - pv) < .0004 ? meta : pv + (meta - pv) * (1 - Math.exp(-q * 14)); if (np !== pv) anda = 1; if (!sucio && !anda && Math.abs(s - ys) < 1e-5) return; if (!dentro && !sucio) return; ys = s; pv = np; sucio = 0; paso(s, pv); });
   X.aLaVista(sec, d => { dentro = d; sucio = 1; }, '60px');
