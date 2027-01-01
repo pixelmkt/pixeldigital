@@ -113,3 +113,5 @@ body[data-v=p] .pie{margin-top:clamp(56px,7vw,112px)}
 .po.sin .po-e{overflow:clip}.po.sin .po-i,.po.sin .po-v{filter:blur(calc(var(--n,1)*18px));scale:calc(1 + var(--n,1)*.05)}
 .po.sin .po-e::after{content:'';position:absolute;inset:0;background:var(--vaho);opacity:calc(var(--n,1)*.72)}
 .pi.sin .pi-e::before{content:'';position:absolute;inset:0;background:var(--vel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.pi.sin .pi-e button{z-index:1}
+/* gracias con muchas cosas: las fotos pasan a otra fila */
+.gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}

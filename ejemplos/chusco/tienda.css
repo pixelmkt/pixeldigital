@@ -125,3 +125,5 @@ body[data-v=inicio] .cab.sobre{background:#e5a30b;color:#14213a}
 @media(min-width:900px){.fi-c{transition:opacity .35s}.con-as .fi-c{opacity:0}}
 /* la etiqueta con el peso elegido, encima de la foto */
 .gal .es .gal-t{position:absolute;inset:0;pointer-events:none;background:none}.gal-t[hidden]{display:none!important}@media(max-width:899px){.gal figure.es{position:relative}.gal-t{width:100%;height:100%;object-fit:cover}}
+/* gracias con muchas cosas: las fotos pasan a otra fila */
+.gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}

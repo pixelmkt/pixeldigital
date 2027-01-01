@@ -105,3 +105,5 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
 /* ---------- a la bolsa y gracias ---------- */
 .vuelo.vf{border-radius:var(--rad);background:var(--piso);box-shadow:none;will-change:transform}.cof img{background:var(--piso)}
 @media(max-width:899px){.mu:has(a:nth-child(7)) .mu-p{width:24px}}
+/* beneficios: los títulos a la misma altura */
+.bene li{align-content:start}

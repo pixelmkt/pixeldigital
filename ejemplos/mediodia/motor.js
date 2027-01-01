@@ -127,12 +127,26 @@ function rapida(ref) {
 }
 
 /* ---------- busqueda ---------- */
+/* busca por palabras: todas, desde el inicio de cada una. Si nada las tiene todas, sale lo más parecido y se dice */
 function hallar(q) {
-  const r = $('.bus-r'), s = sinT(q.trim()).split(/\s+/).filter(Boolean);
-  if (!s.length) { r.innerHTML = `<h2>Lo más buscado</h2><div class="chi">${T.buscados.map(b => `<button data-qq="${esc(b)}">${b}</button>`).join('')}</div>`; return; }
-  const h = variantes().map(([p, c]) => { const t = sinT([p.n, p.alias, c.n, c.fam, ...(p.cat || []).map(k => T.categorias[k]?.t), p.busca].filter(Boolean).join(' ')); return [p, c, s.every(w => t.includes(w.replace(/s$/, ''))) ? 1 : 0]; }).filter(x => x[2]).sort((a, b) => { const e = x => s.every(w => sinT(x[0].n).includes(w.replace(/s$/, ''))) ? 0 : 1; return e(a) - e(b); });
-  r.innerHTML = h.length ? `<h2>${h.length} ${h.length === 1 ? 'resultado' : 'resultados'} para «${esc(q.trim())}»</h2>${rejilla(h.slice(0, 8), { ya: 1, sinMu: 1 })}` : `<h2>No encontramos «${esc(q.trim())}»</h2><p>Prueba con otra palabra o mira esto:</p><div class="chi">${T.buscados.map(b => `<button data-qq="${esc(b)}">${b}</button>`).join('')}</div>`;
+  const r = $('.bus-r'), chi = `<div class="chi">${T.buscados.map(b => `<button data-qq="${esc(b)}">${b}</button>`).join('')}</div>`, NO = /^(de|del|con|para|por|el|la|los|las|un|una|unos|unas|y|en|mi|algo|que)$/;
+  const une = t => { const x = sinT(t).replace(/(^|[^a-z0-9])sin ([a-z]{3,})/g, '$1sin$2').replace(/(^|[^a-z0-9])(2|dos|3|tres) (cuerpos|plazas)/g, (_, a, n) => a + (/2|dos/.test(n) ? 'dos' : 'tres') + 'cuerpos'); return T.une ? T.une(x) : x; };                                  // «sin carne» es una palabra: «carne» no la trae
+  const raiz = w => w.length < 3 ? w : w.replace(/(.{3}[lnrdzj])es$/, '$1').replace(/s$/, '').replace(/^(negr|roj|blanc|amarill|morad|rosad|dorad|platead)[ao]$/, '$1');
+  let s = une(q.trim().replace(/[¿?¡!«»"]/g, ' ').replace(/(^|\s)ñ(?=\s|$)/gi, '$1enie')).split(/\s+/).filter(w => w && !NO.test(w)).map(raiz);
+  if (!s.length) { r.innerHTML = `<h2>Lo más buscado</h2>${chi}`; return; }
+  const rx = {}, R = (w, m) => rx[w + m] ||= new RegExp((m === 1 && w.length > 3 ? '' : '(^|[^a-z0-9])') + w.replace(/[^a-z0-9]/g, '\\$&') + (/^([a-z]|\d+)$/.test(w) ? '([^a-z0-9]|$)' : m === 2 ? '(s|es|[ao]s?)?([^a-z0-9]|$)' : ''));
+  const L = variantes().map(([p, c]) => [p, c, une([p.n, p.alias, p.tipo, c.n, c.fam, p.busca, ...(T.palabras ? [T.palabras(p, c)] : [...(p.cat || []).map(k => T.categorias[k]?.t), ...T.facetas.filter(f => !/^(precio|kc|pared)$/.test(f.k)).map(f => [f.k === 'talla' ? 'Talla' : '', ...(f.de(p, c) || [])].join(' '))]), T.tambien?.(p, c)].filter(Boolean).join(' , '))]);
+  const son = m => L.filter(x => s.every(w => R(w, m).test(x[2]))), halla = () => { const a = son(0); return a.length ? a : son(1); };
+  let h = halla(), casi = 0;
+  if (!h.length && s.length > 1 && (s[s.length - 1].length < 3 || /^(par|uno)$/.test(s[s.length - 1]))) { s = s.slice(0, -1); h = halla(); }                // la última palabra se está escribiendo
+  if (!h.length && s.length > 1) { const k = x => s.reduce((a, w, i) => a + (R(w, 0).test(x[2]) ? i ? 1 : 1.5 : 0), 0), m = Math.max(...L.map(k)); if (m) { h = L.filter(x => k(x) === m); casi = 1; } }
+  const va = ([p, c]) => { const n = sinT(p.n), a = sinT(p.alias || ''), t = sinT(p.tipo || ''), f = sinT(T.tema?.(p, c) || ''), v = (x, w, e, i) => x ? R(w, 2).test(x) ? e : R(w, 0).test(x) ? i : 0 : 0; return s.reduce((m, w) => m + v(n, w, 8, 5) + v(a, w, 6, 3) + v(t, w, 6, 3) + v(f, w, 2, 1), (R(s[0], 2).test(n.replace(/^(par|juego|set|kit) (de )?/, '').split(' ')[0]) ? 3 : 0) + (n === sinT(q.trim()) ? 20 : 0)); };
+  h = h.map(x => [x, va(x)]).sort((a, b) => b[1] - a[1]).map(x => [x[0][0], x[0][1]]);
+  if (T.una) h = h.filter(([p], i) => h.findIndex(x => x[0] === p) === i);
+  const d = esc(q.trim()); let i = 0;
+  r.innerHTML = h.length ? `<h2>${casi ? `No hay «${d}» tal cual. Lo más parecido:` : `${h.length} ${h.length === 1 ? 'resultado' : 'resultados'} para «${d}»`}</h2>${rejilla(h, { ya: 1, sinMu: 1 }).replace(/loading="eager"/g, x => i++ < 8 ? x : 'loading="lazy"')}` : `<h2>No encontramos «${d}»</h2><p>Prueba con otra palabra o mira esto:</p>${chi}`;
 }
+
 
 /* ---------- coleccion ---------- */
 const FIL = {};

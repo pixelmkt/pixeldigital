@@ -124,3 +124,6 @@ const T = {
 return T;
 })();
 CARRO.ordena();
+/* palabras que la gente escribe: el modelo y el año de su carro */
+TIENDA.une = t => t.replace(/\b(accent|tucson|rio|hilux|yaris) (20\d\d)\b/g, '$1$2');
+TIENDA.tambien = (p, c) => { const d = CARRO.de[p.id]; return d ? CARRO.L.filter(x => d(x).includes(c.k)).map(x => [x.m, x.n, ...CARRO.anos(x.m, x.n).map(y => x.n + y)].join(' ')).join(' ') : ''; };
