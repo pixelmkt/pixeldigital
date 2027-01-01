@@ -129,17 +129,23 @@ function rapida(ref) {
 /* busca por palabras: todas, desde el inicio de cada una. Si nada las tiene todas, sale lo más parecido y se dice */
 function hallar(q) {
   const r = $('.bus-r'), chi = `<div class="chi">${T.buscados.map(b => `<button data-qq="${esc(b)}">${b}</button>`).join('')}</div>`, NO = /^(de|del|con|para|por|el|la|los|las|un|una|unos|unas|y|en|mi|algo|que)$/;
-  const une = t => { const x = sinT(t).replace(/(^|[^a-z0-9])sin ([a-z]{3,})/g, '$1sin$2').replace(/(^|[^a-z0-9])(2|dos|3|tres) (cuerpos|plazas)/g, (_, a, n) => a + (/2|dos/.test(n) ? 'dos' : 'tres') + 'cuerpos'); return T.une ? T.une(x) : x; };                                  // «sin carne» es una palabra: «carne» no la trae
-  const raiz = w => w.length < 3 ? w : w.replace(/(.{3}[lnrdzj])es$/, '$1').replace(/s$/, '').replace(/^(negr|roj|blanc|amarill|morad|rosad|dorad|platead)[ao]$/, '$1');
+  const une = t => { const x = sinT(t).replace(/\bbodies\b/g, 'body').replace(/(^|[^a-z0-9])sin ([a-z]{3,})/g, '$1sin$2').replace(/(^|[^a-z0-9])(2|dos|3|tres) (cuerpos|plazas)/g, (_, a, n) => a + (/2|dos/.test(n) ? 'dos' : 'tres') + 'cuerpos'); return T.une ? T.une(x) : x; };                                  // «sin carne» es una palabra: «carne» no la trae
+  const raiz = w => w.length < 3 ? w : w.replace(/(.{3}[lnrdzj])es$/, '$1').replace(/s$/, '').replace(/^(negr|roj|blanc|amarill|morad|dorad|platead)[ao]$/, '$1').replace(/^rosad[ao]$/, 'rosa');
   let s = une(q.trim().replace(/[¿?¡!«»"]/g, ' ').replace(/(^|\s)ñ(?=\s|$)/gi, '$1enie')).split(/\s+/).filter(w => w && !NO.test(w)).map(raiz);
   if (!s.length) { r.innerHTML = `<h2>Lo más buscado</h2>${chi}`; return; }
   const rx = {}, R = (w, m) => rx[w + m] ||= new RegExp((m === 1 && w.length > 3 ? '' : '(^|[^a-z0-9])') + w.replace(/[^a-z0-9]/g, '\\$&') + (/^([a-z]|\d+)$/.test(w) ? '([^a-z0-9]|$)' : m === 2 ? '(s|es|[ao]s?)?([^a-z0-9]|$)' : ''));
-  const L = variantes().map(([p, c]) => [p, c, une([p.n, p.alias, p.tipo, c.n, c.fam, p.busca, ...(T.palabras ? [T.palabras(p, c)] : [...(p.cat || []).map(k => T.categorias[k]?.t), ...T.facetas.filter(f => !/^(precio|kc|pared)$/.test(f.k)).map(f => [f.k === 'talla' ? 'Talla' : '', ...(f.de(p, c) || [])].join(' '))]), T.tambien?.(p, c)].filter(Boolean).join(' , '))]);
-  const son = m => L.filter(x => s.every(w => R(w, m).test(x[2]))), halla = () => { const a = son(0); return a.length ? a : son(1); };
+  const L = variantes().map(([p, c]) => {
+    const dos = /, | y /, F = T.facetas.filter(f => !/^(precio|kc|pared)$/.test(f.k)).map(f => [f.k === 'talla' ? 'Talla' : '', ...(f.de(p, c) || [])].join(' ')), K = (p.cat || []).map(k => T.categorias[k]?.t || '');
+    const suyo = [c.n, c.fam, ...(T.palabras ? [T.palabras(p, c)] : F.filter(t => !dos.test(t))), T.tambien?.(p, c)].filter(Boolean).join(' , '), base = [p.n, p.alias, T.apodo?.[p.id], p.tipo, suyo, p.busca, ...(T.palabras ? [] : K.filter(t => !dos.test(t)))].filter(Boolean).join(' , ');
+    return [p, c, une(base), une(suyo), une([base, ...K, ...F].join(' , '))];                                // «Platos y juguetes»: un plato no es un juguete; esa categoría solo cuenta si nada más tiene la palabra
+  });
+  const son = (m, k) => L.filter(x => s.every(w => R(w, m).test(x[k]))), halla = () => [[0, 2], [0, 4], [1, 2]].reduce((a, [m, k]) => a.length ? a : son(m, k), []);
   let h = halla(), casi = 0;
-  if (!h.length && s.length > 1 && (s[s.length - 1].length < 3 || /^(par|uno)$/.test(s[s.length - 1]))) { s = s.slice(0, -1); h = halla(); }                // la última palabra se está escribiendo
+  if (!h.length && s.length > 1 && (s[s.length - 1].length < 3 || /^(par|uno)$/.test(s[s.length - 1]))) { const u = s[s.length - 1]; casi = L.some(x => R(u, 0).test(x[2])) ? 0 : 1; s = s.slice(0, -1); h = halla(); }                // la última palabra se está escribiendo
   if (!h.length && s.length > 1) { const k = x => s.reduce((a, w, i) => a + (R(w, 0).test(x[2]) ? i ? 1 : 1.5 : 0), 0), m = Math.max(...L.map(k)); if (m) { h = L.filter(x => k(x) === m); casi = 1; } }
-  const va = ([p, c]) => { const n = sinT(p.n), a = sinT(p.alias || ''), t = sinT(p.tipo || ''), f = sinT(T.tema?.(p, c) || ''), v = (x, w, e, i) => x ? R(w, 2).test(x) ? e : R(w, 0).test(x) ? i : 0 : 0; return s.reduce((m, w) => m + v(n, w, 8, 5) + v(a, w, 6, 3) + v(t, w, 6, 3) + v(f, w, 2, 1), (R(s[0], 2).test(n.replace(/^(par|juego|set|kit) (de )?/, '').split(' ')[0]) ? 3 : 0) + (n === sinT(q.trim()) ? 20 : 0)); };
+  const dice = s.map(w => new Set(L.filter(x => R(w, 0).test(x[3])).map(x => x[0]))), solo = h.filter(([p, , , t]) => s.every((w, i) => !dice[i].has(p) || R(w, 0).test(t) || R(w, 0).test(sinT(p.n))));
+  if (solo.length) h = solo;                                                                                                   // «proteína de chocolate»: si un sabor o un color lo dice, sus hermanos no salen
+  const rz = t => une(t).split(/\s+/).filter(w => w && !NO.test(w)).map(raiz).join(' '), Q = rz(q.trim().replace(/^(par|juego|set|kit) (de )?/i, '')), va = ([p, c]) => { const n = une(p.n).replace(/^(par|juego|set|kit) (de )?/, ''), nu = n.split(/ (?:de|del|con|para|sin|en) /)[0], a = sinT((p.alias || '') + ' ' + (T.apodo?.[p.id] || '')), t = sinT(p.tipo || ''), f = sinT(T.tema?.(p, c) || ''), o = sinT(c.n || ''), v = (x, w, e, i) => x ? R(w, 2).test(x) ? e : R(w, 0).test(x) ? i : 0 : 0; return s.reduce((m, w) => m + Math.max(v(nu, w, 8, 5), v(n, w, 5, 3)) + v(a, w, 6, 3) + v(t, w, 6, 3) + v(f, w, 2, 1) + v(o, w, 2, 1), (R(s[0], 2).test(n.split(' ')[0]) ? 3 : 0) + (rz(n) === Q ? 20 : Q.startsWith(rz(n)) ? 14 : 0)); };
   h = h.map(x => [x, va(x)]).sort((a, b) => b[1] - a[1]).map(x => [x[0][0], x[0][1]]);
   if (T.una) h = h.filter(([p], i) => h.findIndex(x => x[0] === p) === i);
   const d = esc(q.trim()); let i = 0;

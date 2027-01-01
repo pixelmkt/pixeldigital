@@ -113,3 +113,5 @@ return {
   pieNota: 'Brío es una tienda de ejemplo hecha por Pixel: aquí no se vende ni se cobra nada. Precios y opiniones son inventados. Las marcas son de sus dueños y no participan. Envases: Open Food Facts, CC BY-SA, modificados, y Blow Up!. Personas, fruta y agua: Pexels.'
 };
 })();
+/* palabras que la gente escribe: el sabor, en español */
+TIENDA.tambien = (p, c) => [c?.sab || '', /(cero|0 g de) azúcar/i.test((c?.eti || []).join(' ')) ? 'sin azucar' : ''].join(' , ');

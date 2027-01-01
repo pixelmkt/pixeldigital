@@ -106,3 +106,5 @@ return {
   pieNota: 'Olfato es una tienda de ejemplo hecha por Pixel. Marca, precios y opiniones son inventados: aquí no se vende ni se cobra nada. Productos: Amazon Berkeley Objects, CC BY 4.0, modificados. Perro y galleta: Pexels.'
 };
 })();
+/* palabras que la gente escribe */
+TIENDA.apodo = { tiras: 'premios', dental: 'premios', bolsitas: 'bolsas' };

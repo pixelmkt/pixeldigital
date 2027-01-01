@@ -62,4 +62,4 @@ return {
 };
 })();
 /* palabras que la gente escribe y no salen en el nombre */
-TIENDA.tambien = p => p.paso ? 'piel rostro cara rutina' : '';
+TIENDA.tambien = p => (p.paso ? 'piel rostro cara rutina' : '') + (p.id === 'parches' ? ' contorno de ojos' : '');
