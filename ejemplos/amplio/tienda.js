@@ -115,4 +115,4 @@ Object.defineProperty(P[0], 'sel', { get: () => S.cu(S.n || 3) });
 return T;
 })();
 /* palabras que la gente escribe y no salen en el nombre */
-TIENDA.tambien = p => p.id === 'giro' ? 'oficina' : '';
+TIENDA.tambien = (p, c) => [p.id === 'giro' ? 'oficina' : '', { 'Coñac': 'marron camel cafe', 'Terciopelo noche': 'azul', 'Petróleo': 'azul', Antracita: 'gris oscuro', Grafito: 'gris oscuro', Mostaza: 'amarilla', Marfil: 'crema beige', Crudo: 'crema beige', Arena: 'beige', Perla: 'crema beige' }[c?.n] || ''].join(' ');

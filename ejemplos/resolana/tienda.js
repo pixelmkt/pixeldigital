@@ -151,3 +151,5 @@ return {
   pieNota: 'Resolana es una tienda de ejemplo hecha por Pixel. Nombres, precios y opiniones son inventados: aquí no se vende ni se cobra nada. Fotos: © Amazon.com, Amazon Berkeley Objects, CC BY 4.0, modificadas.'
 };
 })();
+/* palabras que la gente escribe y no salen en el nombre del color */
+TIENDA.tambien = (p, c) => (/^sofa/.test(p.id) ? 'mueble ' : '') + (({ Crudo: 'crema beige', Perla: 'crema beige', Crema: 'beige', Avena: 'beige', Arena: 'beige', Agua: 'verde agua', 'Coñac': 'camel cafe', Mora: 'vino guinda', Vino: 'guinda' })[c?.n] || '');
