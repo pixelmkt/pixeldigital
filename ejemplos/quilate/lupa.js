@@ -32,27 +32,33 @@ void main(){
   if(uM.z>0.){float cs=cos(uM.x),sn=sin(uM.x);vec2 u=mat2(cs,-sn,sn,cs)*d/R*.77;float G=g/R*.385;
     if(max(abs(u.x),abs(u.y))<1.){u=u*.5+.5;vec4 a=textureGrad(tR,u,vec2(G*cs,-G*sn),vec2(G*sn,G*cs))*uM.z;c=vec4(a.rgb+c.rgb*(1.-a.a),a.a+c.a*(1.-a.a));}}
   o=c;}`;
-const carga = src => new Promise(si => { const m = new Image(); m.decoding = 'async'; m.onload = () => (m.decode ? m.decode().catch(() => 0) : Promise.resolve()).then(() => si(m)); m.onerror = () => si(null); m.src = src; });
+/* mapa: 'alfa' o 'foto' deja la imagen ya abierta fuera del hilo principal, para que subirla a la tarjeta no trabe la página */
+const carga = (src, mapa) => new Promise(si => { const m = new Image(), abre = () => { if (!mapa || !window.createImageBitmap) return m; try { return createImageBitmap(m, { premultiplyAlpha: mapa === 'alfa' ? 'premultiply' : 'none', colorSpaceConversion: 'none' }).catch(() => m); } catch { return m; } }; m.decoding = 'async'; m.onload = () => (m.decode ? m.decode().catch(() => 0) : Promise.resolve()).then(abre).then(si); m.onerror = () => si(null); m.src = src; });
 const PAPEL = [242 / 255, 241 / 255, 240 / 255];
 function crea(cv, { fondo = 1, papel = PAPEL } = {}) {
-  let G = null, pr = null, u = {}, T = {}, I = {}, perdido = false, W = 1, H = 1, K = 1;
+  let G = null, pr = null, u = {}, T = {}, I = {}, perdido = false, lista = false, W = 1, H = 1, K = 1;
   const opc = { alpha: !fondo, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: !!(window.FILMA || typeof window.FILMA_P === 'number'), powerPreference: 'high-performance' };
   const arma = () => {
     G = window.LUPA_2D ? null : cv.getContext('webgl2', opc); if (!G) return;
-    const sh = (t, s) => { const h = G.createShader(t); G.shaderSource(h, s); G.compileShader(h); if (!G.getShaderParameter(h, G.COMPILE_STATUS) && !G.isContextLost()) { console.warn('lupa', G.getShaderInfoLog(h)); return null; } return h; };
-    const v = sh(G.VERTEX_SHADER, VS), f = sh(G.FRAGMENT_SHADER, FS); if (!v || !f) { G = null; return; }
-    pr = G.createProgram(); G.attachShader(pr, v); G.attachShader(pr, f); G.linkProgram(pr); if (!G.getProgramParameter(pr, G.LINK_STATUS)) { G = null; return; } G.useProgram(pr);
-    const b = G.createBuffer(); G.bindBuffer(G.ARRAY_BUFFER, b); G.bufferData(G.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), G.STATIC_DRAW); const a = G.getAttribLocation(pr, 'a'); G.enableVertexAttribArray(a); G.vertexAttribPointer(a, 2, G.FLOAT, false, 0, 0);
-    for (const n of ['tA', 'tB', 'tR', 'uA', 'uB', 'uF', 'uV', 'uM', 'uL', 'uP', 'uD', 'uO']) u[n] = G.getUniformLocation(pr, n); G.uniform1i(u.tA, 0); G.uniform1i(u.tB, 1); G.uniform1i(u.tR, 2); G.uniform3fv(u.uP, papel); T = {};
+    const sh = (t, s) => { const h = G.createShader(t); G.shaderSource(h, s); G.compileShader(h); return h; };
+    lista = false; pr = G.createProgram(); G.attachShader(pr, sh(G.VERTEX_SHADER, VS)); G.attachShader(pr, sh(G.FRAGMENT_SHADER, FS)); G.linkProgram(pr);
+    /* la portada la necesita ya; las lupas de más abajo esperan a que la tarjeta termine sola, sin trabar el scroll */
+    const ex = !fondo && G.getExtension('KHR_parallel_shader_compile'); if (!ex) return ya();
+    const g = G, mira = () => { if (G !== g || G.isContextLost()) return; if (!G.getProgramParameter(pr, ex.COMPLETION_STATUS_KHR)) return requestAnimationFrame(mira); ya(); const q = Object.keys(I), sube = () => { if (G !== g) return; const n = q.shift(); if (!n) return api.alVolver?.(); tex(n, I[n]); requestAnimationFrame(sube); }; requestAnimationFrame(sube); }; requestAnimationFrame(mira);
   };
-  const tex = (n, im) => { if (!im) return; I[n] = im; if (!G || G.isContextLost()) return;
+  const ya = () => {
+    if (!G.getProgramParameter(pr, G.LINK_STATUS)) { if (!G.isContextLost()) console.warn('lupa', G.getProgramInfoLog(pr)); G = null; return; } G.useProgram(pr);
+    const b = G.createBuffer(); G.bindBuffer(G.ARRAY_BUFFER, b); G.bufferData(G.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), G.STATIC_DRAW); const a = G.getAttribLocation(pr, 'a'); G.enableVertexAttribArray(a); G.vertexAttribPointer(a, 2, G.FLOAT, false, 0, 0);
+    for (const n of ['tA', 'tB', 'tR', 'uA', 'uB', 'uF', 'uV', 'uM', 'uL', 'uP', 'uD', 'uO']) u[n] = G.getUniformLocation(pr, n); G.uniform1i(u.tA, 0); G.uniform1i(u.tB, 1); G.uniform1i(u.tR, 2); G.uniform3fv(u.uP, papel); T = {}; lista = true;
+  };
+  const tex = (n, im) => { if (!im) return; I[n] = im; if (!G || !lista || G.isContextLost()) return;
     const q = T[n] || (T[n] = G.createTexture()); G.activeTexture(G.TEXTURE0 + 'ABR'.indexOf(n)); G.bindTexture(G.TEXTURE_2D, q); G.pixelStorei(G.UNPACK_PREMULTIPLY_ALPHA_WEBGL, n === 'R');
     G.texImage2D(G.TEXTURE_2D, 0, n === 'R' ? G.RGBA : G.RGB, n === 'R' ? G.RGBA : G.RGB, G.UNSIGNED_BYTE, im); G.generateMipmap(G.TEXTURE_2D); G.texParameteri(G.TEXTURE_2D, G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR); G.texParameteri(G.TEXTURE_2D, G.TEXTURE_MAG_FILTER, G.LINEAR); G.texParameteri(G.TEXTURE_2D, G.TEXTURE_WRAP_S, G.CLAMP_TO_EDGE); G.texParameteri(G.TEXTURE_2D, G.TEXTURE_WRAP_T, G.CLAMP_TO_EDGE); };
   const mide = (w, h, k) => { const a = Math.max(1, Math.round(w * k)), b = Math.max(1, Math.round(h * k)); W = w; H = h; K = k; if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } };
   /* s: A [x,y,w,h] de la foto en la página · L [x,y,radio] · F [x,y] punto que se ve al centro · z aumento · k curva · giro · aro 0–1 · sombra 0–1 · o [x,y] esquina del lienzo · B [x,y,w,h] zona de la foto de detalle */
   const pinta = s => {
     if (!I.A) return false; const B = s.B || [0, 0, 1, 1], of = s.o || [0, 0];
-    if (G) { if (G.isContextLost()) return false; G.viewport(0, 0, cv.width, cv.height); G.useProgram(pr); G.uniform4f(u.uA, ...s.A); G.uniform4f(u.uB, ...B); G.uniform1f(u.uD, I.B && s.B ? 1 : 0); G.uniform4f(u.uO, ...(s.orilla || [.004, .004, .004, .004])); G.uniform3f(u.uL, ...s.L); G.uniform4f(u.uF, s.F[0], s.F[1], s.z, s.k); G.uniform4f(u.uV, of[0], of[1], K, cv.height); G.uniform4f(u.uM, s.giro || 0, fondo, I.R ? s.aro ?? 1 : 0, s.sombra ?? 1); G.drawArrays(G.TRIANGLES, 0, 3); return true; }
+    if (G) { if (!lista || G.isContextLost() || !T.A) return false; G.viewport(0, 0, cv.width, cv.height); G.useProgram(pr); G.uniform4f(u.uA, ...s.A); G.uniform4f(u.uB, ...B); G.uniform1f(u.uD, I.B && s.B ? 1 : 0); G.uniform4f(u.uO, ...(s.orilla || [.004, .004, .004, .004])); G.uniform3f(u.uL, ...s.L); G.uniform4f(u.uF, s.F[0], s.F[1], s.z, s.k); G.uniform4f(u.uV, of[0], of[1], K, cv.height); G.uniform4f(u.uM, s.giro || 0, fondo, I.R ? s.aro ?? 1 : 0, s.sombra ?? 1); G.drawArrays(G.TRIANGLES, 0, 3); return true; }
     const c = cv.getContext('2d'); if (!c) return false; c.setTransform(K, 0, 0, K, -of[0] * K, -of[1] * K); c.imageSmoothingQuality = 'high'; const [lx, ly, R] = s.L, a = s.aro ?? 1;
     if (fondo) { c.fillStyle = `rgb(${papel.map(x => Math.round(x * 255))})`; c.fillRect(of[0], of[1], W, H); c.drawImage(I.A, ...s.A); } else c.clearRect(of[0], of[1], W, H);
     if (a > 0) {
