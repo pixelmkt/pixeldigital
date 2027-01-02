@@ -59,7 +59,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
 .pd-s .cof{gap:10px}.pd-s .cof a.on{outline:2.5px solid var(--bet)}
 /* ---------- a la bolsa, al pagar y gracias ---------- */
 .vuelo{position:fixed;z-index:90;pointer-events:none;height:auto;max-width:none;background:none;transform-origin:50% 50%}.vf{object-fit:cover;border-radius:12px}
-.gr-f{display:flex;justify-content:center;gap:clamp(6px,.8vw,16px);width:100%;margin:0 0 clamp(22px,2.4vw,42px)}.gr-f img{flex:0 1 min(38svh,420px);min-width:0;width:0;aspect-ratio:1;object-fit:cover;border-radius:var(--rad);background:var(--piso)}
+.gr-f{display:flex;justify-content:center;gap:clamp(6px,.8vw,16px);width:100%;margin:0 0 clamp(22px,2.4vw,42px)}.gr-f figure{flex:0 1 min(38svh,420px);min-width:0;margin:0}.gr-f img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--rad);background:var(--piso)}.gr-f~.gra-l{display:none}
 .can span,.pr,.co-b p,.b-ag b,.tex table{font-variant-numeric:normal}
 .caj h2,.hoja h2,.res h2,.pag legend{font-size:24px;line-height:1.1}.men nav a{font-size:25px;line-height:1.15}.bus input{font-family:var(--fc);font-weight:600;font-size:clamp(20px,1.6vw,27px)}
 .tex p,.tex li{max-width:62ch}

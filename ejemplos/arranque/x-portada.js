@@ -19,7 +19,7 @@
 <div class="po-s"><img class="po-a" src="at/l/000.webp" alt=""><canvas class="po-c" width="${CAJ[2]}" height="${CAJ[3]}" aria-hidden="true"></canvas></div>
 <p class="po-ej">Tienda y datos de ejemplo</p>
 <div class="po-t"><p>Pesas, máquinas y clases en Surco, San Miguel y Huaraz.</p><div class="po-bt"><button class="b" type="button" data-ir="#membresias">Ver membresías</button><a class="b bw" href="#/p/pase/u">Pase de un día, ${X.sol(X.P.pase.precio)}</a></div></div>
-<div class="po-f"><p>Arranque: del piso a los brazos en un solo movimiento.</p>${window.SEDES.buscaH('po')}</div></div></section>`; },
+<div class="po-f"><p>Arranque: la barra sube del piso a lo alto en un solo movimiento.</p>${window.SEDES.buscaH('po')}</div></div></section>`; },
     vive(v, X) {
       const sec = v.querySelector('.po'), $ = s => sec.querySelector(s), esc = $('.po-e'), sce = [...sec.querySelectorAll('.po-s')], cv = $('canvas'), C = cv.getContext('2d'), pri = $('.po-a'), W_ = $('.po-w'), le = [...W_.children], hh = $('.po-h'), tx = $('.po-t'), fi = $('.po-f'), gr = $('.po-g'), so = $('.po-k'), red = navigator.connection || {};
       const floja = red.saveData || /2g/.test(red.effectiveType || ''), PASO = floja ? 3 : 1; let W = 0, H = 0, mov = 0, k = 1, sx = 0, sy = 0, REC = 1, cur = 0, meta = 0, pp = 0, yy = -1, sucio = 1, dentro = true, viva = true, ult = -1, hb = 0, hAl = 0, LX = [], LS = 1, LH = 0, pT = .6;

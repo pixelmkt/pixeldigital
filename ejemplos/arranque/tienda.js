@@ -88,7 +88,7 @@ return {
   },
   asesorB: '<button data-asesor class="cab-as" aria-label="Preguntar a Renzo, el asesor">Preguntar a Renzo</button>',
   asesorM: '<button data-asesor class="men-as">Preguntar a Renzo</button>',
-  get graciasT() { return window.X?.E.ultimo?.l.some(i => X.P[i.id].sus) ? 'Nos vemos en la sala' : '¡Gracias por tu compra!'; },
+  get graciasT() { return window.X?.E.ultimo?.l.some(i => X.P[i.id].sus) ? 'Nos vemos en el gimnasio' : '¡Gracias por tu compra!'; },
   pieNota: 'Arranque es una tienda de ejemplo hecha por Pixel. Marca, sedes, precios, horarios y opiniones son inventados: aquí no se vende ni se cobra nada. Personas, locales y videos: Pexels. Equipo: Amazon Berkeley Objects, CC BY 4.0, modificado.'
 };
 })();
