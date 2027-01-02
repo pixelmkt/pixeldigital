@@ -12,7 +12,7 @@
   window.PORTADA = {
     html: () => `<section class="po" aria-label="Portada"><div class="po-s"><h1 class="sr">Cara lavada. Cuidado de la piel en cuatro pasos.</h1>
 <div class="po-e"><img class="po-i" src="" alt="Mujer de bata blanca mirándose al espejo" fetchpriority="high"><video class="po-v" muted playsinline loop preload="auto" tabindex="-1" aria-hidden="true"></video><canvas class="po-g" aria-hidden="true"></canvas></div><canvas class="po-m" aria-hidden="true"></canvas>
-<div class="po-t"><p>Limpia, trata, hidrata y protege. Cuatro pasos y nada más.</p><div><button class="b" data-po-ve>Ver los cuatro pasos</button><button class="b b2" data-asesor="piel" data-as-di="No sé qué usar en mi piel">¿No sabes cuál es tu piel?</button></div></div>
+<div class="po-t"><p>Limpia, trata, hidrata y protege. Tu rutina completa.</p><div><button class="b" data-po-ve>Ver la rutina</button><button class="b b2" data-asesor="piel" data-as-di="No sé qué usar en mi piel">¿No sabes cuál es tu piel?</button></div></div>
 <div class="po-f" inert><p>Poro es cuidado de la piel sin vueltas. Cada frasco dice para qué sirve y cuánto te dura.</p><a class="b" href="#/c/todo">Ver los productos</a></div>
 <button class="po-pa" data-po-pa aria-label="Pausar el reflejo"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="a" d="M7 5v10M13 5v10"/><path class="b_" d="M7 4.5v11l8.5-5.5z"/></svg></button><p class="po-ej">Tienda y datos de ejemplo</p></div></section>`,
     vive(v, X) {
@@ -33,8 +33,8 @@
         /* lo escrito con el dedo: una línea, o dos en el celular */
         if (mov) { const a0 = cab + 42, ab = tx.offsetTop - 14 - a0; le = Math.min((W - mar * 2 + 6) / (M.ancho('lavada') + .5), H * .1, ab / 4.15); const y = a0 + Math.min((ab - le * 4.15) / 2, H * .2) + le * 1.1; T = M.escribe('cara', mar - 2, y, le); const T2 = M.escribe('lavada', mar - 2, y + le * 2.75, le); T2.forEach(q => T.push(q)); T.total += T2.total; }
         else { le = Math.min((W - mar * 2.6) / (M.ancho('cara lavada') + .42), H * .2); const an = le * (M.ancho('cara lavada') + .42); T = M.escribe('cara lavada', Math.max(mar * 1.1, (W - an) / 2), H * (H < 481 ? .43 : .5) + le * .62, le); }
-        chor = (mov ? [[0, 1.1], [3, 1.5], [4, .8], [9, 1.3]] : [[0, .5], [3, 1.35], [4, .62], [9, .9]]).map(([i, h], n) => { const Q = T[i] || T[0]; let q = Q[0]; Q.forEach(a => { if (a[1] > q[1]) q = a; }); return { x: q[0], y: q[1], h: Math.min(mov ? Math.max(4, tx.offsetTop - 12 - q[1]) : 1e4, h * le * (H < 481 ? .4 : 1)), w: Math.max(3.2, le * .048), s: n * 2 + 1, t: .8 + n * 1.7 }; });
-        B = M.barrido(W, H, mov ? Math.max(H * .17, 120) : H * .27);
+        chor = (mov ? [[0, 1.1], [4, .8]] : [[0, .5], [3, 1.35], [4, .62], [9, .9]]).map(([i, h], n) => { const Q = T[i] || T[0]; let q = Q[0]; Q.forEach(a => { if (a[1] > q[1]) q = a; }); return { x: q[0], y: q[1], h: Math.min(mov ? Math.max(4, tx.offsetTop - 12 - q[1]) : 1e4, h * le * (H < 481 ? .4 : 1)), w: Math.max(3.2, le * .048), s: n * 2 + 1, t: .8 + n * 1.7 }; });
+        B = M.barrido(W, H, mov ? Math.max(H * .17, 120) : H * .27); if (mov) B.G.length = 0;
         /* la palabra: qué tan grande cabe y dónde se detiene */
         LO = mov ? DOS : UNA; const ht = fi.offsetHeight, g = mov ? 26 : 30, ab = mov ? 22 : 30, arr = cab + (mov ? 34 : 0), li = H - arr, wS = (W - mar * 2) / (LO.x1 - LO.x0) * 1000; S = mov ? Math.min(wS, (li - ab * 2 - g - ht) / 1.302) : Math.min(wS, (li - ab * 2) / .716, (li - ab * 2 - g - ht) / .512);
         const bl = mov ? 1.302 * S + g + ht : Math.max(.716 * S, .512 * S + g + ht); X0 = (W - (LO.x1 - LO.x0) * S / 1000) / 2 - LO.x0 * S / 1000; Y0 = arr + (li - bl) / 2 + .512 * S;
