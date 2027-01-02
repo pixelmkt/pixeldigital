@@ -16,7 +16,7 @@ const TOT = { lado: 1.9, mov: 1.6 }, QUEDA = .2;                                
 const trae = u => new Promise(r => { const i = new Image(); i.decoding = 'async'; i.src = u; (i.decode ? i.decode() : new Promise((a, b) => { i.onload = a; i.onerror = b; })).then(() => r(i), () => r(null)); });
 const vive = (v, X) => {
   const { D } = X, q = s => v.querySelector(s), sec = q('.po'), e = q('.po-e'), cv = q('.po-c'), im = q('.po-i'), ta = q('[data-po="a"]'), tb = q('[data-po="b"]'), g = cv.getContext('2d');
-  const FIL = !!window.FILMA || typeof window.FILMA_P === 'number'; let W = 0, H = 0, lado = true, corta = false, REC = 1, T0 = 1, C = [0, 0], K = 1, viva = true, dentro = true, sucio = 1, ys = -1, pv = -1, listo = 0, I = {}, intro = FIL || X.quieto ? 1 : 0, ult = '';
+  const FIL = !!window.FILMA || typeof window.FILMA_P === 'number'; let W = 0, H = 0, lado = true, corta = false, REC = 1, T0 = 1, C = [0, 0], K = 1, viva = true, dentro = true, sucio = 1, ys = -1, pv = -1, listo = 0, I = {}, intro = FIL || X.quieto ? 1 : 0, velo = '';
   const pon = (n, a, dy = 0) => { const o = a < .004 ? 0 : a > .996 ? 1 : +a.toFixed(3); n.style.opacity = o; n.style.visibility = a < .02 ? 'hidden' : 'visible'; n.style.transform = dy ? `translate3d(0,${dy.toFixed(1)}px,0)` : ''; n.inert = a < .5; };
   const mide = () => {
     W = e.clientWidth; H = e.clientHeight; if (!W || !H) return; lado = W > H * 1.12; sec.classList.toggle('mov', !lado); corta = lado && H < 520; sec.classList.toggle('corta', corta); REC = Math.round(H * (lado ? TOT.lado : TOT.mov)); sec.style.height = H + REC + 'px';
@@ -41,7 +41,7 @@ const vive = (v, X) => {
     if (!listo) { listo = 1; im.style.visibility = 'hidden'; sec.dataset.lista = '1'; }
   };
   const leer = () => typeof window.FILMA_P === 'number' ? window.FILMA_P : lim(-sec.getBoundingClientRect().top / (REC - H * QUEDA));
-  const paso = p => { pinta(p); const a = 1 - sua(.03, .15, p), b = sua(.8, .92, p); pon(ta, a, -(1 - a) * 26); pon(tb, b, (1 - b) * 26); };
+  const paso = p => { pinta(p); const a = 1 - sua(.03, .15, p), b = sua(.8, .92, p); pon(ta, a, -(1 - a) * 26); pon(tb, b, (1 - b) * 26); const ve = (sua(.02, .1, p) * (1 - sua(.8, .92, p))).toFixed(2); if (ve !== velo) e.style.setProperty('--ve', velo = ve); };   // el velo de la cabecera, solo mientras pasan bombones por detrás
   mide(); { const p = leer(); ys = pv = p; if (p > .01) intro = 1; paso(p); }
   Promise.all(['corazon', 'corazon-s', 'atlas', 'atlas-b'].map(n => trae(`at/${n}.webp`))).then(async ([c, cs, a, b]) => { if (!viva || !c || !cs || !a || !b) return; I = { c, cs, a, b }; sucio = 1; for (const k in GR) { const i = await trae(`at/g-${GR[k]}.webp`); if (!viva) return; if (i) { I['g' + k] = i; sucio = 1; } } });
   /* la frase se escribe sola al entrar */
