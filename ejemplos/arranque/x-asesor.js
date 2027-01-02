@@ -255,7 +255,7 @@ window.RENZO = Asesora({
   pago: 'Con Yape, Plin, tarjeta o al recibir. La membresía, siempre con tarjeta: así se renueva sola.',
   cambio: 'Tienes 15 días para cambiarlo por otro peso o talla. Pagas solo la diferencia y pasamos a recogerlo. Si llegó con un golpe, mándanos una foto el mismo día.',
   quien: 'Soy Renzo, el asesor de Arranque. Soy un programa: conozco las sedes, las clases, las membresías y los quince equipos. De lesiones sabe un médico, no yo.',
-  gracias: 'A ti. Nos vemos en la sala.', sin: 'Eso no tengo. Aquí hay membresías, clases y quince equipos para tu casa.',
+  gracias: 'A ti. Nos vemos en el gimnasio.', sin: 'Eso no tengo. Aquí hay membresías, clases y quince equipos para tu casa.',
   nose: 'De eso no sé, y prefiero no inventar. Te ayudo con sedes, clases, membresías, qué peso escoger y envíos.'
 });
 })();

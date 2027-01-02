@@ -177,3 +177,6 @@ body[data-v=p] .pie{margin-top:clamp(56px,7vw,112px)}
 .me-f img{object-position:50% 8%}.me-c[data-me=todas] .me-f img{object-position:50% 45%}.me-c[data-me=dos] .me-f img{object-position:50% 22%}
 /* gracias con muchas cosas: las fotos pasan a otra fila */
 .gra-l{flex-wrap:wrap;justify-content:center;max-width:100%}.gra-l img{width:min(84px,19vw)}
+
+/* lo que no se envía no pide dirección */
+.pag label[hidden],.pag .lle[hidden]{display:none}
