@@ -9,7 +9,8 @@ const FOTO = {
 };
 const sMin = (w, h, an) => { const c = Math.abs(Math.cos(an * RA)), s = Math.abs(Math.sin(an * RA)); return Math.max((w * c + h * s) / FW, (w * s + h * c) / FH); };
 /* recorta la ventana para que la foto siempre cubra la pantalla */
-const caja = (k, c, w, h) => { const f = FOTO[k], an = c.r - f.g, s = Math.max(c.z / f.d, sMin(w, h, an)), co = Math.cos(an * RA), se = Math.sin(an * RA); let [px, py] = c.p, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+const caja = (k, c, w, h, libre) => { const f = FOTO[k], an = c.r - f.g, s = libre ? c.z / f.d : Math.max(c.z / f.d, sMin(w, h, an)), co = Math.cos(an * RA), se = Math.sin(an * RA); let [px, py] = c.p, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  if (libre) return { s, an, px, py, co, se };
   for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h]]) { const dx = (x - px) / s, dy = (y - py) / s, X = f.a[0] * FW + co * dx + se * dy, Y = f.a[1] * FH - se * dx + co * dy; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
   const ex = x0 < 0 ? -x0 : x1 > FW ? FW - x1 : 0, ey = y0 < 0 ? -y0 : y1 > FH ? FH - y1 : 0; px -= (co * ex - se * ey) * s; py -= (se * ex + co * ey) * s;
   return { s, an, px, py, co, se, v: [x0 + ex, y0 + ey, x1 + ex, y1 + ey] }; };
@@ -40,12 +41,17 @@ const vive = (v, X) => {
   let W = 0, H = 0, DP = 1, REC = 1, R = null, mov = false, cab = 68, viva = true, dentro = true, sucio = 1, yy = -1, act = 'ojo', ant = null, mz = 1, foco = FIL ? 1 : 0, ult = '';
   const T = {}; // texturas: T.ojo, T.ojoB, T.ojoD
   const capa = (im, r) => cx.drawImage(im, r[0], r[1], r[2] - r[0], r[3] - r[1]);
-  const pone = (c, k) => { const b = caja(k, c, W, H), s = b.s * DP; cx.setTransform(b.co * s, b.se * s, -b.se * s, b.co * s, 0, 0); const f = FOTO[k], ox = f.a[0] * FW, oy = f.a[1] * FH; cx.setTransform(b.co * s, b.se * s, -b.se * s, b.co * s, b.px * DP - (b.co * ox - b.se * oy) * s, b.py * DP - (b.se * ox + b.co * oy) * s); return b; };
+  const pone = (c, k, libre) => { const b = caja(k, c, W, H, libre), s = b.s * DP; cx.setTransform(b.co * s, b.se * s, -b.se * s, b.co * s, 0, 0); const f = FOTO[k], ox = f.a[0] * FW, oy = f.a[1] * FH; cx.setTransform(b.co * s, b.se * s, -b.se * s, b.co * s, b.px * DP - (b.co * ox - b.se * oy) * s, b.py * DP - (b.se * ox + b.co * oy) * s); return b; };
   const dib = (c, k, al, des) => { const b = pone(c, k), base = T[k], bor = T[k + 'B'], det = T[k + 'D'], TD = [0, 0, FW, FH]; if (al <= 0) return;
     if (!base || des > .98) { if (bor) { cx.globalAlpha = al; capa(bor, TD); } cx.globalAlpha = 1; return; }
     cx.globalAlpha = al; capa(base.im, base.r);
     if (det) { const z = lim((b.s * DP / base.e - .95) / .3); if (z > 0) { cx.globalAlpha = al * z; capa(det.im, det.r); } }
     if (des > .004 && bor) { cx.globalAlpha = al * des; capa(bor, TD); } cx.globalAlpha = 1; };
+  /* en cada cambio, la foto de cerca se encoge encima de la de lejos con la cara en el mismo sitio, y sus bordes se pierden */
+  const ORD = { ojo: 0, cara: 1, torso: 2, cama: 3 };
+  const pluma = (im, r) => { const w = Math.round((im.width || im.naturalWidth) * .6), h = Math.round((im.height || im.naturalHeight) * .6), o = document.createElement('canvas'), q = o.getContext('2d'); o.width = w; o.height = h; q.imageSmoothingQuality = 'high'; q.drawImage(im, 0, 0, w, h); q.globalCompositeOperation = 'destination-in';
+    for (const [x, y] of [[w, 0], [0, h]]) { const d = q.createLinearGradient(0, 0, x, y); for (const [p, a] of [[0, 0], [.04, .1], [.12, .8], [.17, 1], [.83, 1], [.88, .8], [.96, .1], [1, 0]]) d.addColorStop(p, `rgba(0,0,0,${a})`); q.fillStyle = d; q.fillRect(0, 0, w, h); } return { im: o, r }; };
+  const encima = (c, k, al) => { if (al <= 0) return; pone(c, k, 1); cx.globalAlpha = al; capa(T[k + 'P'].im, T[k + 'P'].r); cx.globalAlpha = 1; };
   const pon = (n, a, dy = 0) => { n.style.opacity = a < .004 ? 0 : a > .996 ? 1 : a.toFixed(3); n.style.visibility = a < .02 ? 'hidden' : 'visible'; n.style.transform = dy ? `translate3d(0,${dy.toFixed(1)}px,0)` : ''; n.inert = a < .5; };
   const mide = () => { W = e.clientWidth; H = e.clientHeight; if (!W || !H) return; mov = !(W > H * 1.05); cab = W < 900 || H < 520 ? 56 : 68; sec.classList.toggle('mov', mov); sec.classList.toggle('corta', !mov && H < 520);
     REC = Math.round(H * TOT[mov ? 1 : 0]); sec.style.height = H + REC + 'px'; const d = devicePixelRatio || 1; DP = FIL ? Math.min(d, 4) : Math.min(d, 2, Math.sqrt(5.2e6 / (W * H))); cv.width = Math.round(W * DP); cv.height = Math.round(H * DP); const rh = mov || H < 520 || W < H * 1.5 ? 0 : window.REGLA?.alto?.() || 0, t0 = 1 - rh / REC; R = claves(W, H, cab, rh, t0); R.t0 = rh ? t0 : 2; sucio = 1; window.REGLA?.acomoda?.(rh); };
@@ -56,7 +62,8 @@ const vive = (v, X) => {
     if (foco < 1 && T.ojo) { foco = Math.min(1, foco + dt / 1.1); va = va || foco < 1; }
     const u = mz * mz * (3 - 2 * mz), des = Math.sin(Math.PI * Math.min(1, mz)) * .9, en = 1 - foco * foco * (3 - 2 * foco);
     cx.globalAlpha = 1; cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
-    if (mz < 1 && ant) { dib(c, ant, 1, des); dib(c, act, u, des); } else dib(c, act, 1, act === 'ojo' ? en : 0);
+    const cer = ant && ORD[ant] < ORD[act] ? ant : act, lej = cer === ant ? act : ant;
+    if (mz < 1 && ant && T[cer + 'P'] && T[lej]) { dib(c, lej, 1, 0); encima(c, cer, cer === ant ? 1 - u : u); } else if (mz < 1 && ant) { dib(c, ant, 1, des); dib(c, act, u, des); } else dib(c, act, 1, act === 'ojo' ? en : 0);
     /* textos */
     const sal = mov ? [.075, .16] : [.08, .17], a = 1 - sua(sal[0], sal[1], t); pon(tx, a, -(1 - a) * 26);
     const g0 = mov ? .44 : .42, g1 = mov ? .62 : .60, g2 = mov ? .86 : .85; pon(fi, sua(g0, g0 + .035, t) * (1 - sua(R.t0 - .012, R.t0 + .018, t)), (1 - sua(g0, g0 + .035, t)) * 18);
@@ -64,7 +71,7 @@ const vive = (v, X) => {
     return va; };
   /* carga: primero el ojo; lo demás después, en orden de aparición */
   const g = () => mov || W * DP < 1000 ? '-m' : '-g';
-  const mete = (k, n, suf) => carga(`at/${n}.webp`).then(im => { if (!viva || !im) return; const r = REG[n].slice(1); T[k + suf] = suf === 'B' ? im : { im, r, e: (im.width || im.naturalWidth) / (r[2] - r[0]) }; if (suf === 'D' || suf === '') { cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = .002; cx.drawImage(im, 0, 0, 1, 1); cx.globalAlpha = 1; } sucio = 1; });
+  const mete = (k, n, suf) => carga(`at/${n}.webp`).then(im => { if (!viva || !im) return; const r = REG[n].slice(1); T[k + suf] = suf === 'B' ? im : { im, r, e: (im.width || im.naturalWidth) / (r[2] - r[0]) }; if (suf === '' && k !== 'cama') T[k + 'P'] = pluma(im, r); if (suf === 'D' || suf === '') { cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = .002; cx.drawImage(im, 0, 0, 1, 1); cx.globalAlpha = 1; } sucio = 1; });
   mide(); const q = g();
   Promise.all(['ojo', 'cara', 'torso', 'cama'].map(k => mete(k, k + '-b', 'B'))).then(() => mete('ojo', 'ojo' + q, '')).then(async () => { cv.classList.add('ya'); for (const k of ['cara', 'torso', 'cama']) { if (!viva) return; await mete(k, k + q, ''); } if (q === '-g') for (const k of ['cara', 'cama']) { if (!viva) return; await mete(k, k + '-d', 'D'); } sec.dataset.lista = '1'; });
   paso(0, leer());
