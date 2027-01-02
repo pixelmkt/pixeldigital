@@ -1,0 +1,8 @@
+// Inicio de Posdata: portada, cajas listas (la primera es la tuya), los 17 sabores y la carta
+(() => {
+const T = window.TIENDA, CL = ['mia', 'corazon', 'surtida', 'dos', 'peru', 'rojos', 'dulce', 'amarga'], TAM = '(min-width:1100px) 23vw, (min-width:700px) 31vw, 46vw';
+const listas = X => `<section class="sec" aria-labelledby="cl-t"><header class="sec-h"><h2 id="cl-t">Cajas de nueve, desde ${X.sol(59)}</h2><a href="#/c/cajas">Ver todas</a></header><div class="rej">${CL.map(id => X.tarjeta(X.P[id], X.P[id].colores[0], { tam: TAM, sinMu: 1 })).join('')}</div></section>`;
+const sabores = () => `<section class="sec" aria-labelledby="sa-t"><header class="sec-h"><h2 id="sa-t">Los 17 sabores</h2><a href="#/i/guia">Alergias</a></header>${T.reja()}</section>`;
+const carta = () => `<section class="sec ct" aria-labelledby="ct-t"><figure><img class="ct-c" src="img/regalo-m.webp" srcset="img/regalo-m.webp 640w, img/regalo-g.webp 1000w" sizes="(min-width:900px) 40vw, 82vw" width="1000" height="1000" loading="lazy" decoding="async" alt="Caja blanca cerrada con una cinta roja de satén"><p class="ct-h">Esta caja la armé yo. El de maracuyá es tuyo, los demás los negociamos.</p></figure><div class="ct-d"><h2 id="ct-t">Tu carta va dentro, escrita a mano</h2><p>Tú la escribes al pagar y nosotros la pasamos a tinta. No lleva precio ni publicidad, solo lo que tú pusiste.</p><a class="b" href="#/i/caja">Armar mi caja</a></div></section>`;
+T.inicio = X => ({ t: 'Inicio', html: window.PORTADA.html(X) + listas(X) + sabores() + carta() + X.beneficios() + X.boletin(), vive: v => { window.PO = window.PORTADA.vive(v, X); X.alSalir(() => { window.PO = null; }); } });
+})();
